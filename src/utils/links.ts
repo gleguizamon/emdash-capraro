@@ -1,4 +1,5 @@
 // Internal links written as text (menus are references; content links are plain hrefs).
+// - Internal paths lose their trailing slash (clean URLs, see src/middleware.ts).
 // - Absolute links to the site's own domain (WordPress content: https://www.capraro.edu.ar/inscripciones/)
 //   become internal paths, so they keep working on staging and after the launch.
 // - On an English or German page, a link to a Spanish page goes to its published translation when there is
@@ -9,10 +10,10 @@ import { DEFAULT_LOCALE, type Locale } from "../i18n/ui";
 const OWN_DOMAIN = /^https?:\/\/(www\.)?capraro\.edu\.ar(?=\/|$)/i;
 const FILE = /\.[a-z0-9]{2,5}$/i;
 
-/** Own-domain absolute URL -> internal path ("/x/" -> "/x"); anything else unchanged */
+/** Own-domain absolute URL -> internal path; every internal path loses its trailing slash ("/x/" -> "/x") */
 export function toInternal(href: string): string {
-	if (!OWN_DOMAIN.test(href)) return href;
-	const path = href.replace(OWN_DOMAIN, "") || "/";
+	const path = OWN_DOMAIN.test(href) ? href.replace(OWN_DOMAIN, "") || "/" : href;
+	if (!path.startsWith("/") || path.startsWith("//")) return path;
 	return path.replace(/^([^?#]*?)\/+(?=$|[?#])/, (_, p: string) => p || "/");
 }
 
