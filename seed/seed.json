@@ -629,6 +629,354 @@
 			]
 		},
 		{
+			"slug": "landing_niveles",
+			"label": "Landing: Niveles",
+			"labelSingular": "Niveles",
+			"description": "Textos, fotos y enlaces de la landing Niveles (/niveles). Una sola entrada (niveles), traducida a cada idioma. Los enlaces internos se escriben con la dirección en español (/horarios-nivel-inicial): en inglés y alemán apuntan solos a la traducción. Un campo vacío no se muestra; un nivel sin nombre no aparece.",
+			"group": "Landings",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"routable": false,
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Nombre interno",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "hero_title",
+					"label": "Portada: título",
+					"type": "text"
+				},
+				{
+					"slug": "hero_lead",
+					"label": "Portada: bajada",
+					"type": "text"
+				},
+				{
+					"slug": "path_label",
+					"label": "Portada: título de la barra de recorrido (lectores de pantalla)",
+					"type": "string"
+				},
+				{
+					"slug": "sections_label",
+					"label": "Niveles: título de las secciones de cada nivel",
+					"type": "string"
+				},
+				{
+					"slug": "initial_name",
+					"label": "I. Nivel Inicial: nombre",
+					"type": "string"
+				},
+				{
+					"slug": "initial_span",
+					"label": "I. Nivel Inicial: tramo corto (barra de recorrido)",
+					"type": "string"
+				},
+				{
+					"slug": "initial_span_long",
+					"label": "I. Nivel Inicial: tramo",
+					"type": "string"
+				},
+				{
+					"slug": "initial_description",
+					"label": "I. Nivel Inicial: descripción",
+					"type": "text"
+				},
+				{
+					"slug": "initial_photo",
+					"label": "I. Nivel Inicial: foto",
+					"type": "image"
+				},
+				{
+					"slug": "initial_facts",
+					"label": "I. Nivel Inicial: datos",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "key",
+								"label": "Dato",
+								"type": "string"
+							},
+							{
+								"slug": "value",
+								"label": "Valor",
+								"type": "string"
+							}
+						],
+						"maxItems": 6
+					}
+				},
+				{
+					"slug": "initial_sections",
+					"label": "I. Nivel Inicial: secciones del nivel",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "label",
+								"label": "Texto",
+								"type": "string"
+							},
+							{
+								"slug": "href",
+								"label": "Dirección",
+								"type": "string"
+							}
+						],
+						"maxItems": 10
+					}
+				},
+				{
+					"slug": "initial_cta_label",
+					"label": "I. Nivel Inicial: enlace, texto",
+					"type": "string"
+				},
+				{
+					"slug": "initial_cta_href",
+					"label": "I. Nivel Inicial: enlace, dirección",
+					"type": "string"
+				},
+				{
+					"slug": "primary_name",
+					"label": "II. Nivel Primario: nombre",
+					"type": "string"
+				},
+				{
+					"slug": "primary_span",
+					"label": "II. Nivel Primario: tramo corto (barra de recorrido)",
+					"type": "string"
+				},
+				{
+					"slug": "primary_span_long",
+					"label": "II. Nivel Primario: tramo",
+					"type": "string"
+				},
+				{
+					"slug": "primary_description",
+					"label": "II. Nivel Primario: descripción",
+					"type": "text"
+				},
+				{
+					"slug": "primary_photo",
+					"label": "II. Nivel Primario: foto",
+					"type": "image"
+				},
+				{
+					"slug": "primary_facts",
+					"label": "II. Nivel Primario: datos",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "key",
+								"label": "Dato",
+								"type": "string"
+							},
+							{
+								"slug": "value",
+								"label": "Valor",
+								"type": "string"
+							}
+						],
+						"maxItems": 6
+					}
+				},
+				{
+					"slug": "primary_sections",
+					"label": "II. Nivel Primario: secciones del nivel",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "label",
+								"label": "Texto",
+								"type": "string"
+							},
+							{
+								"slug": "href",
+								"label": "Dirección",
+								"type": "string"
+							}
+						],
+						"maxItems": 10
+					}
+				},
+				{
+					"slug": "primary_cta_label",
+					"label": "II. Nivel Primario: enlace, texto",
+					"type": "string"
+				},
+				{
+					"slug": "primary_cta_href",
+					"label": "II. Nivel Primario: enlace, dirección",
+					"type": "string"
+				},
+				{
+					"slug": "secondary_name",
+					"label": "III. Nivel Secundario: nombre",
+					"type": "string"
+				},
+				{
+					"slug": "secondary_span",
+					"label": "III. Nivel Secundario: tramo corto (barra de recorrido)",
+					"type": "string"
+				},
+				{
+					"slug": "secondary_span_long",
+					"label": "III. Nivel Secundario: tramo",
+					"type": "string"
+				},
+				{
+					"slug": "secondary_description",
+					"label": "III. Nivel Secundario: descripción",
+					"type": "text"
+				},
+				{
+					"slug": "secondary_photo",
+					"label": "III. Nivel Secundario: foto",
+					"type": "image"
+				},
+				{
+					"slug": "secondary_facts",
+					"label": "III. Nivel Secundario: datos",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "key",
+								"label": "Dato",
+								"type": "string"
+							},
+							{
+								"slug": "value",
+								"label": "Valor",
+								"type": "string"
+							}
+						],
+						"maxItems": 6
+					}
+				},
+				{
+					"slug": "secondary_sections",
+					"label": "III. Nivel Secundario: secciones del nivel",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "label",
+								"label": "Texto",
+								"type": "string"
+							},
+							{
+								"slug": "href",
+								"label": "Dirección",
+								"type": "string"
+							}
+						],
+						"maxItems": 10
+					}
+				},
+				{
+					"slug": "secondary_cta_label",
+					"label": "III. Nivel Secundario: enlace, texto",
+					"type": "string"
+				},
+				{
+					"slug": "secondary_cta_href",
+					"label": "III. Nivel Secundario: enlace, dirección",
+					"type": "string"
+				},
+				{
+					"slug": "cross_title",
+					"label": "IV. Lo transversal: título",
+					"type": "string"
+				},
+				{
+					"slug": "cross_areas",
+					"label": "IV. Lo transversal: áreas",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "icon",
+								"label": "Ícono",
+								"type": "select",
+								"options": [
+									"scroll",
+									"t-shirt",
+									"list-checks",
+									"clipboard-text",
+									"graduation-cap",
+									"translate",
+									"person-simple-run",
+									"mountains",
+									"clock",
+									"compass",
+									"users-three"
+								]
+							},
+							{
+								"slug": "name",
+								"label": "Nombre",
+								"type": "string"
+							},
+							{
+								"slug": "description",
+								"label": "Descripción",
+								"type": "text"
+							},
+							{
+								"slug": "link_label",
+								"label": "Enlace, texto",
+								"type": "string"
+							},
+							{
+								"slug": "link_href",
+								"label": "Enlace, dirección",
+								"type": "string"
+							}
+						],
+						"maxItems": 6
+					}
+				},
+				{
+					"slug": "admissions_title",
+					"label": "Cierre: título",
+					"type": "string"
+				},
+				{
+					"slug": "admissions_lead",
+					"label": "Cierre: bajada",
+					"type": "text"
+				},
+				{
+					"slug": "admissions_primary_label",
+					"label": "Cierre: botón principal, texto",
+					"type": "string"
+				},
+				{
+					"slug": "admissions_primary_href",
+					"label": "Cierre: botón principal, dirección",
+					"type": "string"
+				},
+				{
+					"slug": "admissions_secondary_label",
+					"label": "Cierre: botón secundario, texto",
+					"type": "string"
+				},
+				{
+					"slug": "admissions_secondary_href",
+					"label": "Cierre: botón secundario, dirección",
+					"type": "string"
+				}
+			]
+		},
+		{
 			"slug": "site",
 			"label": "Datos del sitio",
 			"labelSingular": "Datos del sitio",

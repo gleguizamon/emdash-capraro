@@ -1,0 +1,238 @@
+---
+// Niveles: Pencil frame "Landing Niveles" (d4uBf), the approved design, ported from the Sanity frontend.
+// Content: the `landing_niveles` entry "niveles" in the page locale (src/utils/landings.ts). The three levels
+// have a fixed group of fields each (initial_*, primary_*, secondary_*): EmDash repeaters cannot nest the
+// facts and sections of a level. A level without a name is not shown.
+// The `pages` entry "niveles" (template "niveles") gives the title, SEO and translations.
+// Sections: portada with the path bar, the three levels, IV. what runs through every level, admisiones.
+// Numerals and anchors are part of the design (section order), not content.
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../ui/Breadcrumbs.astro";
+import Button from "../ui/Button.astro";
+import Container from "../ui/Container.astro";
+import Icon from "../ui/Icon.astro";
+import type { IconName } from "../ui/icons";
+import PhotoFrame from "../ui/PhotoFrame.astro";
+import Section from "../ui/Section.astro";
+import SectionTitle from "../ui/SectionTitle.astro";
+import TextLink from "../ui/TextLink.astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { t, toLocale } from "../../i18n/ui";
+import type { ImageValue } from "../../utils/media";
+import type { LoadedPage } from "../../utils/pages";
+import { hasImage, hrefs } from "../../utils/landings";
+import { localizeHref } from "../../utils/links";
+
+type Link = { label?: string; href?: string };
+type LevelKey = "initial" | "primary" | "secondary";
+type LevelFields = {
+	[K in LevelKey as `${K}_name` | `${K}_span` | `${K}_span_long` | `${K}_description` | `${K}_cta_label` | `${K}_cta_href`]?: string;
+} & { [K in LevelKey as `${K}_photo`]?: ImageValue } & { [K in LevelKey as `${K}_facts`]?: { key?: string; value?: string }[] } & {
+	[K in LevelKey as `${K}_sections`]?: Link[];
+};
+
+export type NivelesData = LevelFields & {
+	hero_title?: string;
+	hero_lead?: string;
+	path_label?: string;
+	sections_label?: string;
+	cross_title?: string;
+	cross_areas?: { icon?: IconName; name?: string; description?: string; link_label?: string; link_href?: string }[];
+	admissions_title?: string;
+	admissions_lead?: string;
+	admissions_primary_label?: string;
+	admissions_primary_href?: string;
+	admissions_secondary_label?: string;
+	admissions_secondary_href?: string;
+};
+
+interface Props {
+	page: LoadedPage;
+	data: NivelesData;
+}
+
+const { page, data } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const localize = async (href: string | undefined) => (href ? localizeHref(href, locale) : undefined);
+
+const LEVELS: { key: LevelKey; id: string; numeral: string }[] = [
+	{ key: "initial", id: "nivel-inicial", numeral: "I." },
+	{ key: "primary", id: "nivel-primario", numeral: "II." },
+	{ key: "secondary", id: "nivel-secundario", numeral: "III." },
+];
+const levels = (
+	await Promise.all(
+		LEVELS.map(async ({ key, id, numeral }) => ({
+			id,
+			numeral,
+			name: data[`${key}_name`],
+			span: data[`${key}_span`],
+			spanLong: data[`${key}_span_long`],
+			description: data[`${key}_description`],
+			image: hasImage(data[`${key}_photo`]) ? data[`${key}_photo`]! : null,
+			facts: (data[`${key}_facts`] ?? []).filter((f) => f.key || f.value),
+			sections: (
+				await Promise.all((data[`${key}_sections`] ?? []).map(async (s) => ({ label: s.label, href: await localize(s.href) })))
+			).filter((s) => s.label && s.href),
+			ctaLabel: data[`${key}_cta_label`],
+			ctaHref: await localize(data[`${key}_cta_href`]),
+		})),
+	)
+).filter((level) => level.name);
+
+const areas = await Promise.all(
+	(data.cross_areas ?? []).filter((a) => a.name).map(async (a) => ({ ...a, link_href: await localize(a.link_href) })),
+);
+const links = await hrefs({ primary: data.admissions_primary_href, secondary: data.admissions_secondary_href }, locale);
+
+const homeHref = getRelativeLocaleUrl(locale, "/").replace(/(.)\/$/, "$1");
+const crumbs = [{ label: t(locale, "crumbs.home"), href: homeHref }, { label: page.data.title }];
+
+// Path bar segments: same order and tones as the design (accent-soft, gray-200, gray-950)
+const segment = [
+	{ box: "bg-accent-soft", name: "text-gray-950", span: "text-gray-700" },
+	{ box: "bg-gray-200", name: "text-gray-950", span: "text-gray-700" },
+	{ box: "bg-gray-950", name: "text-white", span: "text-gray-300" },
+];
+---
+
+<Layout title={page.data.title} description={page.data.excerpt} content={{ collection: "pages", id: page.data.id, slug: page.data.slug }} wide>
+	{/* Portada */}
+	<header>
+		<Container class="flex flex-col gap-10 pt-10 pb-14 sm:pt-14 lg:gap-14 lg:pt-[88px] lg:pb-20">
+			<div class="flex flex-col gap-6 lg:gap-7">
+				<Breadcrumbs items={crumbs} />
+				<div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-20">
+					<h1 class="max-w-[780px] font-display text-display-lg font-semibold text-balance text-gray-950 lg:text-wrap" data-hero-in style="--i: 0">
+						{data.hero_title ?? page.data.title}
+					</h1>
+					{data.hero_lead && (
+						<p class="max-w-[420px] shrink-0 font-body text-[17px] leading-normal text-gray-700 lg:text-lg" data-hero-in style="--i: 1">
+							{data.hero_lead}
+						</p>
+					)}
+				</div>
+			</div>
+			{levels.length > 0 && (
+				<nav aria-label={data.path_label} data-hero-in style="--i: 2">
+					<ol class="grid gap-1 sm:grid-cols-[5fr_6fr_6fr]">
+						{levels.map((n, i) => (
+							<li>
+								<a
+									href={`#${n.id}`}
+									class:list={["group flex h-full flex-col gap-1 rounded-brand px-5 py-[18px] transition-colors duration-200", segment[i % segment.length].box]}
+								>
+									<span class:list={["font-serif text-[22px] leading-tight underline-offset-4 group-hover:underline", segment[i % segment.length].name]}>{n.name}</span>
+									{n.span && <span class:list={["font-body text-sm", segment[i % segment.length].span]}>{n.span}</span>}
+								</a>
+							</li>
+						))}
+					</ol>
+				</nav>
+			)}
+		</Container>
+	</header>
+
+	{/* Levels: one block per level, photo alternating sides */}
+	{levels.length > 0 && (
+		<Section space="none" aria-label={data.path_label} class="pt-2 pb-16 lg:pt-6 lg:pb-24">
+			<div class="flex flex-col gap-6">
+				{levels.map((n, i) => {
+					const flip = i % 2 === 1;
+					return (
+						<article
+							id={n.id}
+							aria-labelledby={`${n.id}-t`}
+							class:list={[
+								"grid gap-8 border-t border-gray-950 py-10 sm:py-14 lg:gap-[72px]",
+								n.image && (flip ? "lg:grid-cols-[minmax(0,1fr)_520px]" : "lg:grid-cols-[520px_minmax(0,1fr)]"),
+							]}
+						>
+							{n.image && (
+								<div class:list={["aspect-[4/3] sm:aspect-[16/10] lg:aspect-[520/600]", flip && "lg:order-2"]}>
+									<PhotoFrame image={n.image} fill reveal sizes="(min-width: 1024px) 520px, 100vw" maxWidth={1080} />
+								</div>
+							)}
+							<div class:list={["flex flex-col gap-7 lg:pt-2", flip && "lg:order-1"]}>
+								<div class="flex items-start gap-4 sm:gap-5" data-reveal="fade-up">
+									<span aria-hidden="true" class="pt-1 font-serif text-xl font-medium text-accent-ink sm:text-2xl">{n.numeral}</span>
+									<div class="flex flex-col gap-1.5">
+										<h2 id={`${n.id}-t`} class="font-display text-[clamp(2.5rem,2rem+2vw,3.5rem)] leading-none font-semibold tracking-[-0.018em] text-gray-950">{n.name}</h2>
+										{n.spanLong && <p class="font-body text-[15px] font-semibold text-gray-600">{n.spanLong}</p>}
+									</div>
+								</div>
+								{n.description && <p class="font-body text-[17px] leading-[1.55] text-gray-700 lg:text-lg">{n.description}</p>}
+								{n.facts.length > 0 && (
+									<dl class="border-b border-gray-300">
+										{n.facts.map((d) => (
+											<div class="flex gap-4 border-t border-gray-300 py-3.5 sm:gap-6">
+												<dt class="w-20 shrink-0 pt-0.5 font-body text-[13px] font-bold tracking-[0.03em] text-gray-600 sm:w-[110px]">{d.key}</dt>
+												<dd class="font-body text-[15px] leading-[1.4] text-gray-950">{d.value}</dd>
+											</div>
+										))}
+									</dl>
+								)}
+								{n.sections.length > 0 && (
+									<nav aria-label={data.sections_label ? `${data.sections_label}: ${n.name}` : n.name} class="flex flex-col gap-2">
+										{data.sections_label && <p aria-hidden="true" class="font-body text-[13px] font-bold tracking-[0.03em] text-gray-600">{data.sections_label}</p>}
+										<ul class="flex flex-wrap gap-x-5 gap-y-0.5">
+											{n.sections.map((s) => (
+												<li>
+													<a href={s.href} class="inline-block py-1 font-body text-[15px] font-semibold text-gray-800 underline-offset-4 hover:text-gray-950 hover:underline">{s.label}</a>
+												</li>
+											))}
+										</ul>
+									</nav>
+								)}
+								{n.ctaLabel && n.ctaHref && <TextLink href={n.ctaHref}>{n.ctaLabel}</TextLink>}
+							</div>
+						</article>
+					);
+				})}
+			</div>
+		</Section>
+	)}
+
+	{/* IV. Lo que atraviesa todo el recorrido */}
+	{areas.length > 0 && (
+		<Section tone="muted" space="none" aria-labelledby="transversal-t" class="py-16 lg:py-[104px]">
+			<div class="grid gap-10 lg:grid-cols-[400px_minmax(0,1fr)] lg:gap-24">
+				<SectionTitle numeral="IV." title={data.cross_title ?? ""} id="transversal-t" reveal class="lg:max-w-[400px]" />
+				<ul class="divide-y divide-gray-300" data-reveal-stagger>
+					{areas.map((a) => (
+						<li class="flex gap-5 py-7 first:pt-0 sm:gap-7 lg:first:pt-7">
+							{a.icon && <Icon name={a.icon} size={28} class="mt-1 text-gray-950" />}
+							<div class="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-7">
+								<div class="flex flex-col gap-2">
+									<h3 class="font-serif text-[clamp(1.375rem,1.2rem+0.6vw,1.625rem)] leading-tight text-gray-950">{a.name}</h3>
+									{a.description && <p class="font-body text-[15px] leading-normal text-gray-700">{a.description}</p>}
+								</div>
+								{a.link_label && a.link_href && (
+									<TextLink href={a.link_href} arrow={false} class="shrink-0" aria-label={`${a.link_label}: ${a.name}`}>
+										{a.link_label}
+									</TextLink>
+								)}
+							</div>
+						</li>
+					))}
+				</ul>
+			</div>
+		</Section>
+	)}
+
+	{/* Admisiones */}
+	{data.admissions_title && (
+		<Section space="none" aria-labelledby="admisiones-t" class="py-16 lg:py-24">
+			<div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12" data-reveal="fade-up">
+				<div class="flex max-w-[760px] flex-col gap-3">
+					<h2 id="admisiones-t" class="font-display text-display-md font-semibold text-balance text-gray-950">{data.admissions_title}</h2>
+					{data.admissions_lead && <p class="font-body text-[17px] leading-[1.6] text-gray-700">{data.admissions_lead}</p>}
+				</div>
+				<div class="flex flex-wrap gap-4">
+					{data.admissions_primary_label && links.primary && <Button href={links.primary}>{data.admissions_primary_label}</Button>}
+					{data.admissions_secondary_label && links.secondary && <Button href={links.secondary} variant="outline">{data.admissions_secondary_label}</Button>}
+				</div>
+			</div>
+		</Section>
+	)}
+</Layout>

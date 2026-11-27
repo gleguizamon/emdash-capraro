@@ -11,6 +11,7 @@ import { localizeHref } from "./links";
 export const LANDINGS = {
 	home: { collection: "landing_home", slug: "home" },
 	institucional: { collection: "landing_institucional", slug: "institucional" },
+	niveles: { collection: "landing_niveles", slug: "niveles" },
 } as const;
 
 export type LandingKey = keyof typeof LANDINGS;

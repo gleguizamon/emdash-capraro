@@ -674,6 +674,432 @@
       ]
     },
     {
+      "slug": "landing_niveles",
+      "label": "Landing: Niveles",
+      "labelSingular": "Niveles",
+      "description": "Textos, fotos y enlaces de la landing Niveles (/niveles). Una sola entrada (niveles), traducida a cada idioma. Los enlaces internos se escriben con la dirección en español (/horarios-nivel-inicial): en inglés y alemán apuntan solos a la traducción. Un campo vacío no se muestra; un nivel sin nombre no aparece.",
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "hidden": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Nombre interno",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "slug": "hero_title",
+          "label": "Portada: título",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "hero_lead",
+          "label": "Portada: bajada",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "path_label",
+          "label": "Portada: título de la barra de recorrido (lectores de pantalla)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "sections_label",
+          "label": "Niveles: título de las secciones de cada nivel",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "initial_name",
+          "label": "I. Nivel Inicial: nombre",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "initial_span",
+          "label": "I. Nivel Inicial: tramo corto (barra de recorrido)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "initial_span_long",
+          "label": "I. Nivel Inicial: tramo",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "initial_description",
+          "label": "I. Nivel Inicial: descripción",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "initial_photo",
+          "label": "I. Nivel Inicial: foto",
+          "type": "image",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "initial_facts",
+          "label": "I. Nivel Inicial: datos",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "key",
+                "type": "string",
+                "label": "Dato"
+              },
+              {
+                "slug": "value",
+                "type": "string",
+                "label": "Valor"
+              }
+            ],
+            "maxItems": 6
+          }
+        },
+        {
+          "slug": "initial_sections",
+          "label": "I. Nivel Inicial: secciones del nivel",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "label",
+                "type": "string",
+                "label": "Texto"
+              },
+              {
+                "slug": "href",
+                "type": "string",
+                "label": "Dirección"
+              }
+            ],
+            "maxItems": 10
+          }
+        },
+        {
+          "slug": "initial_cta_label",
+          "label": "I. Nivel Inicial: enlace, texto",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "initial_cta_href",
+          "label": "I. Nivel Inicial: enlace, dirección",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "primary_name",
+          "label": "II. Nivel Primario: nombre",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "primary_span",
+          "label": "II. Nivel Primario: tramo corto (barra de recorrido)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "primary_span_long",
+          "label": "II. Nivel Primario: tramo",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "primary_description",
+          "label": "II. Nivel Primario: descripción",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "primary_photo",
+          "label": "II. Nivel Primario: foto",
+          "type": "image",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "primary_facts",
+          "label": "II. Nivel Primario: datos",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "key",
+                "type": "string",
+                "label": "Dato"
+              },
+              {
+                "slug": "value",
+                "type": "string",
+                "label": "Valor"
+              }
+            ],
+            "maxItems": 6
+          }
+        },
+        {
+          "slug": "primary_sections",
+          "label": "II. Nivel Primario: secciones del nivel",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "label",
+                "type": "string",
+                "label": "Texto"
+              },
+              {
+                "slug": "href",
+                "type": "string",
+                "label": "Dirección"
+              }
+            ],
+            "maxItems": 10
+          }
+        },
+        {
+          "slug": "primary_cta_label",
+          "label": "II. Nivel Primario: enlace, texto",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "primary_cta_href",
+          "label": "II. Nivel Primario: enlace, dirección",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "secondary_name",
+          "label": "III. Nivel Secundario: nombre",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "secondary_span",
+          "label": "III. Nivel Secundario: tramo corto (barra de recorrido)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "secondary_span_long",
+          "label": "III. Nivel Secundario: tramo",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "secondary_description",
+          "label": "III. Nivel Secundario: descripción",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "secondary_photo",
+          "label": "III. Nivel Secundario: foto",
+          "type": "image",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "secondary_facts",
+          "label": "III. Nivel Secundario: datos",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "key",
+                "type": "string",
+                "label": "Dato"
+              },
+              {
+                "slug": "value",
+                "type": "string",
+                "label": "Valor"
+              }
+            ],
+            "maxItems": 6
+          }
+        },
+        {
+          "slug": "secondary_sections",
+          "label": "III. Nivel Secundario: secciones del nivel",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "label",
+                "type": "string",
+                "label": "Texto"
+              },
+              {
+                "slug": "href",
+                "type": "string",
+                "label": "Dirección"
+              }
+            ],
+            "maxItems": 10
+          }
+        },
+        {
+          "slug": "secondary_cta_label",
+          "label": "III. Nivel Secundario: enlace, texto",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "secondary_cta_href",
+          "label": "III. Nivel Secundario: enlace, dirección",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "cross_title",
+          "label": "IV. Lo transversal: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "cross_areas",
+          "label": "IV. Lo transversal: áreas",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "icon",
+                "type": "select",
+                "label": "Ícono",
+                "options": [
+                  "scroll",
+                  "t-shirt",
+                  "list-checks",
+                  "clipboard-text",
+                  "graduation-cap",
+                  "translate",
+                  "person-simple-run",
+                  "mountains",
+                  "clock",
+                  "compass",
+                  "users-three"
+                ]
+              },
+              {
+                "slug": "name",
+                "type": "string",
+                "label": "Nombre"
+              },
+              {
+                "slug": "description",
+                "type": "text",
+                "label": "Descripción"
+              },
+              {
+                "slug": "link_label",
+                "type": "string",
+                "label": "Enlace, texto"
+              },
+              {
+                "slug": "link_href",
+                "type": "string",
+                "label": "Enlace, dirección"
+              }
+            ],
+            "maxItems": 6
+          }
+        },
+        {
+          "slug": "admissions_title",
+          "label": "Cierre: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "admissions_lead",
+          "label": "Cierre: bajada",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "admissions_primary_label",
+          "label": "Cierre: botón principal, texto",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "admissions_primary_href",
+          "label": "Cierre: botón principal, dirección",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "admissions_secondary_label",
+          "label": "Cierre: botón secundario, texto",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "admissions_secondary_href",
+          "label": "Cierre: botón secundario, dirección",
+          "type": "string",
+          "required": false,
+          "unique": false
+        }
+      ]
+    },
+    {
       "slug": "pages",
       "label": "Páginas",
       "labelSingular": "Página",
@@ -883,5 +1309,5 @@
       ]
     }
   ],
-  "version": "5cbc457e651448e9"
+  "version": "c710e66ac0fcb8d9"
 }

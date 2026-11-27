@@ -96,6 +96,58 @@ export interface LandingInstitucional {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface LandingNivele {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  hero_title?: string;
+  hero_lead?: string;
+  path_label?: string;
+  sections_label?: string;
+  initial_name?: string;
+  initial_span?: string;
+  initial_span_long?: string;
+  initial_description?: string;
+  initial_photo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  initial_facts?: { "key"?: string | null; "value"?: string | null }[];
+  initial_sections?: { "label"?: string | null; "href"?: string | null }[];
+  initial_cta_label?: string;
+  initial_cta_href?: string;
+  primary_name?: string;
+  primary_span?: string;
+  primary_span_long?: string;
+  primary_description?: string;
+  primary_photo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  primary_facts?: { "key"?: string | null; "value"?: string | null }[];
+  primary_sections?: { "label"?: string | null; "href"?: string | null }[];
+  primary_cta_label?: string;
+  primary_cta_href?: string;
+  secondary_name?: string;
+  secondary_span?: string;
+  secondary_span_long?: string;
+  secondary_description?: string;
+  secondary_photo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  secondary_facts?: { "key"?: string | null; "value"?: string | null }[];
+  secondary_sections?: { "label"?: string | null; "href"?: string | null }[];
+  secondary_cta_label?: string;
+  secondary_cta_href?: string;
+  cross_title?: string;
+  cross_areas?: { "icon"?: "scroll" | "t-shirt" | "list-checks" | "clipboard-text" | "graduation-cap" | "translate" | "person-simple-run" | "mountains" | "clock" | "compass" | "users-three" | null; "name"?: string | null; "description"?: string | null; "link_label"?: string | null; "link_href"?: string | null }[];
+  admissions_title?: string;
+  admissions_lead?: string;
+  admissions_primary_label?: string;
+  admissions_primary_href?: string;
+  admissions_secondary_label?: string;
+  admissions_secondary_href?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface Page {
   id: string;
   slug: string | null;
@@ -150,6 +202,7 @@ declare module "emdash" {
   interface EmDashCollections {
     landing_home: LandingHome;
     landing_institucional: LandingInstitucional;
+    landing_niveles: LandingNivele;
     pages: Page;
     site: Site;
   }
