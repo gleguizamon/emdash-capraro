@@ -1,0 +1,34 @@
+---
+import { getSeoMeta, getSiteSettings } from "emdash";
+import { PortableText } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+import { resolveStarterSiteIdentity } from "../utils/site-identity";
+import type { LoadedPage } from "../utils/pages";
+
+interface Props {
+	page: LoadedPage;
+}
+
+const { page } = Astro.props;
+const { siteTitle } = resolveStarterSiteIdentity(await getSiteSettings());
+
+const seo = getSeoMeta(page, {
+	siteTitle,
+	siteUrl: Astro.url.origin,
+	path: Astro.url.pathname.replace(/\/$/, ""),
+});
+---
+
+<Base
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	canonical={seo.canonical}
+	content={{ collection: "pages", id: page.data.id, slug: page.data.slug }}
+>
+	<article>
+		<h1 {...page.edit.title}>{page.data.title}</h1>
+
+		<PortableText value={page.data.content} />
+	</article>
+</Base>

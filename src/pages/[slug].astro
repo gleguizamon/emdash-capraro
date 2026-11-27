@@ -1,41 +1,17 @@
 ---
-import { getEmDashEntry, getSeoMeta, decodeSlug, getSiteSettings } from "emdash";
-import { PortableText } from "emdash/ui";
-import Base from "../layouts/Base.astro";
-import { resolveStarterSiteIdentity } from "../utils/site-identity";
+import { decodeSlug } from "emdash";
+import PageView from "../components/PageView.astro";
+import { DEFAULT_LOCALE } from "../i18n/ui";
+import { loadPage } from "../utils/pages";
 
 const slug = decodeSlug(Astro.params.slug);
+const result = slug ? await loadPage(slug, DEFAULT_LOCALE) : null;
 
-if (!slug) {
+if (!result) {
 	return Astro.rewrite("/404");
 }
 
-const { entry: page, cacheHint } = await getEmDashEntry("pages", slug);
-
-if (!page) {
-	return Astro.rewrite("/404");
-}
-
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
-const { siteTitle } = resolveStarterSiteIdentity(await getSiteSettings());
-
-const seo = getSeoMeta(page, {
-	siteTitle,
-	siteUrl: Astro.url.origin,
-	path: Astro.url.pathname.replace(/\/$/, ""),
-});
+if (Astro.cache?.enabled) Astro.cache.set(result.cacheHint);
 ---
 
-<Base
-	title={seo.title}
-	pageTitle={seo.ogTitle}
-	description={seo.description}
-	canonical={seo.canonical}
-	content={{ collection: "pages", id: page.data.id, slug }}
->
-	<article>
-		<h1 {...page.edit.title}>{page.data.title}</h1>
-
-		<PortableText value={page.data.content} />
-	</article>
-</Base>
+<PageView page={result.page} />

@@ -1,0 +1,21 @@
+---
+import { decodeSlug } from "emdash";
+import PageView from "../../components/PageView.astro";
+import { DEFAULT_LOCALE, isLocale } from "../../i18n/ui";
+import { loadPage } from "../../utils/pages";
+
+const { locale } = Astro.params;
+const slug = decodeSlug(Astro.params.slug);
+
+// Only prefixed locales live here: Spanish has no /es/ prefix.
+const result =
+	isLocale(locale) && locale !== DEFAULT_LOCALE && slug ? await loadPage(slug, locale) : null;
+
+if (!result) {
+	return Astro.rewrite("/404");
+}
+
+if (Astro.cache?.enabled) Astro.cache.set(result.cacheHint);
+---
+
+<PageView page={result.page} />

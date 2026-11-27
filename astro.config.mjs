@@ -6,6 +6,10 @@ import emdash from "emdash/astro";
 
 export default defineConfig({
 	output: "server",
+	i18n: {
+		defaultLocale: "es",
+		locales: ["es", "en", "de"],
+	},
 	adapter: cloudflare(),
 	image: {
 		layout: "constrained",
