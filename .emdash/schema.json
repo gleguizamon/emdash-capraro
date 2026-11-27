@@ -42,41 +42,6 @@
           "unique": false
         },
         {
-          "slug": "layout",
-          "label": "Secciones",
-          "type": "blocks",
-          "required": false,
-          "unique": false,
-          "validation": {
-            "allowedTypes": [
-              "hero",
-              "text",
-              "cards",
-              "figures",
-              "timeline",
-              "cta",
-              "logo_wall",
-              "gallery",
-              "accordion",
-              "tab_panel",
-              "table",
-              "link_list",
-              "embed",
-              "form",
-              "big_words",
-              "language_path",
-              "cycle",
-              "level_overview",
-              "contact_details",
-              "promotions",
-              "editions"
-            ],
-            "retiredTypes": [],
-            "minItems": 0,
-            "maxItems": 40
-          }
-        },
-        {
           "slug": "wp_id",
           "label": "ID en WordPress",
           "type": "integer",
@@ -189,5 +154,5 @@
       ]
     }
   ],
-  "version": "4c31f92f45546e22"
+  "version": "53a37c4c49b660fa"
 }
