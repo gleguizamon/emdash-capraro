@@ -1344,6 +1344,58 @@
 			]
 		},
 		{
+			"slug": "latest_news",
+			"label": "Últimas noticias",
+			"description": "Las noticias más recientes, opcionalmente de una sola categoría.",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "numeral",
+							"label": "Número romano (II.)",
+							"type": "string"
+						},
+						{
+							"slug": "title",
+							"label": "Título",
+							"type": "string"
+						},
+						{
+							"slug": "note",
+							"label": "Nota",
+							"type": "text"
+						},
+						{
+							"slug": "limit",
+							"label": "Cantidad de noticias",
+							"type": "integer",
+							"validation": {
+								"min": 1,
+								"max": 12
+							}
+						},
+						{
+							"slug": "category",
+							"label": "Solo esta categoría (slug, opcional)",
+							"type": "string"
+						},
+						{
+							"slug": "link_label",
+							"label": "Enlace a todas: texto",
+							"type": "string"
+						},
+						{
+							"slug": "link_href",
+							"label": "Enlace a todas: dirección",
+							"type": "string"
+						}
+					]
+				}
+			]
+		},
+		{
 			"slug": "editions",
 			"label": "Ediciones",
 			"description": "Ediciones anuales de un evento.",
@@ -1459,6 +1511,7 @@
 							"level_overview",
 							"contact_details",
 							"promotions",
+							"latest_news",
 							"editions"
 						],
 						"maxItems": 40
@@ -1481,6 +1534,71 @@
 					"label": "URL en el sitio anterior",
 					"type": "url",
 					"translatable": false
+				}
+			]
+		},
+		{
+			"slug": "posts",
+			"label": "Novedades",
+			"labelSingular": "Noticia",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"urlPattern": "/posts/{slug}",
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Título",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "excerpt",
+					"label": "Resumen",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "featured_image",
+					"label": "Foto principal",
+					"type": "image"
+				},
+				{
+					"slug": "content",
+					"label": "Texto",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "gallery",
+					"label": "Galería",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "image",
+								"label": "Foto",
+								"type": "image",
+								"required": true
+							},
+							{
+								"slug": "caption",
+								"label": "Epígrafe",
+								"type": "string"
+							}
+						],
+						"maxItems": 120
+					}
+				},
+				{
+					"slug": "author_name",
+					"label": "Autor",
+					"type": "string"
 				}
 			]
 		},
@@ -1560,6 +1678,35 @@
 					"slug": "footer_note",
 					"label": "Texto del pie",
 					"type": "text"
+				}
+			]
+		}
+	],
+	"taxonomies": [
+		{
+			"name": "category",
+			"label": "Categorías",
+			"labelSingular": "Categoría",
+			"hierarchical": false,
+			"collections": [
+				"posts"
+			],
+			"terms": [
+				{
+					"slug": "destacada",
+					"label": "Destacada"
+				},
+				{
+					"slug": "novedades",
+					"label": "Novedades"
+				},
+				{
+					"slug": "novedades-acga",
+					"label": "Novedades ACGA"
+				},
+				{
+					"slug": "eppa",
+					"label": "Eppa"
 				}
 			]
 		}

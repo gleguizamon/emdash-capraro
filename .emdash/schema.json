@@ -69,6 +69,7 @@
               "level_overview",
               "contact_details",
               "promotions",
+              "latest_news",
               "editions"
             ],
             "retiredTypes": [],
@@ -87,6 +88,79 @@
           "slug": "legacy_url",
           "label": "URL en el sitio anterior",
           "type": "url",
+          "required": false,
+          "unique": false
+        }
+      ]
+    },
+    {
+      "slug": "posts",
+      "label": "Novedades",
+      "labelSingular": "Noticia",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "hidden": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Título",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "slug": "excerpt",
+          "label": "Resumen",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "featured_image",
+          "label": "Foto principal",
+          "type": "image",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "content",
+          "label": "Texto",
+          "type": "portableText",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "gallery",
+          "label": "Galería",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "image",
+                "label": "Foto",
+                "type": "image",
+                "required": true
+              },
+              {
+                "slug": "caption",
+                "label": "Epígrafe",
+                "type": "string"
+              }
+            ],
+            "maxItems": 120
+          }
+        },
+        {
+          "slug": "author_name",
+          "label": "Autor",
+          "type": "string",
           "required": false,
           "unique": false
         }
@@ -189,5 +263,5 @@
       ]
     }
   ],
-  "version": "4c31f92f45546e22"
+  "version": "17e43e86d34127f9"
 }
