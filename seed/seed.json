@@ -306,7 +306,8 @@
 					"label": "Equipo: botón, dirección",
 					"type": "string"
 				}
-			]
+			],
+			"urlPattern": "/"
 		},
 		{
 			"slug": "landing_institucional",
@@ -626,7 +627,8 @@
 					"label": "Cierre: botón secundario, dirección",
 					"type": "string"
 				}
-			]
+			],
+			"urlPattern": "/institucional"
 		},
 		{
 			"slug": "landing_niveles",
@@ -974,7 +976,8 @@
 					"label": "Cierre: botón secundario, dirección",
 					"type": "string"
 				}
-			]
+			],
+			"urlPattern": "/niveles"
 		},
 		{
 			"slug": "landing_nivel",
@@ -1317,7 +1320,8 @@
 					"label": "Cierre: botón secundario, dirección",
 					"type": "string"
 				}
-			]
+			],
+			"urlPattern": "/{slug}"
 		},
 		{
 			"slug": "site",
