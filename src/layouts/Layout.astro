@@ -40,6 +40,15 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isHome = path === "/" || LOCALES.some((l) => path === `/${l}`);
 const languages = await languageLinks(locale, content, isHome);
 
+// The home lives at the locale root (/, /en, /de), not at its slug (/inicio): EmDash would build its canonical
+// and hreflang from the slug, so on the home they come from the language links instead.
+const origin = Astro.site?.origin ?? Astro.url.origin;
+const homeAlternates = isHome
+	? [
+			...languages.filter((l) => l.href || l.current).map((l) => ({ hreflang: l.locale, href: `${origin}${l.href ?? homeHref}` })),
+			{ hreflang: "x-default", href: `${origin}/` },
+		]
+	: [];
 const pageCtx = createPublicPageContext({
 	Astro,
 	kind: content ? "content" : "custom",
@@ -47,9 +56,9 @@ const pageCtx = createPublicPageContext({
 	title: fullTitle,
 	pageTitle: pageTitle ?? title ?? siteName,
 	description: description ?? undefined,
-	canonical,
+	canonical: isHome ? `${origin}${homeHref}` : canonical,
 	image,
-	content,
+	content: isHome ? undefined : content,
 	siteName,
 });
 
@@ -68,6 +77,7 @@ const indexable = import.meta.env.PUBLIC_SITE_INDEXABLE === "true";
 		<Font cssVariable="--font-figtree" preload={[{ subset: "latin", style: "normal" }]} />
 		<title>{fullTitle}</title>
 		<EmDashHead page={pageCtx} />
+		{homeAlternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
 		<slot name="head" />
 	</head>
 	<body class:list={[fullscreen && "flex min-h-svh flex-col"]}>

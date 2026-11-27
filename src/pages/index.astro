@@ -1,15 +1,16 @@
 ---
-import PageView from "../components/PageView.astro";
+import RenderPage from "../components/RenderPage.astro";
 import { DEFAULT_LOCALE } from "../i18n/ui";
-import { loadHome } from "../utils/pages";
+import { loadHome, resolveView } from "../utils/pages";
 
 const result = await loadHome(DEFAULT_LOCALE);
+const view = result ? await resolveView(result.page, DEFAULT_LOCALE) : null;
 
-if (!result) {
+if (!result || !view) {
 	return Astro.rewrite("/404");
 }
 
 if (Astro.cache?.enabled) Astro.cache.set(result.cacheHint);
 ---
 
-<PageView page={result.page} />
+<RenderPage view={view} />

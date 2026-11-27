@@ -1,6 +1,279 @@
 {
   "collections": [
     {
+      "slug": "landing_home",
+      "label": "Landing: Inicio",
+      "labelSingular": "Inicio",
+      "description": "Textos, fotos y enlaces de la página de inicio. Una sola entrada (home), traducida a cada idioma. Los enlaces internos se escriben con la dirección en español (/inscripciones): en inglés y alemán apuntan solos a la traducción.",
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "hidden": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Nombre interno",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "slug": "hero_heading",
+          "label": "Portada: título",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "hero_lead",
+          "label": "Portada: bajada",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "hero_primary_label",
+          "label": "Portada: botón principal, texto",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "hero_primary_href",
+          "label": "Portada: botón principal, dirección",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "hero_secondary_label",
+          "label": "Portada: botón secundario, texto",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "hero_secondary_href",
+          "label": "Portada: botón secundario, dirección",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "hero_photo",
+          "label": "Portada: foto (se ve mientras carga el video)",
+          "type": "image",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "hero_video",
+          "label": "Portada: video (MP4 corto, sin sonido)",
+          "type": "file",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "history_phrase",
+          "label": "Historia: frase",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "history_link_label",
+          "label": "Historia: enlace, texto",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "history_link_href",
+          "label": "Historia: enlace, dirección",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "levels_title",
+          "label": "Niveles: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "levels_lead",
+          "label": "Niveles: bajada",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "levels_link_label",
+          "label": "Niveles: texto oculto de los enlaces (lectores de pantalla)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "levels_photo",
+          "label": "Niveles: foto general",
+          "type": "image",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "levels_caption",
+          "label": "Niveles: epígrafe de la foto general",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "levels",
+          "label": "Niveles",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "name",
+                "label": "Nombre",
+                "type": "string"
+              },
+              {
+                "slug": "description",
+                "label": "Descripción",
+                "type": "text"
+              },
+              {
+                "slug": "href",
+                "label": "Dirección",
+                "type": "string"
+              },
+              {
+                "slug": "photo",
+                "label": "Foto (al pasar el mouse)",
+                "type": "image"
+              }
+            ],
+            "maxItems": 6
+          }
+        },
+        {
+          "slug": "quick_links_title",
+          "label": "Accesos rápidos: título oculto",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "quick_links_label",
+          "label": "Accesos rápidos: texto de los enlaces",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "quick_links",
+          "label": "Accesos rápidos",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "title",
+                "label": "Título",
+                "type": "string"
+              },
+              {
+                "slug": "icon",
+                "label": "Ícono",
+                "type": "select",
+                "options": [
+                  "scroll",
+                  "t-shirt",
+                  "list-checks",
+                  "clipboard-text",
+                  "graduation-cap",
+                  "translate",
+                  "person-simple-run",
+                  "mountains",
+                  "clock",
+                  "compass",
+                  "users-three"
+                ]
+              },
+              {
+                "slug": "href",
+                "label": "Dirección",
+                "type": "string"
+              }
+            ],
+            "maxItems": 10
+          }
+        },
+        {
+          "slug": "certifications_title",
+          "label": "Certificaciones: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "certifications",
+          "label": "Certificaciones y convenios",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "name",
+                "label": "Nombre",
+                "type": "string"
+              },
+              {
+                "slug": "url",
+                "label": "Dirección web",
+                "type": "url"
+              },
+              {
+                "slug": "logo",
+                "label": "Logo",
+                "type": "image"
+              }
+            ],
+            "maxItems": 12
+          }
+        },
+        {
+          "slug": "team_title",
+          "label": "Equipo: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "team_cta_label",
+          "label": "Equipo: botón, texto",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "team_cta_href",
+          "label": "Equipo: botón, dirección",
+          "type": "string",
+          "required": false,
+          "unique": false
+        }
+      ]
+    },
+    {
       "slug": "pages",
       "label": "Páginas",
       "labelSingular": "Página",
@@ -54,6 +327,29 @@
           "type": "url",
           "required": false,
           "unique": false
+        },
+        {
+          "slug": "template",
+          "label": "Diseño",
+          "type": "select",
+          "required": false,
+          "unique": false,
+          "defaultValue": "generic",
+          "validation": {
+            "options": [
+              "generic",
+              "home",
+              "institucional",
+              "niveles",
+              "nivel",
+              "idiomas",
+              "asociacion",
+              "expo_uni",
+              "inscripciones",
+              "contacto",
+              "exalumnos"
+            ]
+          }
         }
       ]
     },
@@ -150,9 +446,42 @@
           "type": "text",
           "required": false,
           "unique": false
+        },
+        {
+          "slug": "logo_mark",
+          "label": "Escudo (header)",
+          "type": "image",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "logo_on_dark",
+          "label": "Logo sobre fondo oscuro (pie)",
+          "type": "image",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "cta_label",
+          "label": "Botón del header: texto (Inscripciones)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "cta_page",
+          "label": "Botón del header: página",
+          "type": "reference",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "targetCollection": "pages",
+            "relation": "site_cta_page",
+            "relationSide": "parent"
+          }
         }
       ]
     }
   ],
-  "version": "53a37c4c49b660fa"
+  "version": "7b9134f03959682e"
 }

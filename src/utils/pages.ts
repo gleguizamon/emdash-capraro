@@ -1,5 +1,6 @@
 import { getEmDashEntry, getTranslations } from "emdash";
 import type { Locale } from "../i18n/ui";
+import { landingKey, loadLanding, type LandingKey } from "./landings";
 
 /** Load a page in exactly one locale. No fallback: a missing translation returns null (404). */
 export async function loadPage(slug: string, locale: Locale) {
@@ -21,4 +22,17 @@ export async function loadHome(locale: Locale) {
 	const { translations } = await getTranslations("pages", source.page.data.id);
 	const tr = translations?.find((x) => x.locale === locale && x.status === "published" && x.slug);
 	return tr?.slug ? loadPage(tr.slug, locale) : null;
+}
+
+/** What a loaded page renders: its landing design (with the landing data) or the generic page */
+export type PageView =
+	| { kind: "generic"; page: LoadedPage }
+	| { kind: "landing"; key: LandingKey; page: LoadedPage; data: Record<string, unknown> };
+
+/** null when the page is a landing whose data is missing in `locale` (the route answers 404) */
+export async function resolveView(page: LoadedPage, locale: Locale): Promise<PageView | null> {
+	const key = landingKey((page.data as { template?: unknown }).template);
+	if (!key) return { kind: "generic", page };
+	const data = await loadLanding<Record<string, unknown>>(key, locale);
+	return data ? { kind: "landing", key, page, data } : null;
 }

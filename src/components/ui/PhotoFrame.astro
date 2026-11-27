@@ -24,6 +24,8 @@ interface Props {
   image?: ImageValue | null;
   alt?: string;
   sizes?: string;
+  /** Largest width served (originals can be 6000px): the src and the top of the srcset */
+  maxWidth?: number;
   aspect?: string;
   fill?: boolean;
   frame?: "rounded" | "square" | "line" | "panel";
@@ -41,6 +43,7 @@ const {
   image,
   alt,
   sizes = "100vw",
+  maxWidth = 1920,
   aspect,
   fill = false,
   frame = "rounded",
@@ -56,6 +59,10 @@ const {
 
 const img = image && (image.id || image.src) ? image : null;
 const hasContent = Astro.slots.has("default");
+// Served size: never wider than maxWidth, keeping the original ratio
+const ratio = img?.width && img?.height ? img.height / img.width : undefined;
+const servedWidth = img?.width ? Math.min(img.width, maxWidth) : undefined;
+const servedHeight = servedWidth && ratio ? Math.round(servedWidth * ratio) : undefined;
 const cover = Boolean(aspect) || fill;
 // A base height utility in `class` (h-[560px], h-80; not lg:h-...) replaces the default h-full of `fill`
 const ownHeight = /(?:^|\s)h-/.test(className ?? "");
@@ -74,6 +81,8 @@ const radius = { rounded: "rounded-brand", square: "", line: "border border-gray
         image={img}
         alt={alt}
         sizes={sizes}
+        width={servedWidth}
+        height={servedHeight}
         priority={priority}
         class:list={[cover ? "absolute inset-0 h-full w-full object-cover" : "block h-auto w-full", imgClass]}
         data-parallax={parallax === "hero" ? "hero" : parallax ? "" : undefined}

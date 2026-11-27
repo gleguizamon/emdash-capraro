@@ -1,8 +1,8 @@
 ---
 import { decodeSlug } from "emdash";
-import PageView from "../../components/PageView.astro";
+import RenderPage from "../../components/RenderPage.astro";
 import { DEFAULT_LOCALE, isLocale } from "../../i18n/ui";
-import { loadPage } from "../../utils/pages";
+import { loadPage, resolveView } from "../../utils/pages";
 
 const { locale } = Astro.params;
 const slug = decodeSlug(Astro.params.slug);
@@ -11,11 +11,13 @@ const slug = decodeSlug(Astro.params.slug);
 const result =
 	isLocale(locale) && locale !== DEFAULT_LOCALE && slug ? await loadPage(slug, locale) : null;
 
-if (!result) {
+const view = result && isLocale(locale) ? await resolveView(result.page, locale) : null;
+
+if (!result || !view) {
 	return Astro.rewrite("/404");
 }
 
 if (Astro.cache?.enabled) Astro.cache.set(result.cacheHint);
 ---
 
-<PageView page={result.page} />
+<RenderPage view={view} />

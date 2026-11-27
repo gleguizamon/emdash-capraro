@@ -1,0 +1,316 @@
+---
+// Home: Pencil frame "Home" (ijvc6), the approved design, ported from the Sanity frontend.
+// Content: the `landing_home` entry "home" in the page locale (src/utils/landings.ts), one field per section.
+// The `pages` entry "inicio" (template "home") gives the title, SEO and translations.
+// Top bar, menu and footer of the frame are the shared chrome (Layout). No news section: the school dropped it.
+import { Image } from "emdash/ui";
+import Layout from "../../layouts/Layout.astro";
+import Container from "../ui/Container.astro";
+import PhotoFrame from "../ui/PhotoFrame.astro";
+import Button from "../ui/Button.astro";
+import TextLink from "../ui/TextLink.astro";
+import SectionTitle from "../ui/SectionTitle.astro";
+import Divider from "../ui/Divider.astro";
+import ScrollWords from "../ui/ScrollWords.astro";
+import Icon from "../ui/Icon.astro";
+import type { IconName } from "../ui/icons";
+import { toLocale } from "../../i18n/ui";
+import type { ImageValue } from "../../utils/media";
+import type { LoadedPage } from "../../utils/pages";
+import { fileUrl, hasImage, hrefs, type FileValue } from "../../utils/landings";
+import { localizeHref } from "../../utils/links";
+
+export interface HomeData {
+	hero_heading?: string;
+	hero_lead?: string;
+	hero_primary_label?: string;
+	hero_primary_href?: string;
+	hero_secondary_label?: string;
+	hero_secondary_href?: string;
+	hero_photo?: ImageValue;
+	hero_video?: FileValue;
+	history_phrase?: string;
+	history_link_label?: string;
+	history_link_href?: string;
+	levels_title?: string;
+	levels_lead?: string;
+	levels_link_label?: string;
+	levels_photo?: ImageValue;
+	levels_caption?: string;
+	levels?: { name?: string; description?: string; href?: string; photo?: ImageValue }[];
+	quick_links_title?: string;
+	quick_links_label?: string;
+	quick_links?: { title?: string; icon?: IconName; href?: string }[];
+	certifications_title?: string;
+	certifications?: { name?: string; url?: string; logo?: ImageValue }[];
+	team_title?: string;
+	team_cta_label?: string;
+	team_cta_href?: string;
+}
+
+interface Props {
+	page: LoadedPage;
+	data: HomeData;
+}
+
+const { page, data } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const links = await hrefs(
+	{
+		primary: data.hero_primary_href,
+		secondary: data.hero_secondary_href,
+		history: data.history_link_href,
+		team: data.team_cta_href,
+	},
+	locale,
+);
+const levels = await Promise.all(
+	(data.levels ?? []).map(async (level) => ({ ...level, href: level.href ? await localizeHref(level.href, locale) : undefined })),
+);
+const quickLinks = await Promise.all(
+	(data.quick_links ?? []).map(async (item) => ({ ...item, href: item.href ? await localizeHref(item.href, locale) : undefined })),
+);
+const certifications = data.certifications ?? [];
+const logos = certifications.filter((c) => hasImage(c.logo));
+
+const heroImage = hasImage(data.hero_photo) ? data.hero_photo : null;
+const heroVideo = fileUrl(data.hero_video);
+
+// ---- Niveles: the general photo plus one photo per level, stacked in the same frame ----
+const levelFrames = [
+	...(hasImage(data.levels_photo) ? [{ key: "default", image: data.levels_photo, caption: data.levels_caption }] : []),
+	...levels.flatMap((level, i) => (hasImage(level.photo) ? [{ key: `level-${i}`, image: level.photo, caption: level.name }] : [])),
+];
+// The first frame is shown at rest; hovering or focusing level i shows its frame instead. One rule per level
+// with a photo (CSS cannot loop), so the frames are generated here.
+const restKey = levelFrames[0]?.key;
+const levelCss = levelFrames
+	.filter((f) => f.key.startsWith("level-"))
+	.map((f) => {
+		const i = f.key.slice(6);
+		const active = `.home-levels:has(li[data-level="${i}"]:is(:hover, :focus-within))`;
+		return `${active} [data-photo="${restKey}"] { opacity: 0; } ${active} [data-photo="${f.key}"] { opacity: 1; transform: none; }`;
+	})
+	.concat(restKey ? [`.home-levels [data-photo="${restKey}"] { opacity: 1; transform: none; }`] : [])
+	.join("\n");
+---
+
+<Layout description={page.data.excerpt} content={{ collection: "pages", id: page.data.id, slug: page.data.slug }} wide>
+	{/* I. Portada (LCP: hero image, eager + fetchpriority high) */}
+	{/* Height on the section: PhotoFrame `fill` makes the figure h-full of it */}
+	<section aria-labelledby="home-titulo" class="h-[520px] sm:h-[500px] lg:h-[540px]">
+		<PhotoFrame image={heroImage} sizes="100vw" fill veil priority parallax="hero" frame="square">
+			{heroVideo && (
+				<>
+					{/* Muted loop over the photo (the photo stays below as the LCP). Hidden with reduced motion. */}
+					<video class="hero-video absolute inset-0 h-full w-full object-cover" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+						<source src={heroVideo} type={data.hero_video?.mimeType ?? "video/mp4"} />
+					</video>
+					<div aria-hidden="true" class="hero-video absolute inset-0 bg-linear-to-b from-transparent from-20% to-veil"></div>
+				</>
+			)}
+			<div aria-hidden="true" class="absolute inset-0 bg-linear-to-t from-gray-950/60 to-transparent to-80% lg:hidden"></div>
+			<div class="absolute inset-x-0 bottom-0 z-10">
+				<Container class="pb-10 sm:pb-12 lg:pb-14">
+					<div class="flex max-w-[760px] flex-col gap-5 sm:gap-6">
+						<h1
+							id="home-titulo"
+							class="font-display text-[clamp(2.125rem,1.5rem+2.6vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-balance text-white lg:text-wrap"
+							data-hero-in
+						>
+							{data.hero_heading}
+						</h1>
+						{data.hero_lead && (
+							<p class="max-w-[560px] font-body text-lead text-gray-100" data-hero-in style="--i: 1">
+								{data.hero_lead}
+							</p>
+						)}
+						<div class="flex flex-wrap gap-3 sm:gap-5" data-hero-in style="--i: 2">
+							{data.hero_primary_label && links.primary && <Button href={links.primary}>{data.hero_primary_label}</Button>}
+							{data.hero_secondary_label && links.secondary && <Button href={links.secondary} variant="light">{data.hero_secondary_label}</Button>}
+						</div>
+					</div>
+				</Container>
+			</div>
+		</PhotoFrame>
+	</section>
+
+	{/* Historia */}
+	{data.history_phrase && (
+		<section aria-label={data.history_link_label ?? data.history_phrase}>
+			<Container class="flex flex-col items-center gap-6 pt-12 text-center sm:pt-14 lg:gap-6 lg:pt-16">
+				<Divider variant="accent" reveal />
+				<ScrollWords
+					text={data.history_phrase}
+					class="mx-auto max-w-[960px] text-balance font-display text-[clamp(2rem,1.55rem+2vw,3rem)] font-medium leading-[1.12] tracking-[-0.017em] text-gray-950"
+				/>
+				{data.history_link_label && links.history && (
+					<TextLink href={links.history} size={17} arrow={false} class="min-h-11 self-center">
+						{data.history_link_label}
+					</TextLink>
+				)}
+				{/* Static hairline closing the section (no animation) */}
+				<Divider variant="hairline" class="mt-6 lg:mt-8" />
+			</Container>
+		</section>
+	)}
+
+	{/* II. Niveles: one list with hairline rules. The frame on the right shows the general photo; hovering or
+	     focusing a level crossfades to that level's photo in the same frame (CSS :has, no JS, see levelCss).
+	     Rows rise one after another (data-reveal-stagger). */}
+	{levels.length > 0 && (
+		<section aria-labelledby="home-niveles" class="home-levels">
+			<Container class="py-12 sm:py-14 lg:py-16">
+				<div class:list={["grid gap-8 lg:gap-12 xl:gap-16", levelFrames.length > 0 && "lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,420px)]"]}>
+					<div class="flex flex-col gap-8 lg:gap-10">
+						<div class="flex flex-col gap-4 lg:gap-5">
+							<SectionTitle title={data.levels_title ?? ""} id="home-niveles" size="md" reveal />
+							{data.levels_lead && (
+								<p class="max-w-[560px] font-body text-lead text-gray-700" data-reveal="fade-up">
+									{data.levels_lead}
+								</p>
+							)}
+						</div>
+						<ul class="border-t border-gray-950" data-reveal-stagger>
+							{levels.map((level, i) => (
+								<li class="border-b border-gray-300" data-level={i}>
+									<a href={level.href} class="group flex items-center gap-5 py-5 no-underline lg:gap-8 xl:gap-8 xl:py-6">
+										<span class="flex min-w-0 flex-1 flex-col gap-2 transition-transform duration-500 ease-out motion-safe:group-hover:translate-x-2 motion-safe:group-focus-visible:translate-x-2">
+											<span class="font-display text-[26px] font-semibold leading-[1.05] text-gray-950 xl:text-[32px]">
+												{level.name}
+												{data.levels_link_label && <span class="sr-only">. {data.levels_link_label}</span>}
+											</span>
+											<span class="max-w-[520px] text-[15px] leading-[1.55] text-gray-700 lg:text-base">{level.description}</span>
+										</span>
+										<span
+											aria-hidden="true"
+											class="flex size-10 shrink-0 items-center justify-center rounded-full border border-gray-400 text-gray-950 transition-colors duration-300 group-hover:border-accent group-hover:bg-accent group-focus-visible:border-accent group-focus-visible:bg-accent"
+										>
+											<Icon name="arrow-right" size={18} class="transition-transform duration-300 motion-safe:group-hover:translate-x-0.5" />
+										</span>
+									</a>
+								</li>
+							))}
+						</ul>
+					</div>
+					{levelFrames.length > 0 && (
+						<figure class="order-first lg:order-none lg:sticky lg:top-32 lg:self-start" data-reveal="fade-up">
+							<div class="relative aspect-[4/3] overflow-hidden rounded-brand bg-gray-100 sm:aspect-[3/2] lg:aspect-[4/5]">
+								{levelFrames.map((frame) => (
+									<Image
+										image={frame.image}
+										alt={frame.key === "default" ? frame.image.alt : ""}
+										sizes="(min-width: 1280px) 420px, (min-width: 1024px) 340px, 100vw"
+										width={840}
+										height={frame.image.width && frame.image.height ? Math.round((840 * frame.image.height) / frame.image.width) : 560}
+										class="levels-photo absolute inset-0 h-full w-full object-cover"
+										data-photo={frame.key}
+									/>
+								))}
+							</div>
+							<div class="relative mt-3 min-h-5 font-body text-[13px] text-gray-600">
+								{levelFrames.map((frame) => frame.caption && (
+									<figcaption class="levels-caption absolute inset-x-0 top-0" data-photo={frame.key} aria-hidden={frame.key === restKey ? undefined : "true"}>{frame.caption}</figcaption>
+								))}
+							</div>
+						</figure>
+					)}
+				</div>
+			</Container>
+			<style is:inline set:html={levelCss}></style>
+		</section>
+	)}
+
+	{/* Accesos rápidos */}
+	{quickLinks.length > 0 && (
+		<section aria-labelledby="home-accesos" class="bg-gray-100">
+			<Container class="py-10 lg:py-12">
+				<h2 id="home-accesos" class="sr-only">{data.quick_links_title}</h2>
+				<div class="overflow-hidden">
+					<ul class="-ml-5 grid grid-cols-2 gap-y-10 sm:grid-cols-3 xl:ml-0 xl:grid-cols-5" data-reveal-stagger>
+						{quickLinks.map((item) => (
+							<li class="border-l border-gray-300 pr-3 pl-5 xl:px-5 xl:first:border-l-0 xl:first:pl-0">
+								<a href={item.href} class="group flex h-full flex-col items-start gap-4 no-underline">
+									{item.icon && <Icon name={item.icon} size={32} class="text-gray-800" />}
+									<span class="font-display text-[20px] font-semibold leading-[1.1] text-gray-950 sm:text-[22px] xl:max-[1399px]:text-[20px]">{item.title}</span>
+									{data.quick_links_label && (
+										<span class="mt-auto text-[15px] font-semibold text-accent-ink group-hover:underline group-hover:underline-offset-4">
+											{data.quick_links_label}
+										</span>
+									)}
+								</a>
+							</li>
+						))}
+					</ul>
+				</div>
+			</Container>
+		</section>
+	)}
+
+	{/* Certificaciones y convenios: logos, or the names while there are no logos */}
+	{certifications.length > 0 && (
+		<section aria-labelledby="home-certificaciones">
+			<Container class="py-12 sm:py-14 lg:py-16">
+				<h2 id="home-certificaciones" class="font-display text-[clamp(1.5rem,1.3rem+0.9vw,2rem)] font-semibold leading-[1.15] tracking-[-0.01em] text-gray-950" data-reveal="fade-up">
+					{data.certifications_title}
+				</h2>
+				<ul class="mt-6 grid grid-cols-2 pt-px pl-px lg:mt-8 lg:grid-cols-4" data-reveal-stagger>
+					{logos.length > 0
+						? logos.map((item) => (
+								<li class="-mt-px -ml-px flex h-20 items-center justify-center border border-gray-200 px-4">
+									{item.url ? (
+										<a href={item.url} rel="noopener noreferrer" class="flex min-h-11 items-center">
+											<Image image={item.logo} alt={item.name ?? item.logo?.alt} height={56} width={134} placeholder={false} class="h-auto max-h-14 w-auto max-w-full" />
+										</a>
+									) : (
+										<Image image={item.logo} alt={item.name ?? item.logo?.alt} height={56} width={134} placeholder={false} class="h-auto max-h-14 w-auto max-w-full" />
+									)}
+								</li>
+							))
+						: certifications.map((item) => (
+								<li class="-mt-px -ml-px flex h-20 items-center justify-center border border-gray-200 px-4 text-center text-[15px] font-semibold leading-[1.3] text-gray-600">
+									{item.name}
+								</li>
+							))}
+				</ul>
+			</Container>
+		</section>
+	)}
+
+	{/* Equipo: a quiet closing line, not a section of its own */}
+	{data.team_title && (
+		<section aria-labelledby="home-equipo" class="border-t border-gray-200">
+			<Container class="flex flex-col items-start gap-2 py-8 sm:flex-row sm:items-center sm:justify-between sm:gap-8 lg:py-10" data-reveal="fade-up">
+				<h2 id="home-equipo" class="font-display text-[22px] font-semibold leading-tight text-gray-950">{data.team_title}</h2>
+				{data.team_cta_label && links.team && <TextLink href={links.team} size={16} class="min-h-11 shrink-0">{data.team_cta_label}</TextLink>}
+			</Container>
+		</section>
+	)}
+</Layout>
+
+<style is:global>
+	@media (prefers-reduced-motion: reduce) {
+		.hero-video {
+			display: none;
+		}
+	}
+	/* Niveles: stacked photos and captions, all hidden but the active one (rules in levelCss) */
+	.home-levels .levels-photo,
+	.home-levels .levels-caption {
+		opacity: 0;
+		transition: opacity 600ms ease;
+	}
+	.home-levels .levels-photo {
+		transform: scale(1.04);
+		transition:
+			opacity 600ms ease,
+			transform 1200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.home-levels .levels-photo,
+		.home-levels .levels-caption {
+			transition: none;
+			transform: none;
+		}
+	}
+</style>

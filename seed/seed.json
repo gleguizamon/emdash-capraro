@@ -49,6 +49,28 @@
 					"searchable": true
 				},
 				{
+					"slug": "template",
+					"label": "Diseño",
+					"type": "select",
+					"translatable": false,
+					"defaultValue": "generic",
+					"validation": {
+						"options": [
+							"generic",
+							"home",
+							"institucional",
+							"niveles",
+							"nivel",
+							"idiomas",
+							"asociacion",
+							"expo_uni",
+							"inscripciones",
+							"contacto",
+							"exalumnos"
+						]
+					}
+				},
+				{
 					"slug": "wp_id",
 					"label": "ID en WordPress",
 					"type": "integer",
@@ -59,6 +81,230 @@
 					"label": "URL en el sitio anterior",
 					"type": "url",
 					"translatable": false
+				}
+			]
+		},
+		{
+			"slug": "landing_home",
+			"label": "Landing: Inicio",
+			"labelSingular": "Inicio",
+			"description": "Textos, fotos y enlaces de la página de inicio. Una sola entrada (home), traducida a cada idioma. Los enlaces internos se escriben con la dirección en español (/inscripciones): en inglés y alemán apuntan solos a la traducción.",
+			"group": "Landings",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"routable": false,
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Nombre interno",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "hero_heading",
+					"label": "Portada: título",
+					"type": "text"
+				},
+				{
+					"slug": "hero_lead",
+					"label": "Portada: bajada",
+					"type": "text"
+				},
+				{
+					"slug": "hero_primary_label",
+					"label": "Portada: botón principal, texto",
+					"type": "string"
+				},
+				{
+					"slug": "hero_primary_href",
+					"label": "Portada: botón principal, dirección",
+					"type": "string"
+				},
+				{
+					"slug": "hero_secondary_label",
+					"label": "Portada: botón secundario, texto",
+					"type": "string"
+				},
+				{
+					"slug": "hero_secondary_href",
+					"label": "Portada: botón secundario, dirección",
+					"type": "string"
+				},
+				{
+					"slug": "hero_photo",
+					"label": "Portada: foto (se ve mientras carga el video)",
+					"type": "image"
+				},
+				{
+					"slug": "hero_video",
+					"label": "Portada: video (MP4 corto, sin sonido)",
+					"type": "file",
+					"translatable": false
+				},
+				{
+					"slug": "history_phrase",
+					"label": "Historia: frase",
+					"type": "text"
+				},
+				{
+					"slug": "history_link_label",
+					"label": "Historia: enlace, texto",
+					"type": "string"
+				},
+				{
+					"slug": "history_link_href",
+					"label": "Historia: enlace, dirección",
+					"type": "string"
+				},
+				{
+					"slug": "levels_title",
+					"label": "Niveles: título",
+					"type": "string"
+				},
+				{
+					"slug": "levels_lead",
+					"label": "Niveles: bajada",
+					"type": "text"
+				},
+				{
+					"slug": "levels_link_label",
+					"label": "Niveles: texto oculto de los enlaces (lectores de pantalla)",
+					"type": "string"
+				},
+				{
+					"slug": "levels_photo",
+					"label": "Niveles: foto general",
+					"type": "image"
+				},
+				{
+					"slug": "levels_caption",
+					"label": "Niveles: epígrafe de la foto general",
+					"type": "string"
+				},
+				{
+					"slug": "levels",
+					"label": "Niveles",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "name",
+								"label": "Nombre",
+								"type": "string"
+							},
+							{
+								"slug": "description",
+								"label": "Descripción",
+								"type": "text"
+							},
+							{
+								"slug": "href",
+								"label": "Dirección",
+								"type": "string"
+							},
+							{
+								"slug": "photo",
+								"label": "Foto (al pasar el mouse)",
+								"type": "image"
+							}
+						],
+						"maxItems": 6
+					}
+				},
+				{
+					"slug": "quick_links_title",
+					"label": "Accesos rápidos: título oculto",
+					"type": "string"
+				},
+				{
+					"slug": "quick_links_label",
+					"label": "Accesos rápidos: texto de los enlaces",
+					"type": "string"
+				},
+				{
+					"slug": "quick_links",
+					"label": "Accesos rápidos",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "title",
+								"label": "Título",
+								"type": "string"
+							},
+							{
+								"slug": "icon",
+								"label": "Ícono",
+								"type": "select",
+								"options": [
+									"scroll",
+									"t-shirt",
+									"list-checks",
+									"clipboard-text",
+									"graduation-cap",
+									"translate",
+									"person-simple-run",
+									"mountains",
+									"clock",
+									"compass",
+									"users-three"
+								]
+							},
+							{
+								"slug": "href",
+								"label": "Dirección",
+								"type": "string"
+							}
+						],
+						"maxItems": 10
+					}
+				},
+				{
+					"slug": "certifications_title",
+					"label": "Certificaciones: título",
+					"type": "string"
+				},
+				{
+					"slug": "certifications",
+					"label": "Certificaciones y convenios",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "name",
+								"label": "Nombre",
+								"type": "string"
+							},
+							{
+								"slug": "url",
+								"label": "Dirección web",
+								"type": "url"
+							},
+							{
+								"slug": "logo",
+								"label": "Logo",
+								"type": "image"
+							}
+						],
+						"maxItems": 12
+					}
+				},
+				{
+					"slug": "team_title",
+					"label": "Equipo: título",
+					"type": "string"
+				},
+				{
+					"slug": "team_cta_label",
+					"label": "Equipo: botón, texto",
+					"type": "string"
+				},
+				{
+					"slug": "team_cta_href",
+					"label": "Equipo: botón, dirección",
+					"type": "string"
 				}
 			]
 		},
