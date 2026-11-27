@@ -41,6 +41,59 @@ export interface LandingHome {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface LandingInstitucional {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  hero_title?: string;
+  hero_lead?: string;
+  hero_facts?: { "value"?: string | null; "label"?: string | null }[];
+  hero_photo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  hero_caption?: string;
+  subnav?: { "label"?: string | null; "href"?: string | null }[];
+  proposal_title?: string;
+  proposal_note?: string;
+  proposal_quote?: string;
+  proposal_paragraphs?: string;
+  proposal_link_label?: string;
+  proposal_link_href?: string;
+  proposal_related_title?: string;
+  proposal_related?: { "label"?: string | null; "href"?: string | null }[];
+  building_title?: string;
+  building_location?: string;
+  building_figures?: { "value"?: string | null; "label"?: string | null; "count"?: boolean | null }[];
+  building_link_label?: string;
+  building_link_href?: string;
+  phones_eyebrow?: string;
+  phones_title?: string;
+  phones_lead?: string;
+  phones_note?: string;
+  phones_cta_label?: string;
+  phones_cta_href?: string;
+  spaces_title?: string;
+  spaces_photo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  spaces_caption?: string;
+  spaces?: { "name"?: string | null; "description"?: string | null; "href"?: string | null }[];
+  management_title?: string;
+  management_note?: string;
+  management?: { "role"?: string | null; "name"?: string | null }[];
+  management_link_label?: string;
+  management_link_href?: string;
+  visit_title?: string;
+  visit_lead?: string;
+  visit_primary_label?: string;
+  visit_primary_href?: string;
+  visit_secondary_label?: string;
+  visit_secondary_href?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface Page {
   id: string;
   slug: string | null;

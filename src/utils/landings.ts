@@ -10,6 +10,7 @@ import { localizeHref } from "./links";
 /** template value of a page -> collection and slug of its landing data */
 export const LANDINGS = {
 	home: { collection: "landing_home", slug: "home" },
+	institucional: { collection: "landing_institucional", slug: "institucional" },
 } as const;
 
 export type LandingKey = keyof typeof LANDINGS;

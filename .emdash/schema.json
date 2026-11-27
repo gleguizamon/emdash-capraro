@@ -274,6 +274,406 @@
       ]
     },
     {
+      "slug": "landing_institucional",
+      "label": "Landing: Institucional",
+      "labelSingular": "Institucional",
+      "description": "Textos, fotos y enlaces de la landing Institucional (/institucional). Una sola entrada (institucional), traducida a cada idioma. Los enlaces internos se escriben con la dirección en español (/el-edificio): en inglés y alemán apuntan solos a la traducción. Un campo vacío no se muestra.",
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "hidden": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Nombre interno",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "slug": "hero_title",
+          "label": "Portada: título",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "hero_lead",
+          "label": "Portada: bajada",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "hero_facts",
+          "label": "Portada: datos",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "value",
+                "type": "string",
+                "label": "Dato"
+              },
+              {
+                "slug": "label",
+                "type": "string",
+                "label": "Texto"
+              }
+            ],
+            "maxItems": 4
+          }
+        },
+        {
+          "slug": "hero_photo",
+          "label": "Portada: foto",
+          "type": "image",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "hero_caption",
+          "label": "Portada: epígrafe de la foto",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "subnav",
+          "label": "Navegación de la página (anclas: #propuesta, #edificio, #schule-ohne-handy, #espacios, #direccion)",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "label",
+                "type": "string",
+                "label": "Texto"
+              },
+              {
+                "slug": "href",
+                "type": "string",
+                "label": "Dirección"
+              }
+            ],
+            "maxItems": 8
+          }
+        },
+        {
+          "slug": "proposal_title",
+          "label": "I. Propuesta: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "proposal_note",
+          "label": "I. Propuesta: nota bajo el título",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "proposal_quote",
+          "label": "I. Propuesta: cita",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "proposal_paragraphs",
+          "label": "I. Propuesta: párrafos (separados por una línea en blanco)",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "proposal_link_label",
+          "label": "I. Propuesta: enlace, texto",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "proposal_link_href",
+          "label": "I. Propuesta: enlace, dirección",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "proposal_related_title",
+          "label": "I. Propuesta: título de las páginas relacionadas",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "proposal_related",
+          "label": "I. Propuesta: páginas relacionadas",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "label",
+                "type": "string",
+                "label": "Texto"
+              },
+              {
+                "slug": "href",
+                "type": "string",
+                "label": "Dirección"
+              }
+            ],
+            "maxItems": 8
+          }
+        },
+        {
+          "slug": "building_title",
+          "label": "II. Edificio: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "building_location",
+          "label": "II. Edificio: ubicación",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "building_figures",
+          "label": "II. Edificio: cifras",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "value",
+                "type": "string",
+                "label": "Valor"
+              },
+              {
+                "slug": "label",
+                "type": "string",
+                "label": "Texto"
+              },
+              {
+                "slug": "count",
+                "type": "boolean",
+                "label": "Animar el número (solo enteros)"
+              }
+            ],
+            "maxItems": 8
+          }
+        },
+        {
+          "slug": "building_link_label",
+          "label": "II. Edificio: enlace, texto",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "building_link_href",
+          "label": "II. Edificio: enlace, dirección",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "phones_eyebrow",
+          "label": "III. Schule ohne Handy: antetítulo (sin el número)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "phones_title",
+          "label": "III. Schule ohne Handy: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "phones_lead",
+          "label": "III. Schule ohne Handy: bajada",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "phones_note",
+          "label": "III. Schule ohne Handy: nota",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "phones_cta_label",
+          "label": "III. Schule ohne Handy: botón, texto",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "phones_cta_href",
+          "label": "III. Schule ohne Handy: botón, dirección",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "spaces_title",
+          "label": "IV. Espacios: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "spaces_photo",
+          "label": "IV. Espacios: foto",
+          "type": "image",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "spaces_caption",
+          "label": "IV. Espacios: epígrafe de la foto",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "spaces",
+          "label": "IV. Espacios",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "name",
+                "type": "string",
+                "label": "Nombre"
+              },
+              {
+                "slug": "description",
+                "type": "text",
+                "label": "Descripción"
+              },
+              {
+                "slug": "href",
+                "type": "string",
+                "label": "Dirección"
+              }
+            ],
+            "maxItems": 10
+          }
+        },
+        {
+          "slug": "management_title",
+          "label": "V. Dirección: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "management_note",
+          "label": "V. Dirección: nota",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "management",
+          "label": "V. Dirección: cargos",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "role",
+                "type": "string",
+                "label": "Cargo"
+              },
+              {
+                "slug": "name",
+                "type": "string",
+                "label": "Nombre"
+              }
+            ],
+            "maxItems": 16
+          }
+        },
+        {
+          "slug": "management_link_label",
+          "label": "V. Dirección: enlace, texto",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "management_link_href",
+          "label": "V. Dirección: enlace, dirección",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "visit_title",
+          "label": "Cierre: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "visit_lead",
+          "label": "Cierre: bajada",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "visit_primary_label",
+          "label": "Cierre: botón principal, texto",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "visit_primary_href",
+          "label": "Cierre: botón principal, dirección",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "visit_secondary_label",
+          "label": "Cierre: botón secundario, texto",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "visit_secondary_href",
+          "label": "Cierre: botón secundario, dirección",
+          "type": "string",
+          "required": false,
+          "unique": false
+        }
+      ]
+    },
+    {
       "slug": "pages",
       "label": "Páginas",
       "labelSingular": "Página",
@@ -483,5 +883,5 @@
       ]
     }
   ],
-  "version": "7b9134f03959682e"
+  "version": "5cbc457e651448e9"
 }

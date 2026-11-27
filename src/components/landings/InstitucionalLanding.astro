@@ -1,0 +1,306 @@
+---
+// Institucional: Pencil frame "Landing Institucional" (n7MZa), the approved design, ported from the Sanity frontend.
+// Content: the `landing_institucional` entry "institucional" in the page locale (src/utils/landings.ts).
+// The `pages` entry "institucional" (template "institucional") gives the title, SEO and translations.
+// Sections: portada, "En esta página", I. Propuesta educativa, II. El edificio (cifras), III. Schule ohne Handy,
+// IV. Espacios, V. Dirección y administración, visita. The numerals are part of the design (section order),
+// not content. Top bar, menu and footer of the frame are the shared chrome (Layout).
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../ui/Breadcrumbs.astro";
+import Button from "../ui/Button.astro";
+import Eyebrow from "../ui/Eyebrow.astro";
+import Icon from "../ui/Icon.astro";
+import PhotoFrame from "../ui/PhotoFrame.astro";
+import ScrollWords from "../ui/ScrollWords.astro";
+import Section from "../ui/Section.astro";
+import SectionTitle from "../ui/SectionTitle.astro";
+import StatRow from "../ui/StatRow.astro";
+import SubNav from "../ui/SubNav.astro";
+import TextLink from "../ui/TextLink.astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { t, toLocale } from "../../i18n/ui";
+import type { ImageValue } from "../../utils/media";
+import type { LoadedPage } from "../../utils/pages";
+import { hasImage, hrefs } from "../../utils/landings";
+import { localizeHref } from "../../utils/links";
+
+type Link = { label?: string; href?: string };
+
+export interface InstitucionalData {
+	hero_title?: string;
+	hero_lead?: string;
+	hero_facts?: { value?: string; label?: string }[];
+	hero_photo?: ImageValue;
+	hero_caption?: string;
+	subnav?: Link[];
+	proposal_title?: string;
+	proposal_note?: string;
+	proposal_quote?: string;
+	proposal_paragraphs?: string;
+	proposal_link_label?: string;
+	proposal_link_href?: string;
+	proposal_related_title?: string;
+	proposal_related?: Link[];
+	building_title?: string;
+	building_location?: string;
+	building_figures?: { value?: string; label?: string; count?: boolean }[];
+	building_link_label?: string;
+	building_link_href?: string;
+	phones_eyebrow?: string;
+	phones_title?: string;
+	phones_lead?: string;
+	phones_note?: string;
+	phones_cta_label?: string;
+	phones_cta_href?: string;
+	spaces_title?: string;
+	spaces_photo?: ImageValue;
+	spaces_caption?: string;
+	spaces?: { name?: string; description?: string; href?: string }[];
+	management_title?: string;
+	management_note?: string;
+	management?: { role?: string; name?: string }[];
+	management_link_label?: string;
+	management_link_href?: string;
+	visit_title?: string;
+	visit_lead?: string;
+	visit_primary_label?: string;
+	visit_primary_href?: string;
+	visit_secondary_label?: string;
+	visit_secondary_href?: string;
+}
+
+interface Props {
+	page: LoadedPage;
+	data: InstitucionalData;
+}
+
+const { page, data } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const links = await hrefs(
+	{
+		proposal: data.proposal_link_href,
+		building: data.building_link_href,
+		phones: data.phones_cta_href,
+		management: data.management_link_href,
+		primary: data.visit_primary_href,
+		secondary: data.visit_secondary_href,
+	},
+	locale,
+);
+const localize = <T extends { href?: string }>(items: T[] | undefined) =>
+	Promise.all((items ?? []).map(async (item) => ({ ...item, href: item.href ? await localizeHref(item.href, locale) : undefined })));
+const related = (await localize(data.proposal_related)).filter((l) => l.label && l.href);
+const spaces = await localize(data.spaces);
+
+const homeHref = getRelativeLocaleUrl(locale, "/").replace(/(.)\/$/, "$1");
+const crumbs = [{ label: t(locale, "crumbs.home"), href: homeHref }, { label: page.data.title }];
+const subnav = (data.subnav ?? []).flatMap((l) => (l.label && l.href ? [{ label: l.label, href: l.href }] : []));
+const paragraphs = (data.proposal_paragraphs ?? "")
+	.split(/\n\s*\n/)
+	.map((p) => p.trim())
+	.filter(Boolean);
+const facts = (data.hero_facts ?? []).filter((f) => f.value).map((f) => ({ value: f.value!, label: f.label ?? "" }));
+const figures = (data.building_figures ?? [])
+	.filter((f) => f.value)
+	.map((f) => ({ value: f.count && /^\d+$/.test(f.value!) ? Number(f.value) : f.value!, label: f.label ?? "", count: Boolean(f.count) }));
+const people = (data.management ?? []).filter((p) => p.name || p.role);
+const heroPhoto = hasImage(data.hero_photo) ? data.hero_photo : null;
+const spacesPhoto = hasImage(data.spaces_photo) ? data.spaces_photo : null;
+// Sections sit under the sticky header (scroll-padding-top in global.css) and the 60px "En esta página" bar
+const anchor = "scroll-mt-[60px]";
+---
+
+<Layout title={page.data.title} description={page.data.excerpt} content={{ collection: "pages", id: page.data.id, slug: page.data.slug }} wide>
+	{/* Portada: text on paper (left) + photo (right, full height) */}
+	<header class:list={["mx-auto grid w-full max-w-site lg:min-h-[600px]", heroPhoto && "lg:grid-cols-[minmax(0,800fr)_minmax(0,640fr)]"]}>
+		<div class="flex flex-col gap-10 px-gutter pt-10 pb-12 sm:pt-14 lg:justify-between lg:pt-[88px] lg:pr-16 lg:pb-[72px]">
+			<div class="flex flex-col gap-6 lg:gap-7">
+				<Breadcrumbs items={crumbs} />
+				<h1 class="max-w-[656px] font-display text-display-lg font-semibold text-balance text-gray-950 lg:text-wrap" data-hero-in style="--i: 0">
+					{data.hero_title ?? page.data.title}
+				</h1>
+				{data.hero_lead && <p class="max-w-[656px] font-body text-lead text-gray-700" data-hero-in style="--i: 1">{data.hero_lead}</p>}
+			</div>
+			{facts.length > 0 && (
+				<div data-hero-in style="--i: 2">
+					<StatRow variant="inline" items={facts} />
+				</div>
+			)}
+		</div>
+		{heroPhoto && (
+			<div class="h-[340px] sm:h-[460px] lg:h-auto">
+				<PhotoFrame
+					image={heroPhoto}
+					fill
+					frame="square"
+					priority
+					parallax="hero"
+					caption={data.hero_caption}
+					captionStyle="chip"
+					sizes="(min-width: 1024px) 45vw, 100vw"
+				/>
+			</div>
+		)}
+	</header>
+
+	{subnav.length > 0 && <SubNav items={subnav} />}
+
+	{/* I. Propuesta educativa */}
+	{data.proposal_title && (
+		<Section id="propuesta" aria-labelledby="propuesta-t" class={anchor}>
+			<div class="grid gap-10 lg:grid-cols-[420px_minmax(0,1fr)] lg:gap-24">
+				<SectionTitle numeral="I." title={data.proposal_title} id="propuesta-t" reveal>
+					{data.proposal_note && <p class="max-w-[420px]">{data.proposal_note}</p>}
+				</SectionTitle>
+				<div class="flex flex-col gap-10 lg:pt-3">
+					{data.proposal_quote && (
+						<ScrollWords
+							text={data.proposal_quote}
+							class="font-display text-[clamp(1.625rem,1.3rem+1.2vw,2.25rem)] leading-[1.2] font-medium text-gray-950 italic"
+						/>
+					)}
+					{paragraphs.length > 0 && (
+						<div class="grid gap-6 font-body text-body text-gray-700 sm:grid-cols-2 sm:gap-12" data-reveal="fade-up">
+							{paragraphs.map((text) => <p>{text}</p>)}
+						</div>
+					)}
+					<div class="flex flex-col gap-8">
+						{data.proposal_link_label && links.proposal && <TextLink href={links.proposal}>{data.proposal_link_label}</TextLink>}
+						{related.length > 0 && (
+							<nav aria-label={data.proposal_related_title} class="flex flex-col gap-3 border-t border-gray-200 pt-6">
+								{data.proposal_related_title && <p class="font-body text-[13px] font-bold tracking-[0.03em] text-gray-600">{data.proposal_related_title}</p>}
+								<ul class="flex flex-wrap gap-x-5 gap-y-1">
+									{related.map((l) => (
+										<li>
+											<a href={l.href} class="inline-block py-1 font-body text-[15px] font-semibold text-gray-800 underline-offset-4 hover:text-gray-950 hover:underline">{l.label}</a>
+										</li>
+									))}
+								</ul>
+							</nav>
+						)}
+					</div>
+				</div>
+			</div>
+		</Section>
+	)}
+
+	{/* II. El edificio en cifras */}
+	{data.building_title && (
+		<Section id="edificio" tone="muted" space="md" aria-labelledby="edificio-t" class={anchor}>
+			<div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-20">
+				<SectionTitle numeral="II." title={data.building_title} id="edificio-t" reveal />
+				<div class="flex max-w-[420px] flex-col gap-3">
+					{data.building_location && <p class="font-body text-[15px] leading-[1.6] text-gray-700">{data.building_location}</p>}
+					{data.building_link_label && links.building && <TextLink href={links.building}>{data.building_link_label}</TextLink>}
+				</div>
+			</div>
+			{figures.length > 0 && <StatRow variant="figures" items={figures} reveal class="mt-10" />}
+		</Section>
+	)}
+
+	{/* III. Schule ohne Handy */}
+	{data.phones_title && (
+		<Section id="schule-ohne-handy" space="none" aria-labelledby="schule-t" class:list={[anchor, "py-16 lg:py-24"]}>
+			<div class="flex flex-col gap-8 rounded-brand bg-accent-soft p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16 lg:px-16 lg:py-14" data-reveal="fade-up">
+				<div class="flex max-w-[869px] flex-col gap-4 lg:gap-5">
+					<Eyebrow>{data.phones_eyebrow ? `III. ${data.phones_eyebrow}` : "III."}</Eyebrow>
+					<h2 id="schule-t" class="font-serif text-[clamp(1.75rem,1.4rem+1.5vw,2.5rem)] leading-[1.1] font-normal text-balance text-gray-950">{data.phones_title}</h2>
+					{data.phones_lead && <p class="font-body text-[17px] leading-[1.6] text-gray-800">{data.phones_lead}</p>}
+					{data.phones_note && <p class="font-body text-[13px] text-gray-700">{data.phones_note}</p>}
+				</div>
+				{data.phones_cta_label && links.phones && (
+					<Button href={links.phones} variant="outline" class="w-fit shrink-0">{data.phones_cta_label}</Button>
+				)}
+			</div>
+		</Section>
+	)}
+
+	{/* IV. Espacios para aprender */}
+	{spaces.length > 0 && (
+		<Section id="espacios" aria-labelledby="espacios-t" class={anchor}>
+			<div class:list={["grid gap-12 lg:gap-20", spacesPhoto && "lg:grid-cols-[440px_minmax(0,1fr)]"]}>
+				{spacesPhoto && (
+					<div class="lg:sticky lg:top-40 lg:self-start">
+						<PhotoFrame
+							image={spacesPhoto}
+							aspect="440/560"
+							frame="line"
+							caption={data.spaces_caption}
+							captionStyle="plate"
+							imgClass="grayscale"
+							sizes="(min-width: 1024px) 440px, 100vw"
+							reveal
+							class="max-w-[440px]"
+						/>
+					</div>
+				)}
+				<div class="flex flex-col gap-8 lg:gap-10">
+					<SectionTitle numeral="IV." title={data.spaces_title ?? ""} id="espacios-t" reveal />
+					<ul class="border-b border-gray-950" data-reveal-stagger>
+						{spaces.map((item) => {
+							const Row = item.href ? "a" : "div";
+							return (
+								<li class="border-t border-gray-950">
+									<Row
+										href={item.href}
+										class:list={[
+											"grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1.5 py-5 lg:min-h-20 lg:grid-cols-[240px_minmax(0,1fr)_auto] lg:gap-x-8 lg:py-[22px]",
+											item.href && "group",
+										]}
+									>
+										<h3 class="font-serif text-[clamp(1.375rem,1.2rem+0.6vw,1.625rem)] leading-tight font-medium text-gray-950 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{item.name}</h3>
+										<p class="col-start-1 row-start-2 font-body text-[15px] leading-normal text-gray-700 lg:col-start-2 lg:row-start-1">{item.description}</p>
+										{item.href && (
+											<Icon
+												name="arrow-right"
+												size={18}
+												class="col-start-2 row-span-2 row-start-1 text-accent-ink transition-transform duration-300 ease-out motion-safe:group-hover:translate-x-1 lg:col-start-3 lg:row-span-1"
+											/>
+										)}
+									</Row>
+								</li>
+							);
+						})}
+					</ul>
+				</div>
+			</div>
+		</Section>
+	)}
+
+	{/* V. Dirección y administración */}
+	{people.length > 0 && (
+		<Section id="direccion" tone="dark" space="none" aria-labelledby="direccion-t" class:list={[anchor, "pt-16 pb-20 lg:pt-24 lg:pb-28"]}>
+			<div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+				<SectionTitle numeral="V." title={data.management_title ?? ""} id="direccion-t" tone="light" reveal />
+				{data.management_note && <p class="font-body text-[13px] text-gray-400 lg:pb-1">{data.management_note}</p>}
+			</div>
+			<dl class="mt-10 grid gap-x-6 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-x-0 lg:gap-y-12" data-reveal-stagger>
+				{people.map((p) => (
+					<div class="flex flex-col-reverse justify-end gap-1.5 border-t border-gray-800 pt-5 pb-6 lg:pr-6 lg:pb-2">
+						<dd class="font-display text-2xl leading-tight font-semibold text-white">{p.name}</dd>
+						<dt class="font-body text-[13px] font-semibold tracking-[0.02em] text-gray-400">{p.role}</dt>
+					</div>
+				))}
+			</dl>
+			{data.management_link_label && links.management && (
+				<TextLink href={links.management} tone="light" class="mt-8 lg:mt-14">{data.management_link_label}</TextLink>
+			)}
+		</Section>
+	)}
+
+	{/* Visita */}
+	{data.visit_title && (
+		<Section space="none" aria-labelledby="visita-t" class="py-16 lg:py-24">
+			<div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12" data-reveal="fade-up">
+				<div class="flex max-w-[720px] flex-col gap-3">
+					<h2 id="visita-t" class="font-display text-display-md font-semibold text-gray-950">{data.visit_title}</h2>
+					{data.visit_lead && <p class="font-body text-[17px] leading-[1.6] text-gray-700">{data.visit_lead}</p>}
+				</div>
+				<div class="flex flex-wrap gap-4">
+					{data.visit_primary_label && links.primary && <Button href={links.primary}>{data.visit_primary_label}</Button>}
+					{data.visit_secondary_label && links.secondary && <Button href={links.secondary} variant="outline">{data.visit_secondary_label}</Button>}
+				</div>
+			</div>
+		</Section>
+	)}
+</Layout>
