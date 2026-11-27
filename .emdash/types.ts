@@ -41,6 +41,49 @@ export interface LandingHome {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface LandingIdioma {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  hidden_title?: string;
+  words?: { "word"?: string | null; "lang"?: "es" | "de" | "en" | null; "detail"?: string | null; "tone"?: "muted" | "accent" | "default" | null }[];
+  intro_title?: string;
+  intro_text?: string;
+  full_text_label?: string;
+  languages_label?: string;
+  exams_label?: string;
+  german_name?: string;
+  german_original?: string;
+  german_original_lang?: "de" | "en" | "es";
+  german_levels?: { "level"?: string | null; "detail"?: string | null }[];
+  german_exams?: { "exam"?: string | null }[];
+  german_link_label?: string;
+  german_link_href?: string;
+  english_name?: string;
+  english_original?: string;
+  english_original_lang?: "de" | "en" | "es";
+  english_levels?: { "level"?: string | null; "detail"?: string | null }[];
+  english_exams?: { "exam"?: string | null }[];
+  english_link_label?: string;
+  english_link_href?: string;
+  exchange_eyebrow?: string;
+  exchange_title?: string;
+  exchange_text?: string;
+  exchange_facts?: { "label"?: string | null; "value"?: string | null; "href"?: string | null }[];
+  exchange_cta_label?: string;
+  exchange_cta_href?: string;
+  exchange_gallery_label?: string;
+  exchange_gallery_href?: string;
+  exchange_photo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface LandingInstitucional {
   id: string;
   slug: string | null;

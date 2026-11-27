@@ -14,9 +14,10 @@ export const LANDINGS: Record<string, { collection: string; slug: string | null 
 	institucional: { collection: "landing_institucional", slug: "institucional" },
 	niveles: { collection: "landing_niveles", slug: "niveles" },
 	nivel: { collection: "landing_nivel", slug: null },
+	idiomas: { collection: "landing_idiomas", slug: "idiomas" },
 };
 
-export type LandingKey = "home" | "institucional" | "niveles" | "nivel";
+export type LandingKey = "home" | "institucional" | "niveles" | "nivel" | "idiomas";
 
 export function landingKey(template: unknown): LandingKey | null {
 	return typeof template === "string" && template in LANDINGS ? (template as LandingKey) : null;

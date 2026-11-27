@@ -1,0 +1,229 @@
+---
+// Idiomas: Pencil frame "Landing Idiomas" (wW21Y), the approved design, ported from the Sanity frontend.
+// Served on /propuesta-pedagogica-idiomas (page with template "idiomas").
+// Content: the `landing_idiomas` entry "idiomas" in the page locale (src/utils/landings.ts). The two languages
+// have a fixed group of fields each (german_*, english_*): EmDash repeaters cannot nest their levels and exams.
+// The page gives the title, SEO, translations and the full proposal text (its content, shown in the
+// "Leer la propuesta completa" accordion). Numerals are part of the design (section order), not content.
+import { getSeoMeta } from "emdash";
+import { PortableText } from "emdash/ui";
+import Layout from "../../layouts/Layout.astro";
+import Accordion from "../ui/Accordion.astro";
+import Breadcrumbs from "../ui/Breadcrumbs.astro";
+import Button from "../ui/Button.astro";
+import Eyebrow from "../ui/Eyebrow.astro";
+import PhotoFrame from "../ui/PhotoFrame.astro";
+import Section from "../ui/Section.astro";
+import TextLink from "../ui/TextLink.astro";
+import PortableHeading from "../portable/PortableHeading.astro";
+import PortableLink from "../portable/PortableLink.astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { t, toLocale } from "../../i18n/ui";
+import type { ImageValue } from "../../utils/media";
+import type { LoadedPage } from "../../utils/pages";
+import { hasImage, hrefs } from "../../utils/landings";
+import { localizeHref } from "../../utils/links";
+
+type Tone = "muted" | "accent" | "default";
+type LangKey = "german" | "english";
+type LangFields = {
+	[K in LangKey as `${K}_name` | `${K}_original` | `${K}_original_lang` | `${K}_link_label` | `${K}_link_href`]?: string;
+} & { [K in LangKey as `${K}_levels`]?: { level?: string; detail?: string }[] } & {
+	[K in LangKey as `${K}_exams`]?: { exam?: string }[];
+};
+
+export type IdiomasData = LangFields & {
+	hidden_title?: string;
+	words?: { word?: string; lang?: string; detail?: string; tone?: Tone }[];
+	intro_title?: string;
+	intro_text?: string;
+	full_text_label?: string;
+	languages_label?: string;
+	exams_label?: string;
+	exchange_eyebrow?: string;
+	exchange_title?: string;
+	exchange_text?: string;
+	exchange_facts?: { label?: string; value?: string; href?: string }[];
+	exchange_cta_label?: string;
+	exchange_cta_href?: string;
+	exchange_gallery_label?: string;
+	exchange_gallery_href?: string;
+	exchange_photo?: ImageValue;
+};
+
+interface Props {
+	page: LoadedPage;
+	data: IdiomasData;
+}
+
+const { page, data } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const title = page.data.title;
+const localize = async (href: string | undefined) => (href ? localizeHref(href, locale) : undefined);
+const links = await hrefs({ cta: data.exchange_cta_href, gallery: data.exchange_gallery_href }, locale);
+
+const seo = getSeoMeta(page, {
+	siteUrl: Astro.site?.origin ?? Astro.url.origin,
+	path: Astro.url.pathname.replace(/\/$/, ""),
+	defaultDescription: page.data.excerpt || data.intro_text || undefined,
+});
+const crumbs = [
+	{ label: t(locale, "crumbs.home"), href: getRelativeLocaleUrl(locale, "/").replace(/(.)\/$/, "$1") },
+	{ label: title },
+];
+
+const words = (data.words ?? []).filter((w) => w.word);
+const fullText = Array.isArray(page.data.content) ? page.data.content : [];
+const LANGS: { key: LangKey; numeral: string }[] = [
+	{ key: "german", numeral: "I." },
+	{ key: "english", numeral: "II." },
+];
+const languages = (
+	await Promise.all(
+		LANGS.map(async ({ key, numeral }) => ({
+			numeral,
+			name: data[`${key}_name`],
+			original: data[`${key}_original`],
+			originalLang: data[`${key}_original_lang`],
+			levels: (data[`${key}_levels`] ?? []).filter((l) => l.level || l.detail),
+			exams: (data[`${key}_exams`] ?? []).map((e) => e.exam).filter((e): e is string => Boolean(e)),
+			linkLabel: data[`${key}_link_label`],
+			linkHref: await localize(data[`${key}_link_href`]),
+		})),
+	)
+).filter((l) => l.name);
+const facts = await Promise.all(
+	(data.exchange_facts ?? []).filter((f) => f.value).map(async (f) => ({ ...f, href: await localize(f.href) })),
+);
+const photo = hasImage(data.exchange_photo) ? data.exchange_photo : null;
+
+const wordTone = { muted: "text-gray-500", accent: "text-gray-950", default: "text-gray-950" };
+const detailTone = { muted: "text-gray-600", accent: "text-accent-ink", default: "text-gray-600" };
+const components = { block: { h1: PortableHeading, h2: PortableHeading, h3: PortableHeading }, mark: { link: PortableLink } };
+---
+
+<Layout
+	title={seo.ogTitle}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	canonical={seo.canonical}
+	content={{ collection: "pages", id: page.data.id, slug: page.data.slug }}
+	wide
+>
+	{/* Cabecera: Español / Deutsch / English and intro */}
+	<Section space="none" class="pt-10 pb-[72px] sm:pt-14 sm:pb-24 lg:pt-[88px]">
+		<Breadcrumbs items={crumbs} />
+		<h1 class="sr-only">{data.hidden_title ?? title}</h1>
+
+		{words.length > 0 && (
+			<div class="mt-10 lg:mt-16" data-reveal-stagger>
+				{words.map((w, i) => (
+					<p class="flex flex-col gap-1 border-b border-gray-200 pt-2 pb-4 sm:flex-row sm:items-end sm:gap-8">
+						<span lang={w.lang} class:list={["font-display text-display-2xl font-semibold", wordTone[w.tone ?? "default"]]} data-hero-in style={`--i: ${i + 1}`}>
+							{w.word}
+						</span>
+						{w.detail && <span class:list={["font-serif text-lg leading-snug sm:pb-2 lg:text-[22px]", detailTone[w.tone ?? "default"]]}>{w.detail}</span>}
+					</p>
+				))}
+			</div>
+		)}
+
+		{(data.intro_title || data.intro_text || fullText.length > 0) && (
+			<div class="mt-12 grid gap-6 lg:mt-16 lg:grid-cols-[520px_1fr] lg:gap-24" data-reveal>
+				{data.intro_title && <h2 class="font-serif text-[32px] leading-[1.1] font-normal text-balance text-gray-950 lg:text-[40px]">{data.intro_title}</h2>}
+				<div class="flex flex-col gap-6">
+					{data.intro_text && <p class="font-body text-[17px] leading-[1.6] text-gray-700 lg:text-lg">{data.intro_text}</p>}
+					{fullText.length > 0 && data.full_text_label && (
+						<Accordion title={data.full_text_label} headingLevel={3}>
+							<div class="prose max-w-none prose-headings:font-serif prose-headings:font-normal prose-headings:text-gray-950 prose-p:text-gray-700 prose-li:text-gray-700 prose-a:text-accent-ink prose-a:underline">
+								<PortableText value={fullText} components={components} />
+							</div>
+						</Accordion>
+					)}
+				</div>
+			</div>
+		)}
+	</Section>
+
+	{/* I. Alemán / II. Inglés, by level */}
+	{languages.length > 0 && (
+		<Section tone="muted" space="none" aria-label={data.languages_label} class="py-[72px] lg:pt-24 lg:pb-28">
+			<div class="grid lg:grid-cols-2">
+				{languages.map((r, i) => (
+					<article
+						aria-labelledby={`idioma-${i}`}
+						class:list={[
+							"flex flex-col gap-8",
+							i === 0 ? "lg:pr-16" : "mt-14 border-t border-gray-300 pt-14 lg:mt-0 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-16",
+						]}
+					>
+						<header class="flex items-start gap-5" data-reveal>
+							<span aria-hidden="true" class="pt-1 font-serif text-2xl text-accent-ink">{r.numeral}</span>
+							<div class="flex flex-col gap-0.5">
+								<h2 id={`idioma-${i}`} class="font-display text-[44px] leading-none font-semibold tracking-[-0.018em] text-gray-950 lg:text-[56px]">{r.name}</h2>
+								{r.original && <p lang={r.originalLang} class="font-serif text-lg italic text-gray-700">{r.original}</p>}
+							</div>
+						</header>
+
+						{r.levels.length > 0 && (
+							<ul data-reveal-stagger>
+								{r.levels.map((l) => (
+									<li class="flex flex-col gap-1.5 border-t border-gray-300 py-[18px]">
+										<h3 class="font-body text-[13px] font-bold tracking-[0.03em] text-gray-950">{l.level}</h3>
+										<p class="font-body text-[15px] leading-[1.55] text-gray-700">{l.detail}</p>
+									</li>
+								))}
+							</ul>
+						)}
+
+						{r.exams.length > 0 && (
+							<ul aria-label={data.exams_label ? `${data.exams_label}: ${r.name}` : r.name} class="flex flex-wrap gap-2.5">
+								{r.exams.map((exam) => (
+									<li class="rounded-brand border border-gray-950 px-3.5 py-2 font-body text-sm leading-tight font-semibold text-gray-950">{exam}</li>
+								))}
+							</ul>
+						)}
+
+						{r.linkLabel && r.linkHref && <TextLink href={r.linkHref}>{r.linkLabel}</TextLink>}
+					</article>
+				))}
+			</div>
+		</Section>
+	)}
+
+	{/* III. Intercambio estudiantil */}
+	{data.exchange_title && (
+		<Section tone="dark" space="none" contained={false} aria-labelledby="intercambio-t">
+			<div class:list={["mx-auto grid max-w-site", photo && "lg:grid-cols-[43fr_57fr]"]}>
+				{photo && (
+					<div class="h-[300px] sm:h-[420px] lg:h-auto lg:min-h-[620px]">
+						<PhotoFrame image={photo} fill frame="square" parallax sizes="(min-width: 1024px) 43vw, 100vw" />
+					</div>
+				)}
+				<div class="flex flex-col justify-center gap-6 px-5 py-16 sm:px-10 lg:px-20 lg:py-[88px]" data-reveal>
+					<Eyebrow tone="accent">{data.exchange_eyebrow ? `III. ${data.exchange_eyebrow}` : "III."}</Eyebrow>
+					<h2 id="intercambio-t" class="font-display text-[36px] leading-[1.05] font-semibold tracking-[-0.017em] text-balance text-white sm:text-[44px] lg:text-5xl">
+						{data.exchange_title}
+					</h2>
+					{data.exchange_text && <p class="max-w-[660px] font-body text-[17px] leading-[1.6] text-gray-300">{data.exchange_text}</p>}
+					{facts.length > 0 && (
+						<dl class="flex flex-col gap-5 py-2 sm:flex-row sm:flex-wrap sm:gap-x-10">
+							{facts.map((f) => (
+								<div class="flex flex-col gap-1">
+									<dt class="font-body text-xs font-bold tracking-[0.05em] text-gray-400">{f.label}</dt>
+									<dd class="font-body text-[15px] font-semibold text-white">
+										{f.href ? <a href={f.href} class="underline decoration-gray-600 underline-offset-4 hover:decoration-accent">{f.value}</a> : f.value}
+									</dd>
+								</div>
+							))}
+						</dl>
+					)}
+					<div class="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
+						{data.exchange_cta_label && links.cta && <Button href={links.cta} variant="light">{data.exchange_cta_label}</Button>}
+						{data.exchange_gallery_label && links.gallery && <TextLink href={links.gallery} tone="light">{data.exchange_gallery_label}</TextLink>}
+					</div>
+				</div>
+			</div>
+		</Section>
+	)}
+</Layout>

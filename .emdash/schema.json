@@ -274,6 +274,355 @@
       ]
     },
     {
+      "slug": "landing_idiomas",
+      "label": "Landing: Idiomas",
+      "labelSingular": "Idiomas",
+      "description": "Textos, fotos y enlaces de la landing Idiomas (/propuesta-pedagogica-idiomas). Una sola entrada (idiomas), traducida a cada idioma. El texto completo de la propuesta es el contenido de la página. Los enlaces internos se escriben con la dirección en español. Un campo vacío no se muestra.",
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "hidden": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Nombre interno",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "slug": "hidden_title",
+          "label": "Título oculto (lo leen los lectores de pantalla y Google: las palabras grandes son el título visual)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "words",
+          "label": "Palabras grandes",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "word",
+                "type": "string",
+                "label": "Palabra"
+              },
+              {
+                "slug": "lang",
+                "type": "select",
+                "label": "Código de idioma",
+                "options": [
+                  "es",
+                  "de",
+                  "en"
+                ]
+              },
+              {
+                "slug": "detail",
+                "type": "string",
+                "label": "Detalle"
+              },
+              {
+                "slug": "tone",
+                "type": "select",
+                "label": "Tono",
+                "options": [
+                  "muted",
+                  "accent",
+                  "default"
+                ]
+              }
+            ],
+            "maxItems": 3
+          }
+        },
+        {
+          "slug": "intro_title",
+          "label": "Introducción: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "intro_text",
+          "label": "Introducción: texto",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "full_text_label",
+          "label": "Texto del desplegable con la propuesta completa (el texto es el contenido de la página)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "languages_label",
+          "label": "Recorrido: título de la sección (lectores de pantalla)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "exams_label",
+          "label": "Recorrido: título de los exámenes",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "german_name",
+          "label": "I. Alemán: nombre",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "german_original",
+          "label": "I. Alemán: nombre en el idioma",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "german_original_lang",
+          "label": "I. Alemán: código del idioma",
+          "type": "select",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "options": [
+              "de",
+              "en",
+              "es"
+            ]
+          }
+        },
+        {
+          "slug": "german_levels",
+          "label": "I. Alemán: por nivel",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "level",
+                "type": "string",
+                "label": "Nivel"
+              },
+              {
+                "slug": "detail",
+                "type": "text",
+                "label": "Detalle"
+              }
+            ],
+            "maxItems": 4
+          }
+        },
+        {
+          "slug": "german_exams",
+          "label": "I. Alemán: exámenes",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "exam",
+                "type": "string",
+                "label": "Examen"
+              }
+            ],
+            "maxItems": 6
+          }
+        },
+        {
+          "slug": "german_link_label",
+          "label": "I. Alemán: enlace, texto",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "german_link_href",
+          "label": "I. Alemán: enlace, dirección",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "english_name",
+          "label": "II. Inglés: nombre",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "english_original",
+          "label": "II. Inglés: nombre en el idioma",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "english_original_lang",
+          "label": "II. Inglés: código del idioma",
+          "type": "select",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "options": [
+              "de",
+              "en",
+              "es"
+            ]
+          }
+        },
+        {
+          "slug": "english_levels",
+          "label": "II. Inglés: por nivel",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "level",
+                "type": "string",
+                "label": "Nivel"
+              },
+              {
+                "slug": "detail",
+                "type": "text",
+                "label": "Detalle"
+              }
+            ],
+            "maxItems": 4
+          }
+        },
+        {
+          "slug": "english_exams",
+          "label": "II. Inglés: exámenes",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "exam",
+                "type": "string",
+                "label": "Examen"
+              }
+            ],
+            "maxItems": 6
+          }
+        },
+        {
+          "slug": "english_link_label",
+          "label": "II. Inglés: enlace, texto",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "english_link_href",
+          "label": "II. Inglés: enlace, dirección",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "exchange_eyebrow",
+          "label": "III. Intercambio: antetítulo (sin el número)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "exchange_title",
+          "label": "III. Intercambio: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "exchange_text",
+          "label": "III. Intercambio: texto",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "exchange_facts",
+          "label": "III. Intercambio: datos",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "label",
+                "type": "string",
+                "label": "Dato"
+              },
+              {
+                "slug": "value",
+                "type": "string",
+                "label": "Valor"
+              },
+              {
+                "slug": "href",
+                "type": "string",
+                "label": "Dirección (opcional)"
+              }
+            ],
+            "maxItems": 4
+          }
+        },
+        {
+          "slug": "exchange_cta_label",
+          "label": "III. Intercambio: botón, texto",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "exchange_cta_href",
+          "label": "III. Intercambio: botón, dirección",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "exchange_gallery_label",
+          "label": "III. Intercambio: enlace a la galería, texto",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "exchange_gallery_href",
+          "label": "III. Intercambio: enlace a la galería, dirección",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "exchange_photo",
+          "label": "III. Intercambio: foto",
+          "type": "image",
+          "required": false,
+          "unique": false
+        }
+      ]
+    },
+    {
       "slug": "landing_institucional",
       "label": "Landing: Institucional",
       "labelSingular": "Institucional",
@@ -1738,5 +2087,5 @@
       ]
     }
   ],
-  "version": "682cae5ad7be957c"
+  "version": "214154572391912f"
 }
