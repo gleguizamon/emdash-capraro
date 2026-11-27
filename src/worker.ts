@@ -1,13 +1,11 @@
 import handler, {
-	createScheduledHandler,
-	EmDashRoom,
-	EmDashRoomSite,
-	PluginBridge,
+  createScheduledHandler,
+  PluginBridge,
 } from "@emdash-cms/cloudflare/worker";
 
-export { EmDashRoom, EmDashRoomSite, PluginBridge };
+export { PluginBridge };
 
 export default {
-	...handler,
-	scheduled: createScheduledHandler(),
+  ...handler,
+  scheduled: createScheduledHandler(),
 } satisfies ExportedHandler;

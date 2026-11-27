@@ -1,32 +1,36 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "my-emdash-site",
+	"name": "emdash-capraro-web",
+	"account_id": "1a6639a6c6e747e955b76c18763212a7",
 	"main": "./src/worker.ts",
 	"compatibility_date": "2026-02-24",
-	"compatibility_flags": ["nodejs_compat"],
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"workers_dev": true,
+	"preview_urls": false,
+	"observability": {
+		"enabled": true
+	},
 	"d1_databases": [
 		{
 			"binding": "DB",
-			"database_name": "my-emdash-site",
+			"database_name": "emdash-capraro-data",
+			"database_id": "289cafc8-46b3-4640-9e90-788fefaa92c5",
 		},
 	],
 	"r2_buckets": [
 		{
 			"binding": "MEDIA",
-			"bucket_name": "my-emdash-media",
+			"bucket_name": "emdash-capraro-media",
 		},
 	],
-	// Co-editing rooms, one Durable Object per entry being edited
-	"durable_objects": {
-		"bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }],
-	},
-	"exports": {
-		"EmDashRoom": { "type": "durable-object", "storage": "sqlite" },
-	},
 	// Sandboxed plugins require Worker Loader, available on Workers paid plans. Uncomment to enable:
 	// "worker_loaders": [{ "binding": "LOADER" }],
 	// General maintenance cron trigger
 	"triggers": {
-		"crons": ["* * * * *"],
+		"crons": [
+			"*/5 * * * *"
+		],
 	},
 }
