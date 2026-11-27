@@ -2,6 +2,7 @@
 import { getTranslations } from "emdash";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { LOCALES, LOCALE_LABELS, t, toLocale } from "../i18n/ui";
+import { HOME_SLUG } from "../utils/pages";
 
 interface Props {
 	/** Current content entry, when the page renders one. */
@@ -10,6 +11,8 @@ interface Props {
 
 const { content } = Astro.props;
 const current = toLocale(Astro.currentLocale);
+// The home page and its translations always live at the locale root.
+const isHome = Astro.url.pathname.replace(/\/$/, "") === "" || LOCALES.some((l) => Astro.url.pathname.replace(/\/$/, "") === `/${l}`);
 
 // Published translations of the current entry: locale -> slug.
 const slugs = new Map<string, string>();
@@ -26,7 +29,7 @@ const links = LOCALES.map((locale) => {
 	return {
 		locale,
 		label: LOCALE_LABELS[locale],
-		href: getRelativeLocaleUrl(locale, slug ? `/${slug}` : "/").replace(/(.)\/$/, "$1"),
+		href: getRelativeLocaleUrl(locale, slug && slug !== HOME_SLUG && !isHome ? `/${slug}` : "/").replace(/(.)\/$/, "$1"),
 	};
 });
 ---

@@ -1,11 +1,24 @@
 ---
 import { decodeSlug } from "emdash";
 import PageView from "../components/PageView.astro";
-import { DEFAULT_LOCALE } from "../i18n/ui";
-import { loadPage } from "../utils/pages";
+import { DEFAULT_LOCALE, isLocale } from "../i18n/ui";
+import { HOME_SLUG, loadHome, loadPage } from "../utils/pages";
 
 const slug = decodeSlug(Astro.params.slug);
-const result = slug ? await loadPage(slug, DEFAULT_LOCALE) : null;
+
+// /inicio is the Spanish home: its only URL is /.
+if (slug === HOME_SLUG) {
+	return Astro.redirect("/", 301);
+}
+
+// /en and /de are the translated homes; any other segment is a Spanish page.
+const result = !slug
+	? null
+	: isLocale(slug)
+		? slug === DEFAULT_LOCALE
+			? null
+			: await loadHome(slug)
+		: await loadPage(slug, DEFAULT_LOCALE);
 
 if (!result) {
 	return Astro.rewrite("/404");

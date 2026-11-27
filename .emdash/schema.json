@@ -1,13 +1,15 @@
 {
   "collections": [
     {
-      "slug": "home",
-      "label": "Inicio",
-      "labelSingular": "Inicio",
+      "slug": "pages",
+      "label": "Páginas",
+      "labelSingular": "Página",
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "search",
+        "seo"
       ],
       "hidden": false,
       "fields": [
@@ -19,107 +21,167 @@
           "unique": false
         },
         {
-          "slug": "layout",
-          "label": "Bloques",
-          "type": "blocks",
-          "required": false,
-          "unique": false,
-          "validation": {
-            "allowedTypes": [
-              "hero",
-              "levels",
-              "cta",
-              "quick_links",
-              "logo_wall"
-            ],
-            "retiredTypes": [],
-            "minItems": 0,
-            "maxItems": 30
-          }
-        }
-      ]
-    },
-    {
-      "slug": "pages",
-      "label": "Pages",
-      "labelSingular": "Page",
-      "supports": [
-        "drafts",
-        "revisions",
-        "preview",
-        "search",
-        "seo"
-      ],
-      "hidden": false,
-      "fields": [
-        {
-          "slug": "title",
-          "label": "Title",
-          "type": "string",
-          "required": true,
-          "unique": false
-        },
-        {
           "slug": "content",
-          "label": "Content",
+          "label": "Texto de la página",
           "type": "portableText",
           "required": false,
           "unique": false
         },
         {
           "slug": "excerpt",
-          "label": "Excerpt",
+          "label": "Resumen (buscadores y tarjetas)",
           "type": "text",
           "required": false,
           "unique": false
         },
         {
           "slug": "featured_image",
-          "label": "Featured Image",
+          "label": "Foto principal",
           "type": "image",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "layout",
+          "label": "Secciones",
+          "type": "blocks",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "allowedTypes": [
+              "hero",
+              "text",
+              "cards",
+              "figures",
+              "timeline",
+              "cta",
+              "logo_wall",
+              "gallery",
+              "accordion",
+              "tab_panel",
+              "table",
+              "link_list",
+              "embed",
+              "form",
+              "big_words",
+              "language_path",
+              "cycle",
+              "level_overview",
+              "contact_details",
+              "promotions",
+              "editions"
+            ],
+            "retiredTypes": [],
+            "minItems": 0,
+            "maxItems": 40
+          }
+        },
+        {
+          "slug": "wp_id",
+          "label": "ID en WordPress",
+          "type": "integer",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "legacy_url",
+          "label": "URL en el sitio anterior",
+          "type": "url",
           "required": false,
           "unique": false
         }
       ]
     },
     {
-      "slug": "posts",
-      "label": "Posts",
-      "labelSingular": "Post",
+      "slug": "site",
+      "label": "Datos del sitio",
+      "labelSingular": "Datos del sitio",
       "supports": [
         "drafts",
-        "revisions",
-        "preview",
-        "scheduling",
-        "search",
-        "seo"
+        "revisions"
       ],
       "hidden": false,
       "fields": [
         {
           "slug": "title",
-          "label": "Title",
+          "label": "Nombre interno",
           "type": "string",
           "required": true,
           "unique": false
         },
         {
-          "slug": "featured_image",
-          "label": "Featured Image",
-          "type": "image",
+          "slug": "announcement",
+          "label": "Aviso superior (ej. 120 años)",
+          "type": "string",
           "required": false,
           "unique": false
         },
         {
-          "slug": "content",
-          "label": "Content",
-          "type": "portableText",
+          "slug": "announcement_href",
+          "label": "Aviso: dirección",
+          "type": "string",
           "required": false,
           "unique": false
         },
         {
-          "slug": "excerpt",
-          "label": "Excerpt",
+          "slug": "address",
+          "label": "Dirección (una línea por renglón)",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "phone",
+          "label": "Teléfono",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "phone_tel",
+          "label": "Teléfono para llamar (+54...)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "email",
+          "label": "Mail público",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "hours",
+          "label": "Horario de atención",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "instagram_url",
+          "label": "Instagram",
+          "type": "url",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "facebook_url",
+          "label": "Facebook",
+          "type": "url",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "youtube_url",
+          "label": "YouTube",
+          "type": "url",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "footer_note",
+          "label": "Texto del pie",
           "type": "text",
           "required": false,
           "unique": false
@@ -127,5 +189,5 @@
       ]
     }
   ],
-  "version": "63d76d3f370c9671"
+  "version": "4c31f92f45546e22"
 }
