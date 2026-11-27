@@ -1,0 +1,16 @@
+---
+// Integer that counts up from 0 when it scrolls into view (data-counter, CSS only).
+// Without support or with reduced motion it simply shows the number. The real value stays in the DOM
+// for screen readers and search engines. Use only for plain integers ("120", "52"); keep formatted
+// figures like "5.000 m²" as text. `suffix` is shown after the number (e.g. "+").
+// No tabular-nums here: Cormorant (font-display) spaces its tabular figures too wide ("5 2").
+interface Props {
+  value: number;
+  suffix?: string;
+  class?: string;
+}
+const { value, suffix, class: className } = Astro.props;
+const to = Math.round(value);
+---
+
+<span class={className}><span data-counter style={`--to: ${to}`}><span data-counter-value>{to}</span></span>{suffix}</span>

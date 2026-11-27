@@ -1,0 +1,84 @@
+---
+// Site footer ("Pie colofon" in the Pencil design, same in the home and every landing). Dark band:
+// logo + address on the left, up to three link columns, and a bottom bar.
+// Logo, address, phones and the footer note come from the site data; the columns from the "pie" menu
+// (top-level items are the column titles, their children the links). See src/utils/site.ts.
+import { Image } from "emdash/ui";
+import { t, type Locale } from "../i18n/ui";
+import type { SiteChrome } from "../utils/site";
+import LogoMark from "./LogoMark.astro";
+
+interface Props {
+	locale: Locale;
+	chrome: SiteChrome;
+	homeHref: string;
+}
+
+const { locale, chrome, homeHref } = Astro.props;
+const { siteName, tagline, data, menus } = chrome;
+const addressLines = (data.address ?? "").split("\n").map((l) => l.trim()).filter(Boolean);
+
+// The phone field may hold several numbers separated by "/": one link each.
+// The second number shares the area code of the first: "(0054-294) 4432809 / 4424076".
+const phones = (data.phone ?? "").split("/").map((p) => p.trim()).filter(Boolean);
+const areaCode = phones[0]?.match(/^\([^)]*\)/)?.[0] ?? "";
+const telHref = (phone: string) => `tel:${(phone.startsWith("(") ? phone : `${areaCode}${phone}`).replace(/[^\d+]/g, "")}`;
+
+const columns = menus.footer.slice(0, 3).filter((column) => column.children.length > 0);
+const isExternal = (href: string) => /^https?:/.test(href);
+const linkClass =
+	"text-[15px] text-gray-300 underline-offset-4 transition-colors hover:text-paper hover:underline focus-visible:outline-accent";
+---
+
+<footer class="bg-gray-950 px-5 pb-8 pt-12 font-body sm:px-10 sm:pb-10 sm:pt-16 lg:px-24 lg:pt-22 lg:pb-10" aria-label={t(locale, "footer.label")}>
+	<div class="mx-auto flex max-w-footer flex-col gap-12 sm:gap-16">
+		<div class="flex flex-col gap-10 xl:flex-row xl:gap-16">
+			<div class="flex flex-col gap-6 xl:flex-1">
+				<a href={homeHref} class="w-fit no-underline">
+					{data.logo_on_dark ? (
+						<Image image={data.logo_on_dark} alt={siteName} height={72} width={400} placeholder={false} class="h-14 w-auto sm:h-[72px]" />
+					) : (
+						<LogoMark name={siteName} tagline={tagline} />
+					)}
+				</a>
+				<address class="text-sm not-italic leading-6 text-gray-300 sm:text-[15px] sm:leading-[26px]">
+					{addressLines.map((line) => <div>{line}</div>)}
+					{phones.length > 0 && (
+						<div>
+							{t(locale, "footer.phone")}{" "}
+							{phones.map((phone, i) => (
+								<>
+									{i > 0 && " / "}
+									<a class="underline-offset-4 hover:text-paper hover:underline focus-visible:outline-accent" href={telHref(phone)}>{phone}</a>
+								</>
+							))}
+						</div>
+					)}
+					{data.email && (
+						<div><a class="underline-offset-4 hover:text-paper hover:underline focus-visible:outline-accent" href={`mailto:${data.email}`}>{data.email}</a></div>
+					)}
+				</address>
+			</div>
+			<div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 xl:flex xl:gap-16">
+				{columns.map((column) => (
+					<nav class="flex flex-col gap-3 sm:gap-3.5 xl:w-50 xl:shrink-0" aria-label={column.label}>
+						<h2 class="font-serif text-lg font-semibold text-paper sm:text-xl">{column.label}</h2>
+						<ul class="flex flex-col gap-3 sm:gap-3.5">
+							{column.children.map((link) => (
+								<li>
+									<a class={linkClass} href={link.url} target={link.target} rel={isExternal(link.url) ? "noopener noreferrer" : undefined}>
+										{link.label}
+									</a>
+								</li>
+							))}
+						</ul>
+					</nav>
+				))}
+			</div>
+		</div>
+		<div class="flex flex-col gap-2 border-t border-gray-700 pt-6 text-[13px] text-gray-400 sm:flex-row sm:justify-between">
+			<p>© {new Date().getFullYear()} {siteName}. {t(locale, "footer.rights")}</p>
+			{data.footer_note && <p>{data.footer_note}</p>}
+		</div>
+	</div>
+</footer>

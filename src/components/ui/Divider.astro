@@ -1,0 +1,31 @@
+---
+// Rules of the design.
+// "rule"     1px gray-950, full width: top of tables, stat rows, level lists (strong editorial line)
+// "hairline" 1px gray-200, full width: between list rows (news list, form groups)
+// "accent"   56 x 3 accent bar ("Filete" above the history phrase)
+// "double"   two 1px gray-950 lines 4px apart (La Asociación chronology). Full width unless `class` sets
+//            a width (class="w-[120px]")
+// reveal: the rule draws itself from the left when it enters the viewport (data-reveal="line").
+interface Props {
+  variant?: "rule" | "hairline" | "accent" | "double";
+  tone?: "dark" | "light";
+  reveal?: boolean;
+  class?: string;
+}
+
+const { variant = "rule", tone = "dark", reveal = false, class: className } = Astro.props;
+const line = tone === "light" ? "bg-gray-700" : variant === "hairline" ? "bg-gray-200" : "bg-gray-950";
+const r = reveal ? "line" : undefined;
+const ownWidth = /(?:^|\s)w-/.test(className ?? "");
+---
+
+{variant === "accent" ? (
+  <div aria-hidden="true" class:list={["h-[3px] w-14 bg-accent", className]} data-reveal={r} />
+) : variant === "double" ? (
+  <div aria-hidden="true" class:list={["flex flex-col gap-1", !ownWidth && "w-full", className]} data-reveal={r}>
+    <div class:list={["h-px w-full", line]} />
+    <div class:list={["h-px w-full", line]} />
+  </div>
+) : (
+  <div aria-hidden="true" class:list={["h-px w-full", line, className]} data-reveal={r} />
+)}

@@ -1,0 +1,74 @@
+---
+// Row of figures or facts, as in the design.
+// variant "figures": top 1px gray-950 rule, columns split by gray-300 lines, Cormorant 48 value + 14px
+//                    detail ("El edificio en cifras": 5.000 m², 52 aulas...). Light backgrounds.
+// variant "facts":   dark band item: accent key (11px uppercase) + white 15/600 value ("Datos del nivel":
+//                    TRAMO, JORNADA...). Put it inside a Section tone="dark" space="none".
+// variant "inline":  Vollkorn 26 value + 13px gray-600 detail, no rules ("Desde 1907", "3 niveles").
+// Columns: 2 on phones, all in one row from lg. `count: true` on an item with a numeric value animates it.
+import Counter from "./Counter.astro";
+
+export interface StatItem {
+  value: string | number;
+  label: string;
+  /** Animate the number (only plain integers) */
+  count?: boolean;
+}
+interface Props {
+  items?: StatItem[];
+  variant?: "figures" | "facts" | "inline";
+  class?: string;
+  /** Children reveal one after another (data-reveal-stagger) */
+  reveal?: boolean;
+}
+
+const { items = [], variant = "figures", class: className, reveal = false } = Astro.props;
+const stagger = reveal ? "" : undefined;
+const value = (item: StatItem) =>
+  item.count && typeof item.value === "number" ? item.value : String(item.value);
+---
+
+{/* Column rules: every item has a left rule + padding; the list is shifted left by that amount inside a
+    clipping wrapper, so the first column of each row is flush left without its rule (any column count). */}
+{variant === "figures" && (
+  <div class:list={["overflow-hidden border-t border-gray-950", className]}>
+    <dl class="-ml-[21px] grid grid-cols-2 sm:grid-cols-3 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none" data-reveal-stagger={stagger}>
+      {items.map((item) => (
+        <div class="flex flex-col-reverse justify-end gap-1.5 border-l border-gray-300 py-5 pl-5 pr-5 lg:pb-0 lg:pt-6">
+          <dt class="font-body text-sm leading-[1.4] text-gray-700">{item.label}</dt>
+          <dd class="font-display text-[40px] font-semibold leading-none text-gray-950 lg:text-5xl">
+            {typeof value(item) === "number" ? <Counter value={value(item) as number} /> : item.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+)}
+
+{variant === "facts" && (
+  <div class:list={["overflow-hidden", className]}>
+    <dl class="grid grid-cols-1 sm:-ml-[25px] sm:grid-cols-2 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none" data-reveal-stagger={stagger}>
+      {items.map((item) => (
+        <div class="flex flex-col gap-1.5 border-gray-800 py-5 max-sm:[&:not(:first-child)]:border-t sm:border-l sm:p-6">
+          <dt class="font-body text-[11px] font-bold uppercase tracking-[0.145em] text-accent">{item.label}</dt>
+          <dd class="font-body text-[15px] font-semibold leading-[1.4] text-white">
+            {typeof value(item) === "number" ? <Counter value={value(item) as number} /> : item.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+)}
+
+{variant === "inline" && (
+  <dl class:list={["flex flex-wrap gap-x-10 gap-y-5", className]} data-reveal-stagger={stagger}>
+    {items.map((item) => (
+      <div class="flex flex-col-reverse gap-1">
+        <dt class="font-body text-[13px] text-gray-600">{item.label}</dt>
+        <dd class="font-serif text-[26px] leading-tight text-gray-950">
+          {typeof value(item) === "number" ? <Counter value={value(item) as number} /> : item.value}
+        </dd>
+      </div>
+    ))}
+  </dl>
+)}

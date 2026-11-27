@@ -1,0 +1,48 @@
+---
+// Section title of the new design: roman numeral in accent-ink + Vollkorn title ("II. Tres niveles, un
+// mismo recorrido"). size "lg" = 50 px (home), "md" = 44 px (landings). Numeral is optional.
+// On dark sections pass tone="light". Extra text (a note or intro) goes in the default slot, under the title.
+// The numeral is decorative order: hidden from screen readers so the heading reads clean.
+interface Props {
+  title: string;
+  numeral?: string;
+  as?: "h1" | "h2" | "h3";
+  size?: "lg" | "md";
+  tone?: "dark" | "light";
+  id?: string;
+  class?: string;
+  /** Adds data-reveal="fade-up" to the block */
+  reveal?: boolean;
+}
+
+const { title, numeral, as: Tag = "h2", size = "md", tone = "dark", id, class: className, reveal = false } = Astro.props;
+const hasSlot = Astro.slots.has("default");
+---
+
+<div class:list={["flex flex-col gap-5 sm:gap-6", className]} data-reveal={reveal ? "fade-up" : undefined}>
+  <div class="flex items-baseline gap-4 sm:gap-5">
+    {numeral && (
+      <span
+        aria-hidden="true"
+        class:list={["font-serif text-xl font-medium sm:text-2xl", tone === "light" ? "text-accent" : "text-accent-ink"]}
+      >
+        {numeral}
+      </span>
+    )}
+    <Tag
+      id={id}
+      class:list={[
+        "font-serif font-normal text-balance",
+        size === "lg" ? "text-title-lg" : "text-title",
+        tone === "light" ? "text-paper" : "text-gray-950",
+      ]}
+    >
+      {title}
+    </Tag>
+  </div>
+  {hasSlot && (
+    <div class:list={["text-[15px] leading-[1.6]", tone === "light" ? "text-gray-300" : "text-gray-700"]}>
+      <slot />
+    </div>
+  )}
+</div>

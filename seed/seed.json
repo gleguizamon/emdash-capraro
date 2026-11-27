@@ -79,6 +79,32 @@
 					"required": true
 				},
 				{
+					"slug": "logo_mark",
+					"label": "Escudo (header)",
+					"type": "image",
+					"translatable": false
+				},
+				{
+					"slug": "logo_on_dark",
+					"label": "Logo sobre fondo oscuro (pie)",
+					"type": "image",
+					"translatable": false
+				},
+				{
+					"slug": "cta_label",
+					"label": "Botón del header: texto (Inscripciones)",
+					"type": "string"
+				},
+				{
+					"slug": "cta_page",
+					"label": "Botón del header: página",
+					"type": "reference",
+					"translatable": false,
+					"validation": {
+						"targetCollection": "pages"
+					}
+				},
+				{
 					"slug": "announcement",
 					"label": "Aviso superior (ej. 120 años)",
 					"type": "string"

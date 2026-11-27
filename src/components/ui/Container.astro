@@ -1,0 +1,21 @@
+---
+// Page-width wrapper: 1440 max with the design's side padding (20 / 40 / 80 px), so content is 1280 wide
+// on desktop like the Pencil frames (it stays 1280 and centered on wider screens). `size="prose"` is a
+// 720 column for long text.
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  as?: "div" | "header" | "footer" | "nav" | "article";
+  size?: "site" | "prose";
+}
+
+const { as: Tag = "div", size = "site", class: className, ...rest } = Astro.props;
+const width = {
+  site: "max-w-site",
+  prose: "max-w-[calc(var(--container-prose)+10rem)]",
+}[size];
+---
+
+<Tag class:list={["mx-auto w-full px-gutter", width, className]} {...rest}>
+  <slot />
+</Tag>

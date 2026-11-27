@@ -1,0 +1,86 @@
+---
+// Form field of the design: 14/600 label, 50px white field with gray-300 border and 8px radius, 15px text.
+// type: text | email | tel | date | number | select | textarea | file. Required fields add " *" to the label
+// (the design convention, with a "* Campos obligatorios" note near the submit button).
+// For select pass `options` and/or `groups` (<optgroup>: "Nivel y grado"; the value of a grouped option is
+// "<group>, <option>"). The first option "Elegí una opción" is added as placeholder (`placeholder` changes
+// it) and stays selected unless `value` preselects an option. `value` is also the initial value of the
+// other field types (not file). `hint` is shown under the field and linked with aria-describedby.
+// Lay out rows with a grid: "grid gap-5 sm:grid-cols-2".
+// Forms post to an external service (no personal data in Sanity): the page agent sets <form action>.
+import type { HTMLAttributes } from "astro/types";
+
+interface Props {
+  label: string;
+  name: string;
+  type?: "text" | "email" | "tel" | "date" | "number" | "select" | "textarea" | "file";
+  required?: boolean;
+  placeholder?: string;
+  options?: (string | { value: string; label: string })[];
+  /** Select only: option groups, shown after `options` */
+  groups?: { label: string; options: string[] }[];
+  /** Initial value; in a select, the preselected option */
+  value?: string;
+  hint?: string;
+  autocomplete?: HTMLAttributes<"input">["autocomplete"];
+  rows?: number;
+  accept?: string;
+  id?: string;
+  class?: string;
+}
+
+const {
+  label,
+  name,
+  type = "text",
+  required = false,
+  placeholder,
+  options = [],
+  groups = [],
+  value,
+  hint,
+  autocomplete,
+  rows = 4,
+  accept,
+  id = `campo-${name}`,
+  class: className,
+} = Astro.props;
+const hintId = hint ? `${id}-ayuda` : undefined;
+const field =
+  "w-full rounded-brand border border-gray-300 bg-white px-4 font-body text-[15px] text-gray-950 placeholder:text-gray-500 transition-colors hover:border-gray-400 focus:border-gray-950 focus:outline-2 focus:outline-offset-0 focus:outline-accent-ink user-invalid:border-accent-ink";
+---
+
+<div class:list={["flex flex-col gap-2", className]}>
+  <label for={id} class="font-body text-sm font-semibold text-gray-950">
+    {label}{required && <span aria-hidden="true"> *</span>}
+  </label>
+  {type === "textarea" ? (
+    <textarea id={id} name={name} rows={rows} required={required} placeholder={placeholder} aria-describedby={hintId} class:list={[field, "min-h-[110px] py-3.5 leading-normal"]}>{value}</textarea>
+  ) : type === "select" ? (
+    <div class="relative">
+      <select id={id} name={name} required={required} aria-describedby={hintId} class:list={[field, "h-[50px] appearance-none pr-11"]}>
+        <option value="" disabled selected={!value}>{placeholder ?? "Elegí una opción"}</option>
+        {options.map((o) => {
+          const option = typeof o === "string" ? { value: o, label: o } : o;
+          return <option value={option.value} selected={option.value === value}>{option.label}</option>;
+        })}
+        {groups.map((g) => (
+          <optgroup label={g.label}>
+            {g.options.map((o) => {
+              const optionValue = `${g.label}, ${o}`;
+              return <option value={optionValue} selected={optionValue === value}>{o}</option>;
+            })}
+          </optgroup>
+        ))}
+      </select>
+      <svg aria-hidden="true" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-gray-700">
+        <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z" />
+      </svg>
+    </div>
+  ) : type === "file" ? (
+    <input id={id} name={name} type="file" required={required} accept={accept} aria-describedby={hintId} class:list={[field, "py-3 file:mr-4 file:rounded-brand file:border-0 file:bg-gray-100 file:px-3 file:py-1.5 file:font-semibold file:text-gray-950"]} />
+  ) : (
+    <input id={id} name={name} type={type} value={value} required={required} placeholder={placeholder} autocomplete={autocomplete} aria-describedby={hintId} class:list={[field, "h-[50px]"]} />
+  )}
+  {hint && <p id={hintId} class="font-body text-[13px] text-gray-700">{hint}</p>}
+</div>

@@ -1,0 +1,19 @@
+---
+// Small uppercase label above a title or a value. Design: "III. PROYECTO INSTITUCIONAL" (12 / 700 /
+// tracking 2px, accent-ink on light, accent on dark) and the keys of the dark data band
+// ("TRAMO", "JORNADA": size="sm", 11 / 700 / tracking 1.6px).
+// tone: "ink" (accent-ink, on paper/white), "accent" (accent, ONLY on dark backgrounds), "muted" (gray-500).
+// Write the text in normal case: the component uppercases it (screen readers read it normally).
+interface Props {
+  as?: "p" | "span" | "div" | "dt";
+  tone?: "ink" | "accent" | "muted";
+  size?: "md" | "sm";
+  class?: string;
+}
+
+const { as: Tag = "p", tone = "ink", size = "md", class: className } = Astro.props;
+const toneClass = { ink: "text-accent-ink", accent: "text-accent", muted: "text-gray-600" }[tone];
+const sizeClass = size === "sm" ? "text-[11px] tracking-[0.145em]" : "text-eyebrow";
+---
+
+<Tag class:list={["font-body font-bold uppercase", sizeClass, toneClass, className]}><slot /></Tag>

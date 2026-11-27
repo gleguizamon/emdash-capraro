@@ -1,0 +1,96 @@
+---
+// Shared page shell: EmDash head (SEO meta, canonical, hreflang, plugin contributions), Figtree, skip link,
+// SiteHeader, <main id="contenido">, SiteFooter.
+// Landings pass `wide` (sections manage their own Container). Named slot "head": page-specific tags at the
+// end of <head> (image preload of the portada, JSON-LD): <link slot="head" rel="preload" as="image" ... />.
+import { Font } from "astro:assets";
+import { EmDashHead, EmDashBodyStart, EmDashBodyEnd } from "emdash/ui";
+import { createPublicPageContext } from "emdash/page";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import "../styles/global.css";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { LOCALES, t, toLocale } from "../i18n/ui";
+import { getSiteChrome } from "../utils/site";
+import { languageLinks } from "../utils/languages";
+
+interface Props {
+	/** Page title without the site name (the layout adds " | <site name>"); empty: site name only */
+	title?: string;
+	pageTitle?: string | null;
+	description?: string | null;
+	image?: string | null;
+	canonical?: string | null;
+	/** Content entry rendered by the page: SEO contributions, hreflang and the language switch */
+	content?: { collection: string; id: string; slug?: string | null };
+	/** Full-width content area (landings manage their own container) */
+	wide?: boolean;
+	/** Page fills the viewport below the header, without footer (404) */
+	fullscreen?: boolean;
+}
+
+const { title, pageTitle, description, image, canonical, content, wide = false, fullscreen = false } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const chrome = await getSiteChrome(locale);
+const siteName = chrome.siteName;
+const fullTitle = title && title !== siteName ? `${title} | ${siteName}` : siteName;
+
+const homeHref = getRelativeLocaleUrl(locale, "/").replace(/(.)\/$/, "$1");
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isHome = path === "/" || LOCALES.some((l) => path === `/${l}`);
+const languages = await languageLinks(locale, content, isHome);
+
+const pageCtx = createPublicPageContext({
+	Astro,
+	kind: content ? "content" : "custom",
+	pageType: "website",
+	title: fullTitle,
+	pageTitle: pageTitle ?? title ?? siteName,
+	description: description ?? undefined,
+	canonical,
+	image,
+	content,
+	siteName,
+});
+
+// Search engines may only index the real site (capraro.edu.ar, after the launch)
+const indexable = import.meta.env.PUBLIC_SITE_INDEXABLE === "true";
+---
+
+<!doctype html>
+<html lang={locale}>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#1b1c1e" />
+		<link rel="icon" type="image/png" href="/favicon.png" />
+		{!indexable && <meta name="robots" content="noindex, nofollow" />}
+		<Font cssVariable="--font-figtree" preload={[{ subset: "latin", style: "normal" }]} />
+		<title>{fullTitle}</title>
+		<EmDashHead page={pageCtx} />
+		<slot name="head" />
+	</head>
+	<body class:list={[fullscreen && "flex min-h-svh flex-col"]}>
+		<EmDashBodyStart page={pageCtx} />
+		<a
+			href="#contenido"
+			class="sr-only z-50 rounded-brand bg-accent px-4 py-2 font-body text-[15px] font-semibold text-gray-950 focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+		>
+			{t(locale, "skip")}
+		</a>
+		<SiteHeader locale={locale} chrome={chrome} languages={languages} homeHref={homeHref} />
+		{fullscreen ? (
+			<main id="contenido" class="flex flex-1 flex-col">
+				<slot />
+			</main>
+		) : (
+			<div class:list={["mx-auto", wide ? "max-w-none" : "sm:max-w-3xl sm:px-5"]}>
+				<main id="contenido">
+					<slot />
+				</main>
+			</div>
+		)}
+		{!fullscreen && <SiteFooter locale={locale} chrome={chrome} homeHref={homeHref} />}
+		<EmDashBodyEnd page={pageCtx} />
+	</body>
+</html>

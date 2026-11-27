@@ -1,0 +1,81 @@
+// Data of the site chrome (header and footer), read from EmDash in the locale of the page:
+// - the `site` entry "global" (logo, address, phones, header button), translated like a page; a locale
+//   without its own translation shows the Spanish one (chrome data is not indexable content, so a fallback
+//   is fine here, unlike pages);
+// - the menus "principal-izquierda", "principal-derecha", "barra-superior" and "pie" (footer columns:
+//   top-level items are the column titles, their children the links). Menu items point to pages, so EmDash
+//   resolves each URL to the page of the current locale and leaves out pages without a translation.
+import { getEmDashEntry, getEmDashReferences, getMenu, getSiteSettings } from "emdash";
+import type { MenuItem } from "emdash";
+import { DEFAULT_LOCALE, type Locale } from "../i18n/ui";
+import type { ImageValue } from "./media";
+
+const SITE_SLUG = "global";
+
+export interface SiteData {
+	logo_mark?: ImageValue;
+	logo_on_dark?: ImageValue;
+	cta_label?: string;
+	announcement?: string;
+	announcement_href?: string;
+	address?: string;
+	phone?: string;
+	phone_tel?: string;
+	email?: string;
+	hours?: string;
+	instagram_url?: string;
+	facebook_url?: string;
+	youtube_url?: string;
+	footer_note?: string;
+}
+
+export interface SiteChrome {
+	siteName: string;
+	tagline?: string;
+	data: SiteData;
+	cta: { label: string; href: string } | null;
+	menus: { left: MenuItem[]; right: MenuItem[]; top: MenuItem[]; footer: MenuItem[] };
+}
+
+/** href of the page the header button points to, in `locale` (Spanish when it has no translation yet) */
+async function ctaHref(locale: Locale): Promise<string | null> {
+	for (const l of locale === DEFAULT_LOCALE ? [locale] : [locale, DEFAULT_LOCALE]) {
+		const { entries } = await getEmDashReferences("site", SITE_SLUG, "cta_page", { locale: l, limit: 1 });
+		const target = entries?.[0];
+		if (target) return `/${target.id}`;
+	}
+	return null;
+}
+
+export async function getSiteChrome(locale: Locale): Promise<SiteChrome> {
+	const [settings, site, left, right, top, footer, href] = await Promise.all([
+		getSiteSettings(),
+		getEmDashEntry("site", SITE_SLUG, { locale }),
+		getMenu("principal-izquierda", { locale }),
+		getMenu("principal-derecha", { locale }),
+		getMenu("barra-superior", { locale }),
+		getMenu("pie", { locale }),
+		ctaHref(locale),
+	]);
+	const data = (site.entry?.data ?? {}) as SiteData;
+	return {
+		siteName: settings?.title ?? "",
+		tagline: settings?.tagline ?? undefined,
+		data,
+		cta: data.cta_label && href ? { label: data.cta_label, href } : null,
+		menus: {
+			left: left?.items ?? [],
+			right: right?.items ?? [],
+			top: top?.items ?? [],
+			footer: footer?.items ?? [],
+		},
+	};
+}
+
+const cleanPath = (p: string) => p.replace(/[?#].*$/, "").replace(/\/+$/, "") || "/";
+
+/** True when `pathname` is the item's page or one of its children (e.g. every level page for "Niveles") */
+export function isCurrent(item: MenuItem, pathname: string): boolean {
+	const path = cleanPath(pathname);
+	return [item, ...item.children].some((i) => i.url && !i.url.startsWith("#") && cleanPath(i.url) === path);
+}

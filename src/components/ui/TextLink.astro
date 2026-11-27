@@ -1,0 +1,43 @@
+---
+// Text link with arrow ("Ver nivel", "Leer más", "Conocer nuestra historia"): accent-ink 600, the arrow
+// moves 4px on hover. tone="light" for dark backgrounds (paper text, accent arrow).
+// size: 15 (default), 16 or 17 px as in the design. arrow={false} for a plain accent link.
+import type { HTMLAttributes } from "astro/types";
+import Icon from "./Icon.astro";
+
+interface Props extends Omit<HTMLAttributes<"a">, "class"> {
+  href: string;
+  size?: 15 | 16 | 17;
+  tone?: "ink" | "light";
+  arrow?: boolean;
+  class?: string;
+}
+
+const { href, size = 15, tone = "ink", arrow = true, class: className, ...rest } = Astro.props;
+const isExternal = /^https?:\/\//.test(href);
+const sizeClass = { 15: "text-[15px]", 16: "text-base", 17: "text-[17px]" }[size];
+---
+
+<a
+  href={href}
+  rel={isExternal ? "noopener noreferrer" : undefined}
+  class:list={[
+    "group inline-flex min-h-6 items-center gap-2 font-body font-semibold underline-offset-4 hover:underline",
+    sizeClass,
+    tone === "light" ? "text-paper" : "text-accent-ink",
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+  {arrow && (
+    <Icon
+      name="arrow-right"
+      size={size === 15 ? 16 : 18}
+      class:list={[
+        "transition-transform duration-300 ease-out motion-safe:group-hover:translate-x-1",
+        tone === "light" && "text-accent",
+      ]}
+    />
+  )}
+</a>

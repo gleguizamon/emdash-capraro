@@ -1,8 +1,8 @@
 ---
-import { getSeoMeta, getSiteSettings } from "emdash";
+// Generic page: title + the Portable Text content of a `pages` entry. Landings get their own components.
+import { getSeoMeta } from "emdash";
 import { PortableText } from "emdash/ui";
-import Base from "../layouts/Base.astro";
-import { resolveStarterSiteIdentity } from "../utils/site-identity";
+import Layout from "../layouts/Layout.astro";
 import type { LoadedPage } from "../utils/pages";
 
 interface Props {
@@ -10,25 +10,21 @@ interface Props {
 }
 
 const { page } = Astro.props;
-const { siteTitle } = resolveStarterSiteIdentity(await getSiteSettings());
-
 const seo = getSeoMeta(page, {
-	siteTitle,
-	siteUrl: Astro.url.origin,
+	siteUrl: Astro.site?.origin ?? Astro.url.origin,
 	path: Astro.url.pathname.replace(/\/$/, ""),
 });
 ---
 
-<Base
+<Layout
 	title={seo.title}
 	pageTitle={seo.ogTitle}
 	description={seo.description}
 	canonical={seo.canonical}
 	content={{ collection: "pages", id: page.data.id, slug: page.data.slug }}
 >
-	<article>
+	<article class="prose prose-gray mx-auto px-gutter py-section-sm">
 		<h1 {...page.edit.title}>{page.data.title}</h1>
-
 		<PortableText value={page.data.content} />
 	</article>
-</Base>
+</Layout>

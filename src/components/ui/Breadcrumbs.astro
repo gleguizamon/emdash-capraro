@@ -1,0 +1,41 @@
+---
+// Breadcrumbs ("Migas"): Inicio / Niveles / Nivel Secundario. 13px 600, separator "/".
+// The last item is the current page (no link, aria-current). tone="light" over the photo veil.
+// Extra attributes go to the <nav> (data-hero-in, style="--i: 1", data-reveal...). Links are 24px tall at
+// least (WCAG 2.2 target size).
+import type { HTMLAttributes } from "astro/types";
+
+interface Crumb {
+  label: string;
+  href?: string;
+}
+interface Props extends HTMLAttributes<"nav"> {
+  items?: Crumb[];
+  tone?: "dark" | "light";
+}
+
+const { items = [], tone = "dark", class: className, ...rest } = Astro.props;
+const light = tone === "light";
+---
+
+<nav aria-label="Migas de pan" class={className} {...rest}>
+  <ol class="flex flex-wrap items-center gap-2 font-body text-[13px] font-semibold">
+    {items.map((item, i) => {
+      const last = i === items.length - 1;
+      return (
+        <li class="flex items-center gap-2">
+          {i > 0 && <span aria-hidden="true" class="font-normal text-gray-400">/</span>}
+          {last || !item.href ? (
+            <span aria-current={last ? "page" : undefined} class={light ? "text-white" : "text-gray-950"}>
+              {item.label}
+            </span>
+          ) : (
+            <a href={item.href} class:list={["inline-flex min-h-6 min-w-6 items-center hover:underline", light ? "text-gray-300 hover:text-white" : "text-gray-600 hover:text-gray-950"]}>
+              {item.label}
+            </a>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+</nav>

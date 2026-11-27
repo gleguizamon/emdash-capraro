@@ -1,0 +1,21 @@
+---
+// Large phrase (26px and up) whose words go from mid gray to dark while it scrolls through the viewport
+// (spec a7d8Q, "Presentación"). Text stays real, selectable text; without support or with reduced motion
+// it is simply dark. Style it with `class` (e.g. "font-display text-display-sm font-medium").
+interface Props {
+  text: string;
+  as?: "p" | "h2" | "blockquote";
+  class?: string;
+}
+const { text, as: Tag = "p", class: className } = Astro.props;
+const words = text.split(/\s+/).filter(Boolean);
+const last = Math.max(words.length - 1, 1);
+---
+
+<Tag class={className} data-reveal="words">
+  {words.map((word, i) => (
+    <>
+      <span data-word style={`--p: ${(i / last).toFixed(3)}`}>{word}</span>{i < words.length - 1 ? " " : ""}
+    </>
+  ))}
+</Tag>

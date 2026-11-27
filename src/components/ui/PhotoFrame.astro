@@ -1,0 +1,99 @@
+---
+// Photo of the design, from an EmDash image field ({ id, src, alt, width, height, focalX, focalY, blurhash }).
+// EmDash is the only source: with no image, a frame without content over it is not rendered at all, and a
+// frame with content (portada text) keeps its size on a dark background so the white text stays readable.
+// The <img> itself is EmDash's <Image> (emdash/ui): responsive srcset from Astro's image service, blurhash
+// placeholder and the focal point set in the media library.
+//
+// Sizing: with `aspect` ("4/5", "16/9", "3/2"...) or `fill` the image covers the box (object-cover, focal point
+// respected). Without them it keeps its natural ratio. `fill` takes the parent's height (h-full),
+// unless `class` sets a height itself (class="h-[560px] lg:h-[640px]"): then that height is used at every
+// width (h-full is not added, so it cannot override the class).
+// frame:   "rounded" (8px radius, default) | "square" (no radius) | "line" (1px gray-950 border, no radius:
+//          the "Lámina" plates of the home) | "panel" (16px radius)
+// caption: text; captionStyle "plate" (below, regular 15, gray-700), "chip" (dark label over the bottom left
+//          corner), "note" (below, 13px gray-500)
+// veil:    dark gradient from the bottom (portadas). Text over a photo must sit on this veil, white.
+// priority: the LCP image (portada): eager + fetchpriority high. Everything else is lazy.
+// parallax: true (slow drift) or "hero" (portada). reveal: settles from 1.06 scale when it enters.
+// The default slot is rendered over the photo (for portada text); position it yourself.
+import { Image } from "emdash/ui";
+import type { ImageValue } from "../../utils/media";
+
+interface Props {
+  image?: ImageValue | null;
+  alt?: string;
+  sizes?: string;
+  aspect?: string;
+  fill?: boolean;
+  frame?: "rounded" | "square" | "line" | "panel";
+  caption?: string;
+  captionStyle?: "plate" | "chip" | "note";
+  veil?: boolean;
+  priority?: boolean;
+  parallax?: boolean | "hero";
+  reveal?: boolean;
+  class?: string;
+  imgClass?: string;
+}
+
+const {
+  image,
+  alt,
+  sizes = "100vw",
+  aspect,
+  fill = false,
+  frame = "rounded",
+  caption,
+  captionStyle = "plate",
+  veil = false,
+  priority = false,
+  parallax = false,
+  reveal = false,
+  class: className,
+  imgClass,
+} = Astro.props;
+
+const img = image && (image.id || image.src) ? image : null;
+const hasContent = Astro.slots.has("default");
+const cover = Boolean(aspect) || fill;
+// A base height utility in `class` (h-[560px], h-80; not lg:h-...) replaces the default h-full of `fill`
+const ownHeight = /(?:^|\s)h-/.test(className ?? "");
+const radius = { rounded: "rounded-brand", square: "", line: "border border-gray-950", panel: "rounded-panel" }[frame];
+---
+
+{(img || hasContent) && (
+<figure class:list={["relative", fill && !ownHeight && "h-full", className]}>
+  <div
+    class:list={["relative isolate overflow-hidden", img ? "bg-gray-200" : "bg-gray-900", radius, fill && "h-full"]}
+    style={aspect ? `aspect-ratio: ${aspect}` : undefined}
+    data-reveal={reveal ? "scale" : undefined}
+  >
+    {img && (
+      <Image
+        image={img}
+        alt={alt}
+        sizes={sizes}
+        priority={priority}
+        class:list={[cover ? "absolute inset-0 h-full w-full object-cover" : "block h-auto w-full", imgClass]}
+        data-parallax={parallax === "hero" ? "hero" : parallax ? "" : undefined}
+      />
+    )}
+    {veil && (
+      <div aria-hidden="true" class="absolute inset-0 bg-linear-to-b from-transparent from-20% to-veil"></div>
+    )}
+    {caption && captionStyle === "chip" && (
+      <figcaption class="absolute bottom-5 left-5 z-10 rounded-brand bg-gray-950/70 px-2.5 py-1.5 font-body text-[13px] text-white sm:left-6">
+        {caption}
+      </figcaption>
+    )}
+    <slot />
+  </div>
+  {caption && captionStyle === "plate" && (
+    <figcaption class="mt-2.5 font-serif text-[15px] text-gray-700">{caption}</figcaption>
+  )}
+  {caption && captionStyle === "note" && (
+    <figcaption class="mt-2.5 font-body text-[13px] text-gray-600">{caption}</figcaption>
+  )}
+</figure>
+)}

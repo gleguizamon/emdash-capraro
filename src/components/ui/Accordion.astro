@@ -1,0 +1,29 @@
+---
+// Accordion item on native <details>/<summary>: no JS, keyboard and screen reader support built in.
+// Stack several items; give them the same `name` to make them exclusive (one open at a time, where the
+// browser supports it). Rows are separated by a gray-200 hairline like the lists of the design; the title
+// uses Vollkorn 22. Content goes in the default slot.
+interface Props {
+  title: string;
+  name?: string;
+  open?: boolean;
+  /** Heading level wrapped around the summary text, for the page outline */
+  headingLevel?: 2 | 3 | 4;
+  class?: string;
+}
+
+const { title, name, open = false, headingLevel = 3, class: className } = Astro.props;
+const H = `h${headingLevel}` as "h2" | "h3" | "h4";
+---
+
+<details name={name} open={open} class:list={["group border-b border-gray-200 first-of-type:border-t", className]}>
+  <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
+    <H class="font-serif text-[22px] leading-tight text-gray-950">{title}</H>
+    <svg aria-hidden="true" viewBox="0 0 256 256" width="20" height="20" fill="currentColor" class="shrink-0 text-gray-700 transition-transform duration-300 group-open:rotate-180 motion-reduce:transition-none">
+      <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z" />
+    </svg>
+  </summary>
+  <div class="pb-6 font-body text-[15px] leading-[1.6] text-gray-700">
+    <slot />
+  </div>
+</details>

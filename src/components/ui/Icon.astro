@@ -1,0 +1,30 @@
+---
+// Icons from @sanity/icons (map in ./icons.ts), rendered on the server: inline SVG, no JS, no icon font.
+// Decorative by default (aria-hidden); pass `label` when the icon is the only content of a link or button.
+import { ICONS, type IconName } from "./icons";
+
+export type { IconName };
+
+interface Props {
+  name: IconName;
+  /** Size in px (width and height). Design sizes: 16 (links), 18-20 (lists), 32 (quick links) */
+  size?: number;
+  /** Accessible name; without it the icon is hidden from assistive tech */
+  label?: string;
+  class?: string;
+}
+
+const { name, size = 16, label, class: className } = Astro.props;
+const Svg = ICONS[name];
+// @sanity/icons draw on a 25x25 grid with stroke="currentColor": they take the text color like before
+---
+
+<Svg
+  width={size}
+  height={size}
+  className={["shrink-0", className].filter(Boolean).join(" ")}
+  aria-hidden={label ? undefined : "true"}
+  role={label ? "img" : undefined}
+  aria-label={label}
+  focusable="false"
+/>

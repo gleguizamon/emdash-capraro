@@ -1,0 +1,52 @@
+---
+// Button of the design. Renders <a> when `href` is set, otherwise <button>.
+// variant: "primary"  accent fill, dark text ("Consultar inscripción", "Inscripciones", "Enviar solicitud")
+//          "outline"  1.5px gray-800 border, dark text, on light backgrounds ("Enviar CV", "Ver niveles")
+//          "light"    1.5px white border, white text, ONLY over dark backgrounds or the photo veil ("Nuestra historia")
+// size:    "lg" 16/30 padding, 17px (page CTAs) | "md" 11/22 padding, 15px (header CTA, compact rows)
+// external links get rel="noopener noreferrer" and target="_blank" only if `newTab`.
+import type { HTMLAttributes } from "astro/types";
+import Icon, { type IconName } from "./Icon.astro";
+
+type Props = {
+  href?: string;
+  variant?: "primary" | "outline" | "light";
+  size?: "lg" | "md";
+  icon?: IconName;
+  newTab?: boolean;
+  class?: string;
+  type?: "button" | "submit" | "reset";
+} & Omit<HTMLAttributes<"a"> & HTMLAttributes<"button">, "type" | "href" | "class">;
+
+const { href, variant = "primary", size = "lg", icon, newTab = false, class: className, type = "button", ...rest } =
+  Astro.props;
+
+const base =
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-brand font-body font-semibold leading-tight no-underline transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60";
+const variants = {
+  primary: "bg-accent text-gray-950 hover:bg-accent-ink hover:text-white",
+  outline: "border-[1.5px] border-gray-800 text-gray-950 hover:bg-gray-950 hover:text-paper",
+  light: "border-[1.5px] border-white text-white hover:bg-white hover:text-gray-950",
+};
+const sizes = { lg: "px-[30px] py-4 text-[17px]", md: "px-[22px] py-[11px] text-[15px]" };
+const classes = [base, variants[variant], sizes[size], className];
+const isExternal = href ? /^https?:\/\//.test(href) : false;
+---
+
+{href ? (
+  <a
+    href={href}
+    class:list={classes}
+    rel={isExternal ? "noopener noreferrer" : undefined}
+    target={newTab ? "_blank" : undefined}
+    {...rest}
+  >
+    <slot />
+    {icon && <Icon name={icon} size={size === "lg" ? 18 : 16} />}
+  </a>
+) : (
+  <button type={type} class:list={classes} {...rest}>
+    <slot />
+    {icon && <Icon name={icon} size={size === "lg" ? 18 : 16} />}
+  </button>
+)}

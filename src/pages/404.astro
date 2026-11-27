@@ -1,9 +1,18 @@
 ---
-import Base from "../layouts/Base.astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Layout from "../layouts/Layout.astro";
+import { t, toLocale } from "../i18n/ui";
+
+const locale = toLocale(Astro.currentLocale);
+Astro.response.status = 404;
 ---
 
-<Base title="Not Found">
-	<h1>Page not found</h1>
-	<p>The page you're looking for doesn't exist.</p>
-	<a href="/">Go home</a>
-</Base>
+<Layout title={t(locale, "notFound.title")} fullscreen>
+	<section class="mx-auto flex w-full max-w-content flex-1 flex-col justify-center gap-6 px-gutter py-section">
+		<p class="font-body text-eyebrow font-semibold uppercase text-accent-ink">Error 404</p>
+		<h1 class="font-display text-display-lg font-semibold text-gray-950">{t(locale, "notFound.title")}</h1>
+		<a href={getRelativeLocaleUrl(locale, "/").replace(/(.)\/$/, "$1")} class="w-fit rounded-brand bg-accent px-6 py-3.5 font-body text-[15px] font-semibold text-gray-950 hover:bg-accent-ink hover:text-white">
+			{t(locale, "notFound.home")}
+		</a>
+	</section>
+</Layout>

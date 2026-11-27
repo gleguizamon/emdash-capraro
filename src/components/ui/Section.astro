@@ -1,0 +1,46 @@
+---
+// A page section: background tone, vertical rhythm and (by default) the page container.
+// tone: "default" (paper), "white", "muted" (gray-100 band, e.g. "El edificio en cifras", forms),
+//       "dark" (gray-950, white text), "accent" (accent-soft band).
+// space: "lg" (72/96/120, most sections), "md" (56/72/80), "none" (the section sets its own padding).
+// contained=false drops the Container (full-bleed photos, panels that manage their own width).
+import type { HTMLAttributes } from "astro/types";
+import Container from "./Container.astro";
+
+interface Props extends HTMLAttributes<"section"> {
+  as?: "section" | "div" | "aside";
+  tone?: "default" | "white" | "muted" | "dark" | "accent";
+  space?: "lg" | "md" | "none";
+  contained?: boolean;
+  containerClass?: string;
+}
+
+const {
+  as: Tag = "section",
+  tone = "default",
+  space = "lg",
+  contained = true,
+  containerClass,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const toneClass = {
+  default: "bg-paper text-gray-950",
+  white: "bg-white text-gray-950",
+  muted: "bg-gray-100 text-gray-950",
+  dark: "bg-gray-950 text-paper",
+  accent: "bg-accent-soft text-gray-950",
+}[tone];
+const spaceClass = { lg: "py-section", md: "py-section-sm", none: "" }[space];
+---
+
+<Tag class:list={[toneClass, spaceClass, className]} {...rest}>
+  {contained ? (
+    <Container class={containerClass}>
+      <slot />
+    </Container>
+  ) : (
+    <slot />
+  )}
+</Tag>

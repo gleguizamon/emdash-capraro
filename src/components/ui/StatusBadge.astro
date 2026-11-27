@@ -1,0 +1,13 @@
+---
+// Status badge with a dot ("Inscripciones abiertas, ciclo lectivo 2027"): accent-soft fill, accent-ink text.
+// Not for use over photos (design rule: no pills on images).
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<p class:list={["inline-flex w-fit items-center gap-2.5 rounded-brand bg-accent-soft px-3.5 py-2 font-body text-sm font-semibold text-accent-ink", className]}>
+  <span aria-hidden="true" class="size-2 shrink-0 rounded-full bg-accent-ink"></span>
+  <slot />
+</p>

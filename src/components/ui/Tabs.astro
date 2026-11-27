@@ -1,0 +1,59 @@
+---
+// Segmented tabs of the design ("Documentación por nivel": Nivel Inicial | Primario | Secundario), with no JS:
+// a radio group (arrow keys move between options, native) shows the matching panel via CSS :has()
+// (rules in global.css, up to 6 tabs). Without :has() every panel is shown, one after another.
+// Panels are the direct children of the default slot, in the same order as `tabs`; a panel keeps its own
+// display (it can be a grid). A tab can be { label, short }: `short` replaces the label on phones (< sm), so
+// three long labels fit in one row ("Nivel Secundario" -> "Secundario"). If they still do not fit, the bar
+// scrolls sideways.
+//
+//   <Tabs name="documentacion" legend="Elegí el nivel" tabs={["Nivel Inicial", "Nivel Primario", "Nivel Secundario"]}>
+//     <div>...</div>  <div>...</div>  <div>...</div>
+//   </Tabs>
+interface Props {
+  /** Unique per page (radio group name and id prefix) */
+  name: string;
+  /** Accessible name of the group, visually hidden */
+  legend: string;
+  tabs?: (string | { label: string; short?: string })[];
+  /** Index of the tab selected by default */
+  selected?: number;
+  class?: string;
+  /** Classes for the bar wrapper (e.g. to align it right in a header row) */
+  listClass?: string;
+}
+
+const { name, legend, tabs = [], selected = 0, class: className, listClass } = Astro.props;
+const items = tabs.map((tab) => (typeof tab === "string" ? { label: tab, short: undefined } : tab));
+---
+
+<div data-tabs class={className}>
+  <fieldset data-tabs-list class:list={["m-0 min-w-0 border-0 p-0", listClass]}>
+    <legend class="sr-only">{legend}</legend>
+    <div class="inline-flex max-w-full gap-1 overflow-x-auto rounded-brand bg-gray-100 p-1">
+      {items.map(({ label, short }, i) => (
+        <label class="relative shrink-0 cursor-pointer rounded-tab border border-transparent px-[18px] py-2.5 font-body text-[15px] font-semibold whitespace-nowrap text-gray-700 transition-colors hover:text-gray-950 has-checked:border-gray-300 has-checked:bg-white has-checked:text-gray-950 has-focus-visible:outline-2 has-focus-visible:outline-accent-ink">
+          <input
+            type="radio"
+            name={name}
+            id={`${name}-${i}`}
+            value={String(i)}
+            checked={i === selected}
+            class="absolute inset-0 m-0 cursor-pointer appearance-none opacity-0"
+          />
+          {short ? (
+            <>
+              <span class="sm:hidden">{short}</span>
+              <span class="max-sm:hidden">{label}</span>
+            </>
+          ) : (
+            label
+          )}
+        </label>
+      ))}
+    </div>
+  </fieldset>
+  <div data-tabs-panels class="mt-8">
+    <slot />
+  </div>
+</div>
