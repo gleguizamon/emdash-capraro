@@ -2,12 +2,13 @@
 // "En esta página" bar (Institucional, Nivel): 60px, paper, gray-200 bottom rule, sticky under the header.
 // Links are in-page anchors (#propuesta); give each target section that id. Scrolls horizontally on phones.
 import Container from "./Container.astro";
+import { t } from "../../i18n/ui";
 
 interface Props {
   items?: { label: string; href: string }[];
   label?: string;
 }
-const { items = [], label = "En esta página" } = Astro.props;
+const { items = [], label = t(Astro.currentLocale, "toc.title") } = Astro.props;
 ---
 
 <nav aria-label={label} class="sticky top-20 z-30 border-b border-gray-200 bg-paper/95 backdrop-blur-sm">

@@ -4,6 +4,7 @@
 // outside the 48rem text column. From 2xl the right offset is 50% - 40rem: column edge (24rem) + 2rem gap + 14rem list.
 // z-20 keeps it above the text sections (relative z-10, full width) so its links stay clickable.
 import type { TocItem } from "../../utils/toc";
+import { t } from "../../i18n/ui";
 
 interface Props {
   items: TocItem[];
@@ -11,6 +12,7 @@ interface Props {
   variant: "inline" | "aside";
 }
 const { items, variant } = Astro.props;
+const title = t(Astro.currentLocale, "toc.title");
 const link =
   "block py-1.5 text-[15px] leading-snug text-gray-700 underline-offset-4 hover:text-gray-950 hover:underline focus-visible:outline-accent";
 ---
@@ -19,9 +21,9 @@ const link =
   <div class="mx-auto mt-8 max-w-3xl px-4 sm:px-6 xl:hidden">
   <details class="rounded-brand border border-gray-300 bg-white">
     <summary class="flex min-h-11 cursor-pointer items-center px-4 font-body text-sm font-semibold text-gray-950">
-      En esta página
+      {title}
     </summary>
-    <nav aria-label="En esta página" class="border-t border-gray-200 px-4 py-2">
+    <nav aria-label={title} class="border-t border-gray-200 px-4 py-2">
       <ul>
         {items.map((item) => (
           <li class={item.level === 3 ? "pl-4" : ""}>
@@ -34,8 +36,8 @@ const link =
   </div>
 ) : (
   <aside class="pointer-events-none absolute inset-y-0 right-8 z-20 hidden w-48 xl:block 2xl:right-[max(2rem,calc(50%-40rem))] 2xl:w-56">
-    <nav aria-label="En esta página" class="pointer-events-auto sticky top-28 max-h-[calc(100dvh-8rem)] overflow-y-auto pt-10">
-      <p class="mb-2 font-body text-sm font-semibold text-gray-950">En esta página</p>
+    <nav aria-label={title} class="pointer-events-auto sticky top-28 max-h-[calc(100dvh-8rem)] overflow-y-auto pt-10">
+      <p class="mb-2 font-body text-sm font-semibold text-gray-950">{title}</p>
       <ul class="border-l border-gray-300">
         {items.map((item) => (
           <li class={item.level === 3 ? "pl-7" : "pl-3"}>

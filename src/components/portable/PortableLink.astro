@@ -1,0 +1,21 @@
+---
+// Link mark of the page text: own-domain URLs become internal paths and, on English or German pages, point
+// to the translation of the linked page (src/utils/links.ts). External links open in the same tab unless the
+// editor checked "new tab".
+import { sanitizeHref } from "emdash";
+import { toLocale } from "../../i18n/ui";
+import { localizeHref } from "../../utils/links";
+
+interface Props {
+	node: { markDef: { href?: string; blank?: boolean; title?: string } };
+}
+
+const { node } = Astro.props;
+const raw = (node?.markDef?.href ?? "").trim();
+const safe = sanitizeHref(raw);
+const href = await localizeHref(safe, toLocale(Astro.currentLocale));
+const blank = !href.startsWith("#") && node?.markDef?.blank;
+const title = typeof node?.markDef?.title === "string" && node.markDef.title.trim() ? node.markDef.title : undefined;
+---
+
+<a href={href} target={blank ? "_blank" : undefined} rel={blank ? "noopener noreferrer" : undefined} title={title}><slot /></a>

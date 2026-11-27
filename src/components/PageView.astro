@@ -1,8 +1,19 @@
 ---
-// Generic page: title + the Portable Text content of a `pages` entry. Landings get their own components.
+// Generic page (every page without its own landing): breadcrumbs, centered title and the Portable Text
+// content in a reading column. A long page (TOC_MIN_ITEMS headings or more) gets the "En esta página"
+// index: a collapsed block above the text on phones, a sticky list in the right margin from xl.
+// Same design as the generic view of the Sanity frontend ([...slug].astro there).
 import { getSeoMeta } from "emdash";
 import { PortableText } from "emdash/ui";
+import { getRelativeLocaleUrl } from "astro:i18n";
 import Layout from "../layouts/Layout.astro";
+import Breadcrumbs from "./ui/Breadcrumbs.astro";
+import Container from "./ui/Container.astro";
+import PageToc from "./ui/PageToc.astro";
+import PortableHeading from "./portable/PortableHeading.astro";
+import PortableLink from "./portable/PortableLink.astro";
+import { t, toLocale } from "../i18n/ui";
+import { TOC_MIN_ITEMS, blockText, tocItems, withHeadingIds } from "../utils/toc";
 import type { LoadedPage } from "../utils/pages";
 
 interface Props {
@@ -10,21 +21,55 @@ interface Props {
 }
 
 const { page } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const content = withHeadingIds(page.data.content);
+const toc = tocItems(content);
+const showToc = toc.length >= TOC_MIN_ITEMS;
+
+// Meta description: the editor's one (SEO panel), else the excerpt, else the start of the text
+const firstText = content
+	.filter((n) => n._type === "block")
+	.map((n) => blockText(n as { children?: { text?: string }[] }))
+	.join(" ")
+	.replace(/\s+/g, " ")
+	.trim();
+const fallbackDescription = firstText.length > 160 ? `${firstText.slice(0, 157).replace(/\s+\S*$/, "")}...` : firstText;
 const seo = getSeoMeta(page, {
 	siteUrl: Astro.site?.origin ?? Astro.url.origin,
 	path: Astro.url.pathname.replace(/\/$/, ""),
+	// The excerpt wins over the start of the text (getSeoMeta ranks defaultDescription above the excerpt)
+	defaultDescription: page.data.excerpt || fallbackDescription || undefined,
 });
+
+const crumbs = [
+	{ label: t(locale, "crumbs.home"), href: getRelativeLocaleUrl(locale, "/").replace(/(.)\/$/, "$1") },
+	{ label: page.data.title },
+];
+const components = { block: { h1: PortableHeading, h2: PortableHeading, h3: PortableHeading }, mark: { link: PortableLink } };
 ---
 
 <Layout
-	title={seo.title}
+	title={seo.ogTitle}
 	pageTitle={seo.ogTitle}
 	description={seo.description}
 	canonical={seo.canonical}
 	content={{ collection: "pages", id: page.data.id, slug: page.data.slug }}
+	wide
 >
-	<article class="prose prose-gray mx-auto px-gutter py-section-sm">
-		<h1 {...page.edit.title}>{page.data.title}</h1>
-		<PortableText value={page.data.content} />
-	</article>
+	<Container as="header" class="flex flex-col gap-6 pt-10 sm:pt-16 lg:gap-7 lg:pt-[88px]">
+		<Breadcrumbs items={crumbs} />
+		<h1 {...page.edit.title} class="mx-auto mt-2 max-w-3xl text-center font-display text-4xl font-semibold tracking-tight text-balance text-gray-950 sm:text-5xl">{page.data.title}</h1>
+	</Container>
+	{showToc && <PageToc items={toc} variant="inline" />}
+	<div class="relative [&>section]:relative [&>section]:z-10">
+		{showToc && <PageToc items={toc} variant="aside" />}
+		<section class="px-4 py-10 sm:px-6 sm:py-14">
+			<div class="mx-auto max-w-3xl">
+				{/* Links use the accent ink color, never blue */}
+				<div class="prose prose-lg max-w-none prose-headings:text-gray-950 prose-p:text-gray-800 prose-li:text-gray-800 prose-a:text-accent-ink prose-a:underline">
+					<PortableText value={content} components={components} />
+				</div>
+			</div>
+		</section>
+	</div>
 </Layout>

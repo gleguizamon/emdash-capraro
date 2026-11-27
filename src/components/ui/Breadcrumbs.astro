@@ -4,6 +4,7 @@
 // Extra attributes go to the <nav> (data-hero-in, style="--i: 1", data-reveal...). Links are 24px tall at
 // least (WCAG 2.2 target size).
 import type { HTMLAttributes } from "astro/types";
+import { t } from "../../i18n/ui";
 
 interface Crumb {
   label: string;
@@ -18,7 +19,7 @@ const { items = [], tone = "dark", class: className, ...rest } = Astro.props;
 const light = tone === "light";
 ---
 
-<nav aria-label="Migas de pan" class={className} {...rest}>
+<nav aria-label={t(Astro.currentLocale, "crumbs.label")} class={className} {...rest}>
   <ol class="flex flex-wrap items-center gap-2 font-body text-[13px] font-semibold">
     {items.map((item, i) => {
       const last = i === items.length - 1;

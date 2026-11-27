@@ -13,6 +13,10 @@ export const LOCALE_LABELS: Record<Locale, string> = {
 // only strings that belong to the code (buttons, landmarks, screen reader texts) are kept here.
 const ui = {
 	es: {
+		"crumbs.label": "Migas de pan",
+		"crumbs.home": "Inicio",
+		"toc.title": "En esta página",
+		"form.choose": "Elegí una opción",
 		"skip": "Saltar al contenido",
 		"nav.top": "Idioma y accesos rápidos",
 		"nav.main": "Principal",
@@ -30,6 +34,10 @@ const ui = {
 		"notFound.home": "Volver al inicio",
 	},
 	en: {
+		"crumbs.label": "Breadcrumbs",
+		"crumbs.home": "Home",
+		"toc.title": "On this page",
+		"form.choose": "Choose an option",
 		"skip": "Skip to content",
 		"nav.top": "Language and quick links",
 		"nav.main": "Main",
@@ -47,6 +55,10 @@ const ui = {
 		"notFound.home": "Back to home",
 	},
 	de: {
+		"crumbs.label": "Brotkrumen",
+		"crumbs.home": "Startseite",
+		"toc.title": "Auf dieser Seite",
+		"form.choose": "Bitte auswählen",
 		"skip": "Zum Inhalt springen",
 		"nav.top": "Sprache und Schnellzugriffe",
 		"nav.main": "Hauptmenü",
