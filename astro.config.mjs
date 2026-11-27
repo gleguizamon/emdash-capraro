@@ -9,6 +9,9 @@ export default defineConfig({
 	// Public address of the site: canonical, hreflang, sitemap and Open Graph URLs are built from it
 	site: "https://www.capraro.edu.ar",
 	output: "server",
+	// Clean URLs without trailing slash. In production Astro answers /x/ with a 301 to /x, so the old
+	// WordPress URLs (all with a slash) keep their authority. In `astro dev` /x/ is a 404 instead.
+	trailingSlash: "never",
 	// Spanish is the default locale without prefix (WordPress URLs stay as they are); en and de live under
 	// /en and /de. No prefixDefaultLocale: it breaks the EmDash admin. No fallback: a missing translation is
 	// a 404 (see src/utils/pages.ts).
