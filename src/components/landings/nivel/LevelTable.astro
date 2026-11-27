@@ -1,0 +1,61 @@
+---
+// Table of the level template ("Idiomas certificados": Examen | Idioma | Nivel | Cuándo), 1px gray-950 rule
+// above each row. Desktop: one grid row per entry with the column widths of the design (`cols`).
+// Phones: the first cell takes the whole row and the other cells sit below it, each with its column name
+// (a two-column table shows the second cell as plain text). Roles are explicit because the rows use grid.
+interface Props {
+  headers?: string[];
+  /** One row per entry, a cell per header (`languages_rows` of the landing_nivel entry) */
+  rows?: { cells?: string[] }[];
+  caption: string;
+  class?: string;
+}
+
+const { headers = [], rows = [], caption, class: className } = Astro.props;
+const twoCols = headers.length === 2;
+// Desktop column widths of the design: four columns (Examen | Idioma | Nivel | Cuándo) or two (Idioma | En el nivel)
+const cols = twoCols ? "lg:grid-cols-[260px_1fr]" : "lg:grid-cols-[260px_120px_110px_1fr]";
+const rowGrid = ["grid gap-x-6", twoCols ? "grid-cols-1" : "grid-cols-3", cols];
+---
+
+<table role="table" class:list={["block w-full text-left", className]}>
+  <caption class="sr-only">{caption}</caption>
+  <thead role="rowgroup" class="max-lg:sr-only lg:block">
+    <tr role="row" class:list={[rowGrid, "pb-3"]}>
+      {headers.map((h) => (
+        <th role="columnheader" scope="col" class="font-body text-eyebrow font-bold uppercase text-gray-600">
+          {h}
+        </th>
+      ))}
+    </tr>
+  </thead>
+  <tbody role="rowgroup" class="block" data-reveal-stagger>
+    {rows.map((row) => (
+      <tr role="row" class:list={[rowGrid, "gap-y-3 border-t border-gray-950 py-[18px] lg:items-center"]}>
+        {(row.cells ?? []).map((cell, i) =>
+          i === 0 ? (
+            <th
+              role="rowheader"
+              scope="row"
+              class:list={["font-serif text-xl font-normal leading-snug text-gray-950", !twoCols && "col-span-3 lg:col-span-1"]}
+            >
+              {cell}
+            </th>
+          ) : (
+            <td
+              role="cell"
+              class="flex flex-col gap-1 font-body text-[15px] leading-[1.55] text-gray-700 lg:text-base"
+            >
+              {!twoCols && (
+                <span aria-hidden="true" class="text-[11px] font-bold uppercase tracking-[0.12em] text-gray-600 lg:hidden">
+                  {headers[i]}
+                </span>
+              )}
+              {cell}
+            </td>
+          ),
+        )}
+      </tr>
+    ))}
+  </tbody>
+</table>

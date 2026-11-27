@@ -1,0 +1,339 @@
+---
+// Level landing: Pencil frame "Landing Nivel Secundario" (BkZHl), the approved design, ported from the Sanity
+// frontend. Served on /propuesta-pedagogica-nivel-inicial, -primario and -secundario (pages with template "nivel").
+// Content: the `landing_nivel` entry with the slug of the Spanish page, in the page locale (src/utils/landings.ts).
+// The page gives the title (h1), SEO, translations and the full proposal text (its content, shown in the
+// "Leer la propuesta completa" accordion). A section with no data is not rendered and its numeral is skipped.
+import { getSeoMeta } from "emdash";
+import { PortableText } from "emdash/ui";
+import Layout from "../../layouts/Layout.astro";
+import Accordion from "../ui/Accordion.astro";
+import Breadcrumbs from "../ui/Breadcrumbs.astro";
+import Button from "../ui/Button.astro";
+import Container from "../ui/Container.astro";
+import Eyebrow from "../ui/Eyebrow.astro";
+import Icon from "../ui/Icon.astro";
+import type { IconName } from "../ui/icons";
+import PhotoFrame from "../ui/PhotoFrame.astro";
+import ScrollWords from "../ui/ScrollWords.astro";
+import Section from "../ui/Section.astro";
+import SectionTitle from "../ui/SectionTitle.astro";
+import StatRow from "../ui/StatRow.astro";
+import SubNav from "../ui/SubNav.astro";
+import TextLink from "../ui/TextLink.astro";
+import PortableHeading from "../portable/PortableHeading.astro";
+import PortableLink from "../portable/PortableLink.astro";
+import LevelTable from "./nivel/LevelTable.astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { t, toLocale } from "../../i18n/ui";
+import type { ImageValue } from "../../utils/media";
+import type { LoadedPage } from "../../utils/pages";
+import { hasImage, hrefs } from "../../utils/landings";
+import { localizeHref } from "../../utils/links";
+
+export interface NivelData {
+	crumb_label?: string;
+	crumb_href?: string;
+	hero_lead?: string;
+	hero_photo?: ImageValue;
+	facts?: { label?: string; value?: string }[];
+	nav_proposal?: string;
+	nav_languages?: string;
+	nav_info?: string;
+	proposal_title?: string;
+	proposal_highlight?: string;
+	proposal_paragraphs?: string;
+	full_text_label?: string;
+	cycles_nav_label?: string;
+	cycles_title?: string;
+	cycle_light_span?: string;
+	cycle_light_name?: string;
+	cycle_light_description?: string;
+	cycle_light_detail_label?: string;
+	cycle_light_detail_text?: string;
+	cycle_dark_span?: string;
+	cycle_dark_name?: string;
+	cycle_dark_description?: string;
+	cycle_dark_items?: { name?: string; detail?: string }[];
+	languages_title?: string;
+	languages_note?: string;
+	languages_link_label?: string;
+	languages_link_href?: string;
+	languages_header_1?: string;
+	languages_header_2?: string;
+	languages_header_3?: string;
+	languages_header_4?: string;
+	languages_rows?: { c1?: string; c2?: string; c3?: string; c4?: string }[];
+	info_title?: string;
+	info_link_label?: string;
+	info?: { icon?: IconName; title?: string; detail?: string; href?: string }[];
+	more_label?: string;
+	more?: { label?: string; href?: string }[];
+	cta_title?: string;
+	cta_text?: string;
+	cta_primary_label?: string;
+	cta_primary_href?: string;
+	cta_secondary_label?: string;
+	cta_secondary_href?: string;
+}
+
+interface Props {
+	page: LoadedPage;
+	data: NivelData;
+}
+
+const { page, data } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const title = page.data.title;
+const localize = async (href: string | undefined) => (href ? localizeHref(href, locale) : undefined);
+const links = await hrefs(
+	{
+		crumb: data.crumb_href,
+		languages: data.languages_link_href,
+		primary: data.cta_primary_href,
+		secondary: data.cta_secondary_href,
+	},
+	locale,
+);
+
+const seo = getSeoMeta(page, {
+	siteUrl: Astro.site?.origin ?? Astro.url.origin,
+	path: Astro.url.pathname.replace(/\/$/, ""),
+	defaultDescription: page.data.excerpt || data.hero_lead || undefined,
+});
+
+const crumbs = [
+	{ label: t(locale, "crumbs.home"), href: getRelativeLocaleUrl(locale, "/").replace(/(.)\/$/, "$1") },
+	...(data.crumb_label && links.crumb ? [{ label: data.crumb_label, href: links.crumb }] : []),
+	{ label: title },
+];
+const heroPhoto = hasImage(data.hero_photo) ? data.hero_photo : null;
+const facts = (data.facts ?? []).filter((f) => f.value).map((f) => ({ label: f.label ?? "", value: f.value! }));
+const paragraphs = (data.proposal_paragraphs ?? "")
+	.split(/\n\s*\n/)
+	.map((p) => p.trim())
+	.filter(Boolean);
+const fullText = Array.isArray(page.data.content) ? page.data.content : [];
+const hasProposal = Boolean(data.proposal_highlight || paragraphs.length);
+
+const hasCycles = Boolean(data.cycles_nav_label && data.cycles_title);
+const cycleItems = (data.cycle_dark_items ?? []).filter((i) => i.name);
+
+const headers = [data.languages_header_1, data.languages_header_2, data.languages_header_3, data.languages_header_4].filter(
+	(h): h is string => Boolean(h),
+);
+const rows = (data.languages_rows ?? [])
+	.map((r) => ({ cells: [r.c1, r.c2, r.c3, r.c4].slice(0, headers.length).map((c) => c ?? "") }))
+	.filter((r) => r.cells[0]);
+const hasLanguages = Boolean(data.languages_title && headers.length && rows.length);
+
+const info = await Promise.all((data.info ?? []).filter((i) => i.title).map(async (i) => ({ ...i, href: await localize(i.href) })));
+const more = (await Promise.all((data.more ?? []).map(async (l) => ({ label: l.label, href: await localize(l.href) })))).filter(
+	(l) => l.label && l.href,
+);
+
+// Numerals follow the sections that are actually rendered
+const ROMAN = ["I.", "II.", "III.", "IV.", "V."];
+const sections = ["propuesta", hasCycles && "ciclos", hasLanguages && "idiomas", info.length > 0 && "informacion"].filter(Boolean) as string[];
+const numeral = (id: string) => ROMAN[sections.indexOf(id)];
+
+const nav = [
+	...(data.nav_proposal ? [{ label: data.nav_proposal, href: "#propuesta" }] : []),
+	...(hasCycles ? [{ label: data.cycles_nav_label!, href: "#ciclos" }] : []),
+	...(hasLanguages && data.nav_languages ? [{ label: data.nav_languages, href: "#idiomas" }] : []),
+	...(info.length > 0 && data.nav_info ? [{ label: data.nav_info, href: "#informacion" }] : []),
+];
+
+const components = { block: { h1: PortableHeading, h2: PortableHeading, h3: PortableHeading }, mark: { link: PortableLink } };
+const prose =
+	"prose max-w-none prose-headings:font-serif prose-headings:font-normal prose-headings:text-gray-950 prose-p:text-gray-700 prose-li:text-gray-700 prose-a:text-accent-ink prose-a:underline";
+// Anchored sections clear the sticky header (global scroll-padding) plus the 60px "En esta página" bar
+const anchor = "scroll-mt-16";
+---
+
+<Layout
+	title={seo.ogTitle}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	canonical={seo.canonical}
+	content={{ collection: "pages", id: page.data.id, slug: page.data.slug }}
+	wide
+>
+	{/* Portada: photo with veil, breadcrumbs, title and lead. The wrapper sets the height (PhotoFrame fill
+	    takes h-full of its parent); without a photo the frame keeps its size on a dark background. */}
+	<div class="h-[480px] sm:h-[520px] lg:h-[560px]">
+		<PhotoFrame image={heroPhoto} fill veil priority parallax="hero" frame="square" sizes="100vw">
+			{/* On phones the text covers more of the photo: deepen the veil under it */}
+			<div aria-hidden="true" class="absolute inset-0 bg-linear-to-b from-transparent from-35% to-gray-950/60 lg:hidden"></div>
+			<div class="absolute inset-x-0 bottom-0 z-10">
+				<Container class="flex flex-col gap-6 pb-10 lg:pb-16">
+					<Breadcrumbs items={crumbs} tone="light" />
+					<div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+						<h1 class="font-display text-display-xl font-semibold text-balance text-white" data-hero-in style="--i: 1">{title}</h1>
+						{data.hero_lead && (
+							<p class="max-w-[440px] font-body text-[17px] leading-normal text-gray-100 lg:text-lg" data-hero-in style="--i: 2">
+								{data.hero_lead}
+							</p>
+						)}
+					</div>
+				</Container>
+			</div>
+		</PhotoFrame>
+	</div>
+
+	{/* Datos del nivel */}
+	{facts.length > 0 && (
+		<Section tone="dark" space="none" aria-label={title}>
+			<StatRow variant="facts" items={facts} reveal />
+		</Section>
+	)}
+
+	{nav.length > 0 && <SubNav items={nav} />}
+
+	{/* I. Propuesta pedagógica */}
+	{(hasProposal || fullText.length > 0) && (
+		<Section id="propuesta" aria-labelledby="propuesta-t" class={anchor}>
+			<div class="grid gap-10 lg:grid-cols-[400px_1fr] lg:gap-24">
+				<SectionTitle numeral={numeral("propuesta")} title={data.proposal_title ?? title} id="propuesta-t" reveal />
+				<div class="flex flex-col gap-6">
+					{hasProposal && (
+						<>
+							{data.proposal_highlight && (
+								<ScrollWords
+									as="p"
+									text={data.proposal_highlight}
+									class="font-display text-[26px] leading-[1.25] font-medium text-gray-950 sm:text-[30px] lg:text-[32px]"
+								/>
+							)}
+							{paragraphs.length > 0 && (
+								<div class="grid gap-6 sm:grid-cols-2 sm:gap-12" data-reveal>
+									{paragraphs.map((p) => <p class="font-body text-body text-gray-700">{p}</p>)}
+								</div>
+							)}
+						</>
+					)}
+					{fullText.length > 0 &&
+						(hasProposal && data.full_text_label ? (
+							<div class="mt-4">
+								<Accordion title={data.full_text_label} headingLevel={3}>
+									<div class={prose}>
+										<PortableText value={fullText} components={components} />
+									</div>
+								</Accordion>
+							</div>
+						) : (
+							<div class={prose}>
+								<PortableText value={fullText} components={components} />
+							</div>
+						))}
+				</div>
+			</div>
+		</Section>
+	)}
+
+	{/* II. Ciclos y modalidades */}
+	{hasCycles && (
+		<Section tone="muted" id="ciclos" aria-labelledby="ciclos-t" space="md" class:list={[anchor, "lg:py-24"]}>
+			<SectionTitle numeral={numeral("ciclos")} title={data.cycles_title!} id="ciclos-t" reveal />
+			<div class="mt-10 grid gap-6 lg:mt-12 lg:grid-cols-[520fr_736fr]" data-reveal-stagger>
+				<article class="flex flex-col gap-5 rounded-brand border border-gray-200 bg-paper p-7 sm:p-10">
+					{data.cycle_light_span && <Eyebrow>{data.cycle_light_span}</Eyebrow>}
+					<h3 class="font-display text-[32px] leading-[1.15] font-semibold text-gray-950 lg:text-4xl">{data.cycle_light_name}</h3>
+					{data.cycle_light_description && <p class="font-body text-[15px] leading-[1.6] text-gray-700">{data.cycle_light_description}</p>}
+					{data.cycle_light_detail_text && (
+						<div class="flex flex-col gap-2 border-t border-gray-200 pt-4">
+							{data.cycle_light_detail_label && <p class="font-body text-[13px] font-bold text-gray-600">{data.cycle_light_detail_label}</p>}
+							<p class="font-body text-sm leading-[1.6] text-gray-800">{data.cycle_light_detail_text}</p>
+						</div>
+					)}
+				</article>
+				<article class="flex flex-col gap-5 rounded-brand bg-gray-950 p-7 text-white sm:p-10">
+					{data.cycle_dark_span && <Eyebrow tone="accent">{data.cycle_dark_span}</Eyebrow>}
+					<h3 class="font-display text-[32px] leading-[1.15] font-semibold text-white lg:text-4xl">{data.cycle_dark_name}</h3>
+					{data.cycle_dark_description && <p class="font-body text-[15px] leading-[1.6] text-gray-300">{data.cycle_dark_description}</p>}
+					{cycleItems.length > 0 && (
+						<ul class="grid gap-6 border-t border-gray-800 pt-6 sm:grid-cols-2 sm:gap-8">
+							{cycleItems.map((item) => (
+								<li class="flex flex-col gap-2">
+									<h4 class="font-serif text-[22px] leading-[1.2] text-white">{item.name}</h4>
+									{item.detail && <p class="font-body text-sm leading-normal text-gray-400">{item.detail}</p>}
+								</li>
+							))}
+						</ul>
+					)}
+				</article>
+			</div>
+		</Section>
+	)}
+
+	{/* III. Idiomas */}
+	{hasLanguages && (
+		<Section id="idiomas" aria-labelledby="idiomas-t" class:list={[anchor, "lg:pt-28"]}>
+			<div class="grid gap-10 lg:grid-cols-[400px_1fr] lg:gap-24">
+				<div class="flex flex-col gap-6" data-reveal>
+					<SectionTitle numeral={numeral("idiomas")} title={data.languages_title!} id="idiomas-t">
+						{data.languages_note}
+					</SectionTitle>
+					{data.languages_link_label && links.languages && <TextLink href={links.languages}>{data.languages_link_label}</TextLink>}
+				</div>
+				<LevelTable headers={headers} rows={rows} caption={`${data.languages_title}, ${title}`} />
+			</div>
+		</Section>
+	)}
+
+	{/* IV. Información práctica */}
+	{info.length > 0 && (
+		<Section id="informacion" aria-labelledby="informacion-t" space="none" class:list={[anchor, "pt-6 pb-[72px] sm:pb-24 lg:pb-28"]}>
+			<SectionTitle numeral={numeral("informacion")} title={data.info_title ?? ""} id="informacion-t" reveal />
+			<ul class="mt-10 grid border-t border-gray-950 sm:grid-cols-2 lg:grid-cols-4" data-reveal-stagger>
+				{info.map((item, i) => (
+					<li
+						class:list={[
+							"flex flex-col gap-3 border-gray-200 py-7 max-sm:[&:not(:first-child)]:border-t sm:pr-7",
+							i % 2 === 1 && "sm:border-l sm:pl-7",
+							i >= 2 && "sm:max-lg:border-t",
+							i > 0 && "lg:border-l lg:pl-7",
+						]}
+					>
+						{item.icon && <Icon name={item.icon} size={26} class="text-gray-950" />}
+						<h3 class="font-serif text-[22px] leading-[1.3] text-gray-950">{item.title}</h3>
+						{item.detail && <p class="font-body text-sm leading-normal text-gray-700">{item.detail}</p>}
+						{item.href && data.info_link_label && (
+							<TextLink href={item.href} aria-label={`${data.info_link_label}: ${item.title}`} class="mt-auto pt-1">
+								{data.info_link_label}
+							</TextLink>
+						)}
+					</li>
+				))}
+			</ul>
+			{more.length > 0 && (
+				<div class="mt-4 flex flex-col gap-4 border-t border-gray-200 pt-6 lg:flex-row lg:items-baseline lg:gap-10">
+					{data.more_label && <p class="shrink-0 font-body text-[13px] font-bold text-gray-600">{data.more_label}</p>}
+					<ul class="flex flex-wrap gap-x-8 gap-y-3">
+						{more.map((link) => (
+							<li><TextLink href={link.href!}>{link.label}</TextLink></li>
+						))}
+					</ul>
+				</div>
+			)}
+		</Section>
+	)}
+
+	{/* Admisiones */}
+	{(data.cta_title || data.cta_primary_label) && (
+		<Section tone="accent" space="none" aria-labelledby="admisiones-t" class="py-14 lg:py-20">
+			<div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12" data-reveal>
+				<div class="flex max-w-[720px] flex-col gap-2.5">
+					<h2 id="admisiones-t" class="font-display text-[36px] leading-[1.15] font-semibold text-gray-950 lg:text-[44px]">
+						{data.cta_title ?? data.cta_primary_label}
+					</h2>
+					{data.cta_text && <p class="font-body text-[17px] leading-normal text-gray-800">{data.cta_text}</p>}
+				</div>
+				<div class="flex flex-col gap-4 sm:flex-row">
+					{data.cta_primary_label && links.primary && <Button href={links.primary}>{data.cta_primary_label}</Button>}
+					{data.cta_secondary_label && links.secondary && <Button href={links.secondary} variant="outline">{data.cta_secondary_label}</Button>}
+				</div>
+			</div>
+		</Section>
+	)}
+</Layout>

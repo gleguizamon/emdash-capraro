@@ -94,6 +94,62 @@ export interface LandingInstitucional {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface LandingNivel {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  crumb_label?: string;
+  crumb_href?: string;
+  hero_lead?: string;
+  hero_photo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  facts?: { "label"?: string | null; "value"?: string | null }[];
+  nav_proposal?: string;
+  nav_languages?: string;
+  nav_info?: string;
+  proposal_title?: string;
+  proposal_highlight?: string;
+  proposal_paragraphs?: string;
+  full_text_label?: string;
+  cycles_nav_label?: string;
+  cycles_title?: string;
+  cycle_light_span?: string;
+  cycle_light_name?: string;
+  cycle_light_description?: string;
+  cycle_light_detail_label?: string;
+  cycle_light_detail_text?: string;
+  cycle_dark_span?: string;
+  cycle_dark_name?: string;
+  cycle_dark_description?: string;
+  cycle_dark_items?: { "name"?: string | null; "detail"?: string | null }[];
+  languages_title?: string;
+  languages_note?: string;
+  languages_link_label?: string;
+  languages_link_href?: string;
+  languages_header_1?: string;
+  languages_header_2?: string;
+  languages_header_3?: string;
+  languages_header_4?: string;
+  languages_rows?: { "c1"?: string | null; "c2"?: string | null; "c3"?: string | null; "c4"?: string | null }[];
+  info_title?: string;
+  info_link_label?: string;
+  info?: { "icon"?: "scroll" | "t-shirt" | "list-checks" | "clipboard-text" | "graduation-cap" | "translate" | "person-simple-run" | "mountains" | "clock" | "compass" | "users-three" | null; "title"?: string | null; "detail"?: string | null; "href"?: string | null }[];
+  more_label?: string;
+  more?: { "label"?: string | null; "href"?: string | null }[];
+  cta_title?: string;
+  cta_text?: string;
+  cta_primary_label?: string;
+  cta_primary_href?: string;
+  cta_secondary_label?: string;
+  cta_secondary_href?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface LandingNivele {
   id: string;
   slug: string | null;

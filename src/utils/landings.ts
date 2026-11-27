@@ -7,21 +7,26 @@ import type { Locale } from "../i18n/ui";
 import type { ImageValue } from "./media";
 import { localizeHref } from "./links";
 
-/** template value of a page -> collection and slug of its landing data */
-export const LANDINGS = {
+/** template value of a page -> collection and slug of its landing data. `slug: null`: one entry per page,
+ * with the slug of the Spanish page (the level landings share a design, each level has its own entry). */
+export const LANDINGS: Record<string, { collection: string; slug: string | null }> = {
 	home: { collection: "landing_home", slug: "home" },
 	institucional: { collection: "landing_institucional", slug: "institucional" },
 	niveles: { collection: "landing_niveles", slug: "niveles" },
-} as const;
+	nivel: { collection: "landing_nivel", slug: null },
+};
 
-export type LandingKey = keyof typeof LANDINGS;
+export type LandingKey = "home" | "institucional" | "niveles" | "nivel";
 
 export function landingKey(template: unknown): LandingKey | null {
 	return typeof template === "string" && template in LANDINGS ? (template as LandingKey) : null;
 }
 
-export async function loadLanding<T>(key: LandingKey, locale: Locale): Promise<T | null> {
-	const { collection, slug } = LANDINGS[key];
+/** `pageSlug`: Spanish slug of the page, for the landings with one entry per page */
+export async function loadLanding<T>(key: LandingKey, locale: Locale, pageSlug?: string): Promise<T | null> {
+	const { collection, slug: fixed } = LANDINGS[key];
+	const slug = fixed ?? pageSlug;
+	if (!slug) return null;
 	const { entry, fallbackLocale } = await getEmDashEntry(collection, slug, { locale });
 	if (!entry || fallbackLocale) return null;
 	return entry.data as T;

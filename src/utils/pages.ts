@@ -24,6 +24,13 @@ export async function loadHome(locale: Locale) {
 	return tr?.slug ? loadPage(tr.slug, locale) : null;
 }
 
+/** Slug of the Spanish version of a page (its translation group), for the landings keyed by page */
+async function spanishSlug(page: LoadedPage, locale: Locale): Promise<string | undefined> {
+	if (locale === "es") return page.id;
+	const { translations } = await getTranslations("pages", page.data.id);
+	return translations?.find((x) => x.locale === "es")?.slug ?? undefined;
+}
+
 /** What a loaded page renders: its landing design (with the landing data) or the generic page */
 export type PageView =
 	| { kind: "generic"; page: LoadedPage }
@@ -33,6 +40,6 @@ export type PageView =
 export async function resolveView(page: LoadedPage, locale: Locale): Promise<PageView | null> {
 	const key = landingKey((page.data as { template?: unknown }).template);
 	if (!key) return { kind: "generic", page };
-	const data = await loadLanding<Record<string, unknown>>(key, locale);
+	const data = await loadLanding<Record<string, unknown>>(key, locale, await spanishSlug(page, locale));
 	return data ? { kind: "landing", key, page, data } : null;
 }

@@ -977,6 +977,349 @@
 			]
 		},
 		{
+			"slug": "landing_nivel",
+			"label": "Landing: Nivel",
+			"labelSingular": "Nivel",
+			"description": "Textos, fotos y enlaces de las landings de cada nivel. Una entrada por nivel, con el mismo slug que su página (propuesta-pedagogica-nivel-inicial, -primario, -secundario), traducida a cada idioma. El texto completo de la propuesta es el contenido de la página. Los enlaces internos se escriben con la dirección en español. Un campo vacío no se muestra.",
+			"group": "Landings",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"routable": false,
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Nombre interno",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "crumb_label",
+					"label": "Portada: miga intermedia, texto (Niveles)",
+					"type": "string"
+				},
+				{
+					"slug": "crumb_href",
+					"label": "Portada: miga intermedia, dirección",
+					"type": "string"
+				},
+				{
+					"slug": "hero_lead",
+					"label": "Portada: bajada",
+					"type": "text"
+				},
+				{
+					"slug": "hero_photo",
+					"label": "Portada: foto",
+					"type": "image"
+				},
+				{
+					"slug": "facts",
+					"label": "Datos del nivel (banda oscura)",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "label",
+								"label": "Dato",
+								"type": "string"
+							},
+							{
+								"slug": "value",
+								"label": "Valor",
+								"type": "string"
+							}
+						],
+						"maxItems": 6
+					}
+				},
+				{
+					"slug": "nav_proposal",
+					"label": "Navegación: Propuesta",
+					"type": "string"
+				},
+				{
+					"slug": "nav_languages",
+					"label": "Navegación: Idiomas",
+					"type": "string"
+				},
+				{
+					"slug": "nav_info",
+					"label": "Navegación: Información práctica",
+					"type": "string"
+				},
+				{
+					"slug": "proposal_title",
+					"label": "Propuesta: título",
+					"type": "string"
+				},
+				{
+					"slug": "proposal_highlight",
+					"label": "Propuesta: destacado",
+					"type": "text"
+				},
+				{
+					"slug": "proposal_paragraphs",
+					"label": "Propuesta: párrafos (separados por una línea en blanco)",
+					"type": "text"
+				},
+				{
+					"slug": "full_text_label",
+					"label": "Propuesta: texto del desplegable con el texto completo (el texto es el contenido de la página)",
+					"type": "string"
+				},
+				{
+					"slug": "cycles_nav_label",
+					"label": "Ciclos: texto en la navegación (vacío: la sección no se muestra)",
+					"type": "string"
+				},
+				{
+					"slug": "cycles_title",
+					"label": "Ciclos: título",
+					"type": "string"
+				},
+				{
+					"slug": "cycle_light_span",
+					"label": "Ciclos, tarjeta clara: tramo",
+					"type": "string"
+				},
+				{
+					"slug": "cycle_light_name",
+					"label": "Ciclos, tarjeta clara: nombre",
+					"type": "string"
+				},
+				{
+					"slug": "cycle_light_description",
+					"label": "Ciclos, tarjeta clara: descripción",
+					"type": "text"
+				},
+				{
+					"slug": "cycle_light_detail_label",
+					"label": "Ciclos, tarjeta clara: detalle, título",
+					"type": "string"
+				},
+				{
+					"slug": "cycle_light_detail_text",
+					"label": "Ciclos, tarjeta clara: detalle, texto",
+					"type": "text"
+				},
+				{
+					"slug": "cycle_dark_span",
+					"label": "Ciclos, tarjeta oscura: tramo",
+					"type": "string"
+				},
+				{
+					"slug": "cycle_dark_name",
+					"label": "Ciclos, tarjeta oscura: nombre",
+					"type": "string"
+				},
+				{
+					"slug": "cycle_dark_description",
+					"label": "Ciclos, tarjeta oscura: descripción",
+					"type": "text"
+				},
+				{
+					"slug": "cycle_dark_items",
+					"label": "Ciclos, tarjeta oscura: ítems",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "name",
+								"label": "Nombre",
+								"type": "string"
+							},
+							{
+								"slug": "detail",
+								"label": "Detalle",
+								"type": "text"
+							}
+						],
+						"maxItems": 4
+					}
+				},
+				{
+					"slug": "languages_title",
+					"label": "Idiomas: título (vacío: la sección no se muestra)",
+					"type": "string"
+				},
+				{
+					"slug": "languages_note",
+					"label": "Idiomas: nota",
+					"type": "text"
+				},
+				{
+					"slug": "languages_link_label",
+					"label": "Idiomas: enlace, texto",
+					"type": "string"
+				},
+				{
+					"slug": "languages_link_href",
+					"label": "Idiomas: enlace, dirección",
+					"type": "string"
+				},
+				{
+					"slug": "languages_header_1",
+					"label": "Idiomas: tabla, encabezado 1",
+					"type": "string"
+				},
+				{
+					"slug": "languages_header_2",
+					"label": "Idiomas: tabla, encabezado 2",
+					"type": "string"
+				},
+				{
+					"slug": "languages_header_3",
+					"label": "Idiomas: tabla, encabezado 3 (vacío: tabla de dos columnas)",
+					"type": "string"
+				},
+				{
+					"slug": "languages_header_4",
+					"label": "Idiomas: tabla, encabezado 4",
+					"type": "string"
+				},
+				{
+					"slug": "languages_rows",
+					"label": "Idiomas: tabla, filas",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "c1",
+								"label": "Columna 1",
+								"type": "string"
+							},
+							{
+								"slug": "c2",
+								"label": "Columna 2",
+								"type": "text"
+							},
+							{
+								"slug": "c3",
+								"label": "Columna 3",
+								"type": "string"
+							},
+							{
+								"slug": "c4",
+								"label": "Columna 4",
+								"type": "string"
+							}
+						],
+						"maxItems": 10
+					}
+				},
+				{
+					"slug": "info_title",
+					"label": "Información práctica: título",
+					"type": "string"
+				},
+				{
+					"slug": "info_link_label",
+					"label": "Información práctica: texto de los enlaces",
+					"type": "string"
+				},
+				{
+					"slug": "info",
+					"label": "Información práctica",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "icon",
+								"label": "Ícono",
+								"type": "select",
+								"options": [
+									"scroll",
+									"t-shirt",
+									"list-checks",
+									"clipboard-text",
+									"graduation-cap",
+									"translate",
+									"person-simple-run",
+									"mountains",
+									"clock",
+									"compass",
+									"users-three"
+								]
+							},
+							{
+								"slug": "title",
+								"label": "Título",
+								"type": "string"
+							},
+							{
+								"slug": "detail",
+								"label": "Detalle",
+								"type": "text"
+							},
+							{
+								"slug": "href",
+								"label": "Dirección",
+								"type": "string"
+							}
+						],
+						"maxItems": 4
+					}
+				},
+				{
+					"slug": "more_label",
+					"label": "También en el nivel: título",
+					"type": "string"
+				},
+				{
+					"slug": "more",
+					"label": "También en el nivel",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "label",
+								"label": "Texto",
+								"type": "string"
+							},
+							{
+								"slug": "href",
+								"label": "Dirección",
+								"type": "string"
+							}
+						],
+						"maxItems": 8
+					}
+				},
+				{
+					"slug": "cta_title",
+					"label": "Cierre: título",
+					"type": "string"
+				},
+				{
+					"slug": "cta_text",
+					"label": "Cierre: texto",
+					"type": "text"
+				},
+				{
+					"slug": "cta_primary_label",
+					"label": "Cierre: botón principal, texto",
+					"type": "string"
+				},
+				{
+					"slug": "cta_primary_href",
+					"label": "Cierre: botón principal, dirección",
+					"type": "string"
+				},
+				{
+					"slug": "cta_secondary_label",
+					"label": "Cierre: botón secundario, texto",
+					"type": "string"
+				},
+				{
+					"slug": "cta_secondary_href",
+					"label": "Cierre: botón secundario, dirección",
+					"type": "string"
+				}
+			]
+		},
+		{
 			"slug": "site",
 			"label": "Datos del sitio",
 			"labelSingular": "Datos del sitio",
