@@ -6,7 +6,11 @@ import { defineConfig, fontProviders } from "astro/config";
 import emdash from "emdash/astro";
 
 export default defineConfig({
-	// Public address of the site: canonical, hreflang, sitemap and Open Graph URLs are built from it
+	// Public address of the site, used by our own code (canonical and hreflang of the home). EmDash does not read it:
+	// its sitemap, SEO URLs and email links use emdash({ siteUrl }), then EMDASH_SITE_URL, then Settings > General >
+	// Site URL, then the setup address (http://localhost:4321 today).
+	// TODO(launch): on the DNS switch add `siteUrl: "https://www.capraro.edu.ar"` to emdash() below. Not before: the
+	// sign-in links in emails would point to the domain that still serves WordPress.
 	site: "https://www.capraro.edu.ar",
 	output: "server",
 	// Clean URLs without trailing slash. In production Astro answers /x/ with a 301 to /x, so the old
