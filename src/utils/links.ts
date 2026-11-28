@@ -21,8 +21,9 @@ export function toInternal(href: string): string {
 export async function localizeHref(href: string, locale: Locale): Promise<string> {
 	const internal = toInternal(href);
 	if (locale === DEFAULT_LOCALE || !internal.startsWith("/") || internal.startsWith("//")) return internal;
-	const match = /^\/([^/?#]+)\/?([?#].*)?$/.exec(internal);
-	if (!match || FILE.test(match[1])) return internal;
+	// The page slug is the whole path: one segment or a nested WordPress path (propuesta-educativa/nuestras-aulas)
+	const match = /^\/([^?#]+?)\/?([?#].*)?$/.exec(internal);
+	if (!match || FILE.test(match[1]) || match[1].startsWith("_")) return internal;
 	const [, slug, rest = ""] = match;
 	const { entry } = await getEmDashEntry("pages", decodeURIComponent(slug), { locale: DEFAULT_LOCALE });
 	if (!entry) return internal;

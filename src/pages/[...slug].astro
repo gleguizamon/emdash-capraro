@@ -1,0 +1,34 @@
+---
+// Every page URL. A page slug is its full WordPress path and may have several segments
+// (propuesta-educativa/nuestras-aulas): EmDash is patched to keep the "/" when it builds URLs from the
+// `/{slug}` pattern (patches/emdash@1.6.0.patch).
+// - /inicio -> 301 to / (the Spanish home lives at the root);
+// - /en and /de: the translated homes; /en/<slug> and /de/<slug>: translated pages (no /es prefix);
+// - anything else: a Spanish page.
+import { decodeSlug } from "emdash";
+import RenderPage from "../components/RenderPage.astro";
+import { DEFAULT_LOCALE, isLocale, type Locale } from "../i18n/ui";
+import { HOME_SLUG, loadHome, loadPage, resolveView } from "../utils/pages";
+
+const path = decodeSlug(Astro.params.slug);
+
+if (path === HOME_SLUG) {
+	return Astro.redirect("/", 301);
+}
+
+const [first = "", ...rest] = (path ?? "").split("/");
+const prefixed = isLocale(first) && first !== DEFAULT_LOCALE;
+const locale: Locale = prefixed ? first : DEFAULT_LOCALE;
+const slug = prefixed ? rest.join("/") : path;
+
+const result = !path || first === DEFAULT_LOCALE ? null : prefixed && !slug ? await loadHome(locale) : await loadPage(slug!, locale);
+const view = result ? await resolveView(result.page, locale) : null;
+
+if (!result || !view) {
+	return Astro.rewrite("/404");
+}
+
+if (Astro.cache?.enabled) Astro.cache.set(result.cacheHint);
+---
+
+<RenderPage view={view} />

@@ -1,0 +1,27 @@
+diff --git a/dist/resolve-Z5YK_6ew.mjs b/dist/resolve-Z5YK_6ew.mjs
+index 530657df036685259dc63a57b4d76839712fb13b..845d583d5835dbec6d116c91b199d3464aee37dd 100644
+--- a/dist/resolve-Z5YK_6ew.mjs
++++ b/dist/resolve-Z5YK_6ew.mjs
+@@ -77,7 +77,7 @@ function applyDateTokens(path, date) {
+ */
+ function interpolateUrlPattern(options) {
+ 	const { pattern, collection, slug, id, date } = options;
+-	let path = (pattern ?? `/${encodeURIComponent(collection)}/{slug}`).replaceAll("{slug}", encodeURIComponent(slug)).replaceAll("{id}", encodeURIComponent(id));
++	let path = (pattern ?? `/${encodeURIComponent(collection)}/{slug}`).replaceAll("{slug}", slug.split("/").map(encodeURIComponent).join("/")).replaceAll("{id}", encodeURIComponent(id));
+ 	path = applyDateTokens(path, date);
+ 	path = path.replace(REPEATED_SLASHES, "/");
+ 	if (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
+diff --git a/src/i18n/resolve.ts b/src/i18n/resolve.ts
+index d4bdbb1b718ad5156589112798ee8fb31853ccae..7c1a61b7a0ceffc999ad4bf59464454c0dccc8e6 100644
+--- a/src/i18n/resolve.ts
++++ b/src/i18n/resolve.ts
+@@ -100,7 +100,8 @@ export function interpolateUrlPattern(options: {
+ 	const { pattern, collection, slug, id, date } = options;
+ 	const basePattern = pattern ?? `/${encodeURIComponent(collection)}/{slug}`;
+ 	let path = basePattern
+-		.replaceAll("{slug}", encodeURIComponent(slug))
++		// Encode each segment, keeping "/" so a slug can be a nested path (propuesta-educativa/nuestras-aulas)
++		.replaceAll("{slug}", slug.split("/").map(encodeURIComponent).join("/"))
+ 		.replaceAll("{id}", encodeURIComponent(id));
+ 	path = applyDateTokens(path, date);
+ 	path = path.replace(REPEATED_SLASHES, "/");
