@@ -63,8 +63,8 @@ const pageCtx = createPublicPageContext({
 	siteName,
 });
 
-// Search engines may only index the real site (capraro.edu.ar, after the launch)
-const indexable = import.meta.env.PUBLIC_SITE_INDEXABLE === "true";
+// No robots tag of our own: while Settings > Staging is on, EmDashHead adds noindex to every page (and robots.txt
+// is served no-store). Turn staging off at the launch to let search engines index capraro.edu.ar.
 ---
 
 <!doctype html>
@@ -73,7 +73,6 @@ const indexable = import.meta.env.PUBLIC_SITE_INDEXABLE === "true";
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="theme-color" content="#1b1c1e" />
-		{!indexable && <meta name="robots" content="noindex, nofollow" />}
 		<Font cssVariable="--font-figtree" preload={[{ subset: "latin", style: "normal" }]} />
 		<title>{fullTitle}</title>
 		<EmDashHead page={pageCtx} />
