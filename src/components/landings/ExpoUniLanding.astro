@@ -1,0 +1,234 @@
+---
+// Expo Uni: Pencil frame "Landing Expo Uni" (DgKtN), the approved design, ported from the Sanity frontend.
+// Content: the `landing_expo_uni` entry "expo-uni" (slug of its page) in the page locale (src/utils/landings.ts).
+// The `pages` entry "expo-uni" (template "expo_uni") gives the title, SEO, translations and the full text of
+// the 2019 edition (its content, shown in the "Fundamentación y programa" accordion).
+// Sections: portada, I. Qué es, II. Para quién, III. Ediciones, instituciones. The numerals are part of the
+// design (section order), not content. Editions link to their page; the news posts of 2016 to 2019 that
+// staging linked are not migrated (the site has no news), so those rows have no link.
+import { getSeoMeta } from "emdash";
+import { PortableText } from "emdash/ui";
+import Layout from "../../layouts/Layout.astro";
+import Accordion from "../ui/Accordion.astro";
+import Breadcrumbs from "../ui/Breadcrumbs.astro";
+import Button from "../ui/Button.astro";
+import Container from "../ui/Container.astro";
+import Icon from "../ui/Icon.astro";
+import PhotoFrame from "../ui/PhotoFrame.astro";
+import Section from "../ui/Section.astro";
+import SectionTitle from "../ui/SectionTitle.astro";
+import TextLink from "../ui/TextLink.astro";
+import PortableHeading from "../portable/PortableHeading.astro";
+import PortableLink from "../portable/PortableLink.astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { t, toLocale } from "../../i18n/ui";
+import type { ImageValue } from "../../utils/media";
+import type { LoadedPage } from "../../utils/pages";
+import { hasImage } from "../../utils/landings";
+import { localizeHref } from "../../utils/links";
+
+export interface ExpoUniData {
+	hero_title?: string;
+	hero_lead?: string;
+	next_edition?: string;
+	hero_photo?: ImageValue;
+	email?: string;
+	cta_primary_label?: string;
+	instagram_label?: string;
+	instagram_url?: string;
+	about_title?: string;
+	about_highlight?: string;
+	objectives_label?: string;
+	objectives?: { text?: string }[];
+	full_text_label?: string;
+	audience_title?: string;
+	places_label?: string;
+	places?: { name?: string }[];
+	audience_text?: string;
+	editions_title?: string;
+	editions_note?: string;
+	editions_link_label?: string;
+	editions?: { year?: string; detail?: string; href?: string }[];
+	institutions_title?: string;
+	institutions_text?: string;
+	institutions_cta_label?: string;
+}
+
+interface Props {
+	page: LoadedPage;
+	data: ExpoUniData;
+}
+
+const { page, data } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const title = data.hero_title || page.data.title;
+
+const seo = getSeoMeta(page, {
+	siteUrl: Astro.site?.origin ?? Astro.url.origin,
+	path: Astro.url.pathname.replace(/\/$/, ""),
+	defaultDescription: page.data.excerpt || data.hero_lead || undefined,
+});
+const crumbs = [
+	{ label: t(locale, "crumbs.home"), href: getRelativeLocaleUrl(locale, "/").replace(/(.)\/$/, "$1") },
+	{ label: page.data.title },
+];
+
+const mailto = data.email ? `mailto:${data.email}` : null;
+const photo = hasImage(data.hero_photo) ? data.hero_photo : null;
+const objectives = (data.objectives ?? []).map((o) => o.text).filter((o): o is string => Boolean(o));
+const places = (data.places ?? []).map((p) => p.name).filter((p): p is string => Boolean(p));
+const editions = await Promise.all(
+	(data.editions ?? [])
+		.filter((e) => e.year)
+		.map(async (e) => ({ ...e, link: e.href && data.editions_link_label ? await localizeHref(e.href, locale) : undefined })),
+);
+const fullText = Array.isArray(page.data.content) ? page.data.content : [];
+const components = { block: { h1: PortableHeading, h2: PortableHeading, h3: PortableHeading }, mark: { link: PortableLink } };
+---
+
+<Layout
+	title={seo.ogTitle}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	canonical={seo.canonical}
+	content={{ collection: "pages", id: page.data.id, slug: page.data.slug }}
+	wide
+>
+	{/* Portada */}
+	<section class="bg-gray-950 text-paper">
+		<div class:list={["mx-auto grid max-w-site lg:min-h-[620px]", photo && "lg:grid-cols-[1fr_minmax(0,560px)]"]}>
+			<div class="flex flex-col justify-between gap-12 px-gutter pt-12 pb-14 sm:pt-16 lg:pt-[72px] lg:pr-16 lg:pb-16">
+				<div class="flex flex-col gap-6">
+					<Breadcrumbs items={crumbs} tone="light" />
+					<h1 class="font-display text-display-2xl font-semibold text-white" data-hero-in style="--i: 1">{title}</h1>
+					{data.hero_lead && <p class="max-w-[736px] font-body text-lead text-gray-300" data-hero-in style="--i: 2">{data.hero_lead}</p>}
+				</div>
+				<div class="flex flex-col gap-6" data-hero-in style="--i: 3">
+					{data.next_edition && (
+						<p class="inline-flex items-center gap-4 self-start rounded-brand border border-gray-800 px-[18px] py-3.5 font-body text-[15px] font-semibold text-white">
+							<Icon name="calendar-blank" size={22} class="shrink-0 text-accent" />
+							{data.next_edition}
+						</p>
+					)}
+					<div class="flex flex-col gap-4 sm:flex-row">
+						{mailto && data.cta_primary_label && <Button href={mailto}>{data.cta_primary_label}</Button>}
+						{data.instagram_url && data.instagram_label && (
+							<Button href={data.instagram_url} variant="light" newTab>{data.instagram_label}</Button>
+						)}
+					</div>
+				</div>
+			</div>
+			{photo && (
+				<PhotoFrame
+					image={photo}
+					fill
+					frame="square"
+					priority
+					parallax="hero"
+					sizes="(min-width: 1024px) 560px, 100vw"
+					imgClass="grayscale"
+					class="aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto"
+				>
+					<div aria-hidden="true" class="absolute inset-0 bg-gray-950/20"></div>
+				</PhotoFrame>
+			)}
+		</div>
+	</section>
+
+	{/* I. Qué es */}
+	<Section aria-labelledby="que-es-t">
+		<div class="grid gap-10 lg:grid-cols-[420px_1fr] lg:gap-24">
+			<SectionTitle numeral="I." title={data.about_title ?? ""} id="que-es-t" reveal />
+			<div class="flex min-w-0 flex-col gap-8">
+				{/* Plain reveal instead of ScrollWords: the gray words below the fold fail the contrast audit */}
+				{data.about_highlight && (
+					<p class="font-display text-[26px] leading-[1.25] font-medium text-gray-950 sm:text-[32px]" data-reveal="fade-up">{data.about_highlight}</p>
+				)}
+				{objectives.length > 0 && (
+					<div>
+						{data.objectives_label && <h3 class="sr-only">{data.objectives_label}</h3>}
+						<ol class="border-b border-gray-300" data-reveal-stagger>
+							{objectives.map((objective, i) => (
+								<li class="flex gap-6 border-t border-gray-300 py-4">
+									<span aria-hidden="true" class="font-serif text-lg leading-[1.4] text-accent-ink">{String(i + 1).padStart(2, "0")}</span>
+									<span class="font-body text-base leading-normal text-gray-800">{objective}</span>
+								</li>
+							))}
+						</ol>
+					</div>
+				)}
+				{fullText.length > 0 && data.full_text_label && (
+					<Accordion title={data.full_text_label} headingLevel={3} class="border-t-0 first-of-type:border-t-0">
+						<div class="prose max-w-none prose-headings:font-serif prose-headings:font-normal prose-headings:text-gray-950 prose-p:text-gray-700 prose-li:text-gray-700 prose-a:text-accent-ink prose-a:underline">
+							<PortableText value={fullText} components={components} />
+						</div>
+					</Accordion>
+				)}
+			</div>
+		</div>
+	</Section>
+
+	{/* II. Para quién */}
+	{(places.length > 0 || data.audience_text) && (
+		<Section tone="muted" aria-labelledby="destinatarios-t">
+			<div class="flex flex-col gap-10">
+				<SectionTitle numeral="II." title={data.audience_title ?? ""} id="destinatarios-t" reveal />
+				{places.length > 0 && (
+					<ul class="grid grid-cols-2 border-y border-gray-950 lg:grid-cols-6" data-reveal-stagger aria-label={data.places_label}>
+						{places.map((place) => (
+							<li class="border-t border-gray-300 py-5 pr-4 font-display text-[24px] leading-[1.1] font-semibold text-gray-950 even:border-l even:pl-5 nth-[-n+2]:border-t-0 sm:text-[30px] lg:border-t-0 lg:border-l lg:py-6 lg:pl-5 lg:first:border-l-0 lg:first:pl-0">
+								{place}
+							</li>
+						))}
+					</ul>
+				)}
+				{data.audience_text && <p class="max-w-[760px] font-body text-base leading-[1.6] text-gray-700">{data.audience_text}</p>}
+			</div>
+		</Section>
+	)}
+
+	{/* III. Ediciones */}
+	{editions.length > 0 && (
+		<Section aria-labelledby="ediciones-t">
+			<div class="grid gap-10 lg:grid-cols-[420px_1fr] lg:gap-24">
+				<SectionTitle numeral="III." title={data.editions_title ?? ""} id="ediciones-t" reveal>
+					{data.editions_note && <p>{data.editions_note}</p>}
+				</SectionTitle>
+				<ol class="border-b border-gray-950" data-reveal-stagger>
+					{editions.map((edition) => (
+						<li class="flex flex-wrap items-center gap-x-8 gap-y-1 border-t border-gray-950 py-5">
+							<h3 class="font-display text-[36px] leading-[1.2] font-semibold text-gray-950 sm:w-[100px] sm:text-[44px]">
+								<span class="sr-only">Expo Uni </span>{edition.year}
+							</h3>
+							{edition.detail && (
+								<p class="order-last basis-full font-body text-[15px] leading-[1.6] text-gray-700 sm:order-none sm:basis-auto sm:flex-1">
+									{edition.detail}
+								</p>
+							)}
+							{edition.link && (
+								<TextLink href={edition.link} class="ml-auto min-h-11 sm:ml-0">
+									{data.editions_link_label}<span class="sr-only"> {edition.year}</span>
+								</TextLink>
+							)}
+						</li>
+					))}
+				</ol>
+			</div>
+		</Section>
+	)}
+
+	{/* Instituciones */}
+	{data.institutions_title && (
+		<section class="bg-accent-soft" aria-labelledby="instituciones-t">
+			<Container class="flex flex-col gap-8 py-section-sm lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+				<div class="flex max-w-[760px] flex-col gap-2.5" data-reveal="fade-up">
+					<h2 id="instituciones-t" class="font-display text-title font-semibold text-gray-950">{data.institutions_title}</h2>
+					{data.institutions_text && <p class="font-body text-[17px] leading-[1.6] text-gray-800">{data.institutions_text}</p>}
+				</div>
+				{mailto && data.institutions_cta_label && (
+					<Button href={mailto} class="self-start lg:self-auto">{data.institutions_cta_label}</Button>
+				)}
+			</Container>
+		</section>
+	)}
+</Layout>

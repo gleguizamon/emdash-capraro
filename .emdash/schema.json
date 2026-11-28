@@ -200,6 +200,234 @@
       ]
     },
     {
+      "slug": "landing_expo_uni",
+      "label": "Landing: Expo Uni",
+      "labelSingular": "Expo Uni",
+      "description": "Textos, foto y enlaces de la landing Expo Uni (/expo-uni). Una sola entrada, con el slug de su página (expo-uni), traducida a cada idioma. El texto completo (fundamentación y programa) es el contenido de la página. Los enlaces internos se escriben con la dirección en español (/expo-uni-2015): en inglés y alemán apuntan solos a la traducción. Un campo vacío no se muestra.",
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "hidden": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Nombre interno",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "slug": "hero_title",
+          "label": "Portada: título (vacío: el título de la página)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "hero_lead",
+          "label": "Portada: bajada",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "next_edition",
+          "label": "Portada: próxima edición (vacío: no se muestra)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "hero_photo",
+          "label": "Portada: foto (se muestra en blanco y negro)",
+          "type": "image",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "email",
+          "label": "Correo del comité (lo usan el botón principal y el del cierre)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "cta_primary_label",
+          "label": "Portada: botón principal, texto (escribe al correo)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "instagram_label",
+          "label": "Portada: botón de Instagram, texto",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "instagram_url",
+          "label": "Portada: botón de Instagram, dirección",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "about_title",
+          "label": "I. Qué es: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "about_highlight",
+          "label": "I. Qué es: destacado",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "objectives_label",
+          "label": "I. Qué es: título oculto de los objetivos (lectores de pantalla)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "objectives",
+          "label": "I. Qué es: objetivos",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "text",
+                "type": "text",
+                "label": "Objetivo"
+              }
+            ],
+            "maxItems": 10
+          }
+        },
+        {
+          "slug": "full_text_label",
+          "label": "I. Qué es: texto del desplegable con el texto completo (el texto es el contenido de la página)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "audience_title",
+          "label": "II. Para quién: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "places_label",
+          "label": "II. Para quién: título oculto de las localidades (lectores de pantalla)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "places",
+          "label": "II. Para quién: localidades",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "name",
+                "type": "string",
+                "label": "Localidad"
+              }
+            ],
+            "maxItems": 12
+          }
+        },
+        {
+          "slug": "audience_text",
+          "label": "II. Para quién: texto",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "editions_title",
+          "label": "III. Ediciones: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "editions_note",
+          "label": "III. Ediciones: nota",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "editions_link_label",
+          "label": "III. Ediciones: texto del enlace de cada edición",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "editions",
+          "label": "III. Ediciones",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "year",
+                "type": "string",
+                "label": "Año"
+              },
+              {
+                "slug": "detail",
+                "type": "string",
+                "label": "Detalle"
+              },
+              {
+                "slug": "href",
+                "type": "string",
+                "label": "Dirección de la página de la edición (vacío: sin enlace)"
+              }
+            ],
+            "maxItems": 30
+          }
+        },
+        {
+          "slug": "institutions_title",
+          "label": "Cierre: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "institutions_text",
+          "label": "Cierre: texto",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "institutions_cta_label",
+          "label": "Cierre: botón, texto (escribe al correo)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        }
+      ]
+    },
+    {
       "slug": "landing_home",
       "label": "Landing: Inicio",
       "labelSingular": "Inicio",
@@ -2286,5 +2514,5 @@
       ]
     }
   ],
-  "version": "b013832f45c23e96"
+  "version": "5ddb488f36ee5cd6"
 }

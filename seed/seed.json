@@ -1780,6 +1780,187 @@
 			]
 		},
 		{
+			"slug": "landing_expo_uni",
+			"label": "Landing: Expo Uni",
+			"labelSingular": "Expo Uni",
+			"description": "Textos, foto y enlaces de la landing Expo Uni (/expo-uni). Una sola entrada, con el slug de su página (expo-uni), traducida a cada idioma. El texto completo (fundamentación y programa) es el contenido de la página. Los enlaces internos se escriben con la dirección en español (/expo-uni-2015): en inglés y alemán apuntan solos a la traducción. Un campo vacío no se muestra.",
+			"group": "Landings",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"routable": false,
+			"urlPattern": "/{slug}",
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Nombre interno",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "hero_title",
+					"label": "Portada: título (vacío: el título de la página)",
+					"type": "string"
+				},
+				{
+					"slug": "hero_lead",
+					"label": "Portada: bajada",
+					"type": "text"
+				},
+				{
+					"slug": "next_edition",
+					"label": "Portada: próxima edición (vacío: no se muestra)",
+					"type": "string"
+				},
+				{
+					"slug": "hero_photo",
+					"label": "Portada: foto (se muestra en blanco y negro)",
+					"type": "image"
+				},
+				{
+					"slug": "email",
+					"label": "Correo del comité (lo usan el botón principal y el del cierre)",
+					"type": "string"
+				},
+				{
+					"slug": "cta_primary_label",
+					"label": "Portada: botón principal, texto (escribe al correo)",
+					"type": "string"
+				},
+				{
+					"slug": "instagram_label",
+					"label": "Portada: botón de Instagram, texto",
+					"type": "string"
+				},
+				{
+					"slug": "instagram_url",
+					"label": "Portada: botón de Instagram, dirección",
+					"type": "string"
+				},
+				{
+					"slug": "about_title",
+					"label": "I. Qué es: título",
+					"type": "string"
+				},
+				{
+					"slug": "about_highlight",
+					"label": "I. Qué es: destacado",
+					"type": "text"
+				},
+				{
+					"slug": "objectives_label",
+					"label": "I. Qué es: título oculto de los objetivos (lectores de pantalla)",
+					"type": "string"
+				},
+				{
+					"slug": "objectives",
+					"label": "I. Qué es: objetivos",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "text",
+								"label": "Objetivo",
+								"type": "text"
+							}
+						],
+						"maxItems": 10
+					}
+				},
+				{
+					"slug": "full_text_label",
+					"label": "I. Qué es: texto del desplegable con el texto completo (el texto es el contenido de la página)",
+					"type": "string"
+				},
+				{
+					"slug": "audience_title",
+					"label": "II. Para quién: título",
+					"type": "string"
+				},
+				{
+					"slug": "places_label",
+					"label": "II. Para quién: título oculto de las localidades (lectores de pantalla)",
+					"type": "string"
+				},
+				{
+					"slug": "places",
+					"label": "II. Para quién: localidades",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "name",
+								"label": "Localidad",
+								"type": "string"
+							}
+						],
+						"maxItems": 12
+					}
+				},
+				{
+					"slug": "audience_text",
+					"label": "II. Para quién: texto",
+					"type": "text"
+				},
+				{
+					"slug": "editions_title",
+					"label": "III. Ediciones: título",
+					"type": "string"
+				},
+				{
+					"slug": "editions_note",
+					"label": "III. Ediciones: nota",
+					"type": "text"
+				},
+				{
+					"slug": "editions_link_label",
+					"label": "III. Ediciones: texto del enlace de cada edición",
+					"type": "string"
+				},
+				{
+					"slug": "editions",
+					"label": "III. Ediciones",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "year",
+								"label": "Año",
+								"type": "string"
+							},
+							{
+								"slug": "detail",
+								"label": "Detalle",
+								"type": "string"
+							},
+							{
+								"slug": "href",
+								"label": "Dirección de la página de la edición (vacío: sin enlace)",
+								"type": "string"
+							}
+						],
+						"maxItems": 30
+					}
+				},
+				{
+					"slug": "institutions_title",
+					"label": "Cierre: título",
+					"type": "string"
+				},
+				{
+					"slug": "institutions_text",
+					"label": "Cierre: texto",
+					"type": "text"
+				},
+				{
+					"slug": "institutions_cta_label",
+					"label": "Cierre: botón, texto (escribe al correo)",
+					"type": "string"
+				}
+			]
+		},
+		{
 			"slug": "site",
 			"label": "Datos del sitio",
 			"labelSingular": "Datos del sitio",

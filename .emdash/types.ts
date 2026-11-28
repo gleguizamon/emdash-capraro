@@ -33,6 +33,43 @@ export interface LandingAsociacion {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface LandingExpoUni {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  hero_title?: string;
+  hero_lead?: string;
+  next_edition?: string;
+  hero_photo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  email?: string;
+  cta_primary_label?: string;
+  instagram_label?: string;
+  instagram_url?: string;
+  about_title?: string;
+  about_highlight?: string;
+  objectives_label?: string;
+  objectives?: { "text"?: string | null }[];
+  full_text_label?: string;
+  audience_title?: string;
+  places_label?: string;
+  places?: { "name"?: string | null }[];
+  audience_text?: string;
+  editions_title?: string;
+  editions_note?: string;
+  editions_link_label?: string;
+  editions?: { "year"?: string | null; "detail"?: string | null; "href"?: string | null }[];
+  institutions_title?: string;
+  institutions_text?: string;
+  institutions_cta_label?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface LandingHome {
   id: string;
   slug: string | null;
