@@ -14,7 +14,7 @@ import PortableHeading from "./portable/PortableHeading.astro";
 import PortableLink from "./portable/PortableLink.astro";
 import { t, toLocale } from "../i18n/ui";
 import { TOC_MIN_ITEMS, blockText, tocItems, withHeadingIds } from "../utils/toc";
-import type { LoadedPage } from "../utils/pages";
+import { HOME_SLUG, loadPage, type LoadedPage } from "../utils/pages";
 
 interface Props {
 	page: LoadedPage;
@@ -41,8 +41,15 @@ const seo = getSeoMeta(page, {
 	defaultDescription: page.data.excerpt || fallbackDescription || undefined,
 });
 
+// A nested WordPress path (propuesta-educativa/nuestras-aulas) adds a crumb per parent page that exists in this
+// locale: Inicio / Propuesta educativa / Nuestras aulas. The home ("inicio/...") is already the first crumb.
+const segments = page.id.split("/");
+const parents = await Promise.all(
+	segments.slice(0, -1).map((_, i) => segments.slice(0, i + 1).join("/")).filter((slug) => slug !== HOME_SLUG).map((slug) => loadPage(slug, locale)),
+);
 const crumbs = [
 	{ label: t(locale, "crumbs.home"), href: getRelativeLocaleUrl(locale, "/").replace(/(.)\/$/, "$1") },
+	...parents.flatMap((p) => (p ? [{ label: p.page.data.title, href: getRelativeLocaleUrl(locale, `/${p.page.id}`).replace(/\/$/, "") }] : [])),
 	{ label: page.data.title },
 ];
 const components = { block: { h1: PortableHeading, h2: PortableHeading, h3: PortableHeading }, mark: { link: PortableLink } };
