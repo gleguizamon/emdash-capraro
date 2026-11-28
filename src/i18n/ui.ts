@@ -53,8 +53,6 @@ const ui = {
 		"footer.phone": "Tel.",
 		"footer.rights": "Todos los derechos reservados.",
 		"search.placeholder": "Buscar...",
-		"notFound.title": "Página no encontrada",
-		"notFound.home": "Volver al inicio",
 	},
 	en: {
 		"crumbs.label": "Breadcrumbs",
@@ -97,8 +95,6 @@ const ui = {
 		"footer.phone": "Phone",
 		"footer.rights": "All rights reserved.",
 		"search.placeholder": "Search...",
-		"notFound.title": "Page not found",
-		"notFound.home": "Back to home",
 	},
 	de: {
 		"crumbs.label": "Brotkrumen",
@@ -141,8 +137,6 @@ const ui = {
 		"footer.phone": "Tel.",
 		"footer.rights": "Alle Rechte vorbehalten.",
 		"search.placeholder": "Suchen...",
-		"notFound.title": "Seite nicht gefunden",
-		"notFound.home": "Zur Startseite",
 	},
 } satisfies Record<Locale, Record<string, string>>;
 

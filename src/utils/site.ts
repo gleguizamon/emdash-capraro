@@ -27,6 +27,16 @@ export interface SiteData {
 	facebook_url?: string;
 	youtube_url?: string;
 	footer_note?: string;
+	not_found_title?: string;
+	not_found_eyebrow?: string;
+	not_found_heading?: string;
+	not_found_text?: string;
+	not_found_translations?: { lang?: string; text?: string }[];
+	not_found_primary_label?: string;
+	not_found_primary_href?: string;
+	not_found_secondary_label?: string;
+	not_found_secondary_href?: string;
+	not_found_links_label?: string;
 }
 
 export interface SiteChrome {

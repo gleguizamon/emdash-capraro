@@ -3426,9 +3426,94 @@
             "relation": "site_cta_page",
             "relationSide": "parent"
           }
+        },
+        {
+          "slug": "not_found_title",
+          "label": "Página no encontrada (404): título de la pestaña",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "not_found_eyebrow",
+          "label": "404: antetítulo",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "not_found_heading",
+          "label": "404: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "not_found_text",
+          "label": "404: texto",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "not_found_translations",
+          "label": "404: el aviso en otros idiomas",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "lang",
+                "type": "string",
+                "label": "Idioma (de, en, es)"
+              },
+              {
+                "slug": "text",
+                "type": "string",
+                "label": "Texto"
+              }
+            ],
+            "maxItems": 3
+          }
+        },
+        {
+          "slug": "not_found_primary_label",
+          "label": "404: botón principal, texto",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "not_found_primary_href",
+          "label": "404: botón principal, dirección (ruta en español, ej. /)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "not_found_secondary_label",
+          "label": "404: botón secundario, texto",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "not_found_secondary_href",
+          "label": "404: botón secundario, dirección (ruta en español, ej. /contacto)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "not_found_links_label",
+          "label": "404: nombre de la lista de secciones (lectores de pantalla); los enlaces salen del menú izquierdo y del botón del header",
+          "type": "string",
+          "required": false,
+          "unique": false
         }
       ]
     }
   ],
-  "version": "22e955bf5e33620c"
+  "version": "9582a5152d6c1924"
 }

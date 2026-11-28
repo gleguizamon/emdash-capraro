@@ -488,6 +488,16 @@ export interface Site {
   logo_mark?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   logo_on_dark?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   cta_label?: string;
+  not_found_title?: string;
+  not_found_eyebrow?: string;
+  not_found_heading?: string;
+  not_found_text?: string;
+  not_found_translations?: { "lang"?: string | null; "text"?: string | null }[];
+  not_found_primary_label?: string;
+  not_found_primary_href?: string;
+  not_found_secondary_label?: string;
+  not_found_secondary_href?: string;
+  not_found_links_label?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
