@@ -91,12 +91,11 @@ const decades = (data.decades ?? [])
 
 const heroPhoto = hasImage(data.hero_photo) ? data.hero_photo : null;
 const prefix = data.detail_prefix ?? "";
-const FIRST_YEAR = 1960; // TODO(confirm): first promotion of the secondary level
+// First graduating class: the secondary level opened in 1980 (capraro.edu.ar/origenes) and the first promotion
+// published on capraro.edu.ar/exalumnos is 1984, so nobody graduated before it.
+const FIRST_YEAR = 1984;
 const thisYear = new Date().getFullYear();
-const yearOptions = [
-	...Array.from({ length: thisYear - FIRST_YEAR + 1 }, (_, i) => String(thisYear - i)),
-	{ value: `antes-de-${FIRST_YEAR}`, label: fill(t(locale, "promo.before"), { year: FIRST_YEAR }) },
-];
+const yearOptions = Array.from({ length: thisYear - FIRST_YEAR + 1 }, (_, i) => String(thisYear - i));
 ---
 
 <Layout title={page.data.title} description={page.data.excerpt} content={{ collection: "pages", id: page.data.id, slug: page.data.slug }} wide>
