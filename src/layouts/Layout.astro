@@ -1,5 +1,6 @@
 ---
-// Shared page shell: EmDash head (SEO meta, canonical, hreflang, plugin contributions), Figtree, skip link,
+// Shared page shell: EmDash head (SEO meta, canonical, hreflang, plugin contributions, and the favicon set in
+// Settings > General, so the school can change it from the admin), Figtree, skip link,
 // SiteHeader, <main id="contenido">, SiteFooter.
 // Landings pass `wide` (sections manage their own Container). Named slot "head": page-specific tags at the
 // end of <head> (image preload of the portada, JSON-LD): <link slot="head" rel="preload" as="image" ... />.
@@ -72,7 +73,6 @@ const indexable = import.meta.env.PUBLIC_SITE_INDEXABLE === "true";
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="theme-color" content="#1b1c1e" />
-		<link rel="icon" type="image/png" href="/favicon.png" />
 		{!indexable && <meta name="robots" content="noindex, nofollow" />}
 		<Font cssVariable="--font-figtree" preload={[{ subset: "latin", style: "normal" }]} />
 		<title>{fullTitle}</title>
