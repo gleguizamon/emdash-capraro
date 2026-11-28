@@ -92,14 +92,9 @@ const prefix = data.detail_prefix ?? "";
 				</PhotoFrame>
 			</div>
 		)}
-		{/* Breadcrumbs at the same height as on every page; a top veil keeps them readable on the photo */}
-		<div class="absolute inset-x-0 top-0 z-10 bg-linear-to-b from-gray-950/60 to-transparent">
-			<Container class="pt-10 pb-12 sm:pt-16 lg:pt-[88px]">
-				<Breadcrumbs items={crumbs} tone="light" />
-			</Container>
-		</div>
-		<Container class="w-full pt-28 pb-14 sm:pt-36 lg:pt-[136px] lg:pb-[72px]">
+		<Container class="w-full pt-24 pb-14 lg:pb-[72px]">
 			<div class="flex max-w-[700px] flex-col gap-6">
+				<Breadcrumbs items={crumbs} tone="light" />
 				<h1 class="font-display text-display-xl font-semibold text-balance text-white" data-hero-in style="--i: 1">{data.hero_title ?? page.data.title}</h1>
 				{data.hero_lead && <p class="max-w-[620px] font-body text-lead text-gray-100" data-hero-in style="--i: 2">{data.hero_lead}</p>}
 				<div class="flex flex-col gap-4 sm:flex-row" data-hero-in style="--i: 3">

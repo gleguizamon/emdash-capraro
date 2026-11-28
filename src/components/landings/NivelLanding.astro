@@ -159,20 +159,15 @@ const anchor = "scroll-mt-16";
 	content={{ collection: "pages", id: page.data.id, slug: page.data.slug }}
 	wide
 >
-	{/* Portada: photo with veil, breadcrumbs on top, title and lead at the bottom. The wrapper sets the height (PhotoFrame fill
+	{/* Portada: photo with veil, breadcrumbs, title and lead. The wrapper sets the height (PhotoFrame fill
 	    takes h-full of its parent); without a photo the frame keeps its size on a dark background. */}
 	<div class="h-[480px] sm:h-[520px] lg:h-[560px]">
 		<PhotoFrame image={heroPhoto} fill veil priority parallax="hero" frame="square" sizes="100vw">
 			{/* On phones the text covers more of the photo: deepen the veil under it */}
 			<div aria-hidden="true" class="absolute inset-0 bg-linear-to-b from-transparent from-35% to-gray-950/60 lg:hidden"></div>
-			{/* Breadcrumbs at the same height as on every page; a top veil keeps them readable on the photo */}
-			<div class="absolute inset-x-0 top-0 z-10 bg-linear-to-b from-gray-950/60 to-transparent">
-				<Container class="pt-10 pb-12 sm:pt-16 lg:pt-[88px]">
-					<Breadcrumbs items={crumbs} tone="light" />
-				</Container>
-			</div>
 			<div class="absolute inset-x-0 bottom-0 z-10">
 				<Container class="flex flex-col gap-6 pb-10 lg:pb-16">
+					<Breadcrumbs items={crumbs} tone="light" />
 					<div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
 						<h1 class="font-display text-display-xl font-semibold text-balance text-white" data-hero-in style="--i: 1">{title}</h1>
 						{data.hero_lead && (
