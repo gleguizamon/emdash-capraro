@@ -4,8 +4,9 @@
 // and the `promociones` collection (one entry per year: class photo and graduates, published on purpose: they were
 // public on WordPress). Promotions are not translated: every locale reads the Spanish entries.
 // Sections: portada, I. Promociones (decade tabs; a promotion with data opens a native popover with photo and list,
-// no JavaScript), II. alumni network (text and Instagram). The numerals are part of the design. The staging design had
-// a sign-up form here; it was dropped because capraro.edu.ar never had one (28/11/2026).
+// no JavaScript), II. alumni network (Instagram link). The numerals are part of the design. The staging design had
+// a sign-up form, its hero button and its invitation text; they were dropped because capraro.edu.ar never had them
+// (28/11/2026).
 import { getEmDashCollection } from "emdash";
 import { Image } from "emdash/ui";
 import Layout from "../../layouts/Layout.astro";
@@ -27,7 +28,6 @@ export interface ExAlumnosData {
 	hero_title?: string;
 	hero_lead?: string;
 	hero_photo?: ImageValue;
-	cta_primary_label?: string;
 	instagram_handle?: string;
 	instagram_url?: string;
 	promotions_title?: string;
@@ -37,7 +37,6 @@ export interface ExAlumnosData {
 	view_label?: string;
 	decades?: { label?: string; hidden_label?: string; years?: string }[];
 	network_title?: string;
-	network_text?: string;
 	instagram_label?: string;
 }
 
@@ -99,7 +98,6 @@ const prefix = data.detail_prefix ?? "";
 				<h1 class="font-display text-display-xl font-semibold text-balance text-white" data-hero-in style="--i: 1">{data.hero_title ?? page.data.title}</h1>
 				{data.hero_lead && <p class="max-w-[620px] font-body text-lead text-gray-100" data-hero-in style="--i: 2">{data.hero_lead}</p>}
 				<div class="flex flex-col gap-4 sm:flex-row" data-hero-in style="--i: 3">
-					{data.cta_primary_label && <Button href="#red">{data.cta_primary_label}</Button>}
 					{data.instagram_url && data.instagram_handle && (
 						<Button href={data.instagram_url} variant="light" newTab>{data.instagram_handle}</Button>
 					)}
@@ -189,7 +187,6 @@ const prefix = data.detail_prefix ?? "";
 		<div class="max-w-[700px]">
 			<div class="flex flex-col gap-6" data-reveal="fade-up">
 				<SectionTitle numeral="II." title={data.network_title ?? ""} id="red-t" />
-				{data.network_text && <p class="font-body text-[17px] leading-[1.6] text-gray-700">{data.network_text}</p>}
 				{data.instagram_url && data.instagram_label && (
 					<a
 						href={data.instagram_url}

@@ -2620,11 +2620,6 @@
 					"type": "image"
 				},
 				{
-					"slug": "cta_primary_label",
-					"label": "Portada: botón principal, texto (lleva al formulario)",
-					"type": "string"
-				},
-				{
 					"slug": "instagram_handle",
 					"label": "Portada: botón de Instagram, texto (usuario)",
 					"type": "string"
@@ -2688,11 +2683,6 @@
 					"slug": "network_title",
 					"label": "II. Red: título",
 					"type": "string"
-				},
-				{
-					"slug": "network_text",
-					"label": "II. Red: texto",
-					"type": "text"
 				},
 				{
 					"slug": "instagram_label",

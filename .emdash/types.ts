@@ -82,7 +82,6 @@ export interface LandingExalumno {
   hero_title?: string;
   hero_lead?: string;
   hero_photo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  cta_primary_label?: string;
   instagram_handle?: string;
   instagram_url?: string;
   promotions_title?: string;
@@ -92,7 +91,6 @@ export interface LandingExalumno {
   view_label?: string;
   decades?: { "label"?: string | null; "hidden_label"?: string | null; "years"?: string | null }[];
   network_title?: string;
-  network_text?: string;
   instagram_label?: string;
   createdAt: Date;
   updatedAt: Date;

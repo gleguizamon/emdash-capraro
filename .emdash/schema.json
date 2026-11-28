@@ -495,13 +495,6 @@
           "unique": false
         },
         {
-          "slug": "cta_primary_label",
-          "label": "Portada: botón principal, texto (lleva al formulario)",
-          "type": "string",
-          "required": false,
-          "unique": false
-        },
-        {
           "slug": "instagram_handle",
           "label": "Portada: botón de Instagram, texto (usuario)",
           "type": "string",
@@ -581,13 +574,6 @@
           "slug": "network_title",
           "label": "II. Red: título",
           "type": "string",
-          "required": false,
-          "unique": false
-        },
-        {
-          "slug": "network_text",
-          "label": "II. Red: texto",
-          "type": "text",
           "required": false,
           "unique": false
         },
@@ -3444,5 +3430,5 @@
       ]
     }
   ],
-  "version": "d6ad2b01323409bf"
+  "version": "22e955bf5e33620c"
 }
