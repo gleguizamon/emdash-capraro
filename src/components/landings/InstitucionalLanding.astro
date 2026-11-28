@@ -5,6 +5,7 @@
 // Sections: portada, "En esta página", I. Propuesta educativa, II. El edificio (cifras), III. Schule ohne Handy,
 // IV. Espacios, V. Dirección y administración, visita. The numerals are part of the design (section order),
 // not content. Top bar, menu and footer of the frame are the shared chrome (Layout).
+import { pageDescription } from "../../utils/pages";
 import Layout from "../../layouts/Layout.astro";
 import Breadcrumbs from "../ui/Breadcrumbs.astro";
 import Button from "../ui/Button.astro";
@@ -110,7 +111,7 @@ const spacesPhoto = hasImage(data.spaces_photo) ? data.spaces_photo : null;
 const anchor = "scroll-mt-[60px]";
 ---
 
-<Layout title={page.data.title} description={page.data.excerpt} content={{ collection: "pages", id: page.data.id, slug: page.data.slug }} wide>
+<Layout title={page.data.title} description={pageDescription(page)} content={{ collection: "pages", id: page.data.id, slug: page.data.slug }} wide>
 	{/* Portada: text on paper (left) + photo (right, full height) */}
 	<header class:list={["mx-auto grid w-full max-w-site lg:min-h-[600px]", heroPhoto && "lg:grid-cols-[minmax(0,800fr)_minmax(0,640fr)]"]}>
 		<div class="flex flex-col gap-10 px-gutter pt-10 pb-12 sm:pt-16 lg:justify-between lg:pt-[88px] lg:pr-16 lg:pb-[72px]">

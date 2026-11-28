@@ -6,6 +6,7 @@
 // II. documentation by level in tabs with downloads, related pages. The three levels have a fixed group of fields
 // each (initial_*, primary_*, secondary_*): EmDash repeaters cannot nest their documents and downloads. The form
 // field labels are fixed texts of the code (i18n dictionary); the numerals are part of the design.
+import { pageDescription } from "../../utils/pages";
 import Layout from "../../layouts/Layout.astro";
 import PendingForm from "../forms/PendingForm.astro";
 import Breadcrumbs from "../ui/Breadcrumbs.astro";
@@ -90,7 +91,7 @@ const legend = "mb-6 p-0 font-serif text-[22px] leading-tight text-gray-950";
 const grid = "grid gap-x-5 gap-y-6 sm:grid-cols-2 sm:gap-y-7";
 ---
 
-<Layout title={page.data.title} description={page.data.excerpt} content={{ collection: "pages", id: page.data.id, slug: page.data.slug }} wide>
+<Layout title={page.data.title} description={pageDescription(page)} content={{ collection: "pages", id: page.data.id, slug: page.data.slug }} wide>
 	{/* Cabecera */}
 	<Container class="pt-10 pb-12 sm:pt-16 lg:pt-[88px] lg:pb-[72px]">
 		<div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-20">

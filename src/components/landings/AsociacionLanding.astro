@@ -4,6 +4,7 @@
 // The `pages` entry "la-asociacion" (template "asociacion") gives the title, SEO and translations.
 // Sections: header, chronology, I. Qué promueve, II. Visión y III. Misión, contact. The design's "IV. Novedades"
 // is left out: the site has no news. The numerals are part of the design (section order), not content.
+import { pageDescription } from "../../utils/pages";
 import Layout from "../../layouts/Layout.astro";
 import Breadcrumbs from "../ui/Breadcrumbs.astro";
 import Button from "../ui/Button.astro";
@@ -67,7 +68,7 @@ const blocks = [
 ].filter((b) => b.text);
 ---
 
-<Layout title={page.data.title} description={page.data.excerpt} content={{ collection: "pages", id: page.data.id, slug: page.data.slug }} wide>
+<Layout title={page.data.title} description={pageDescription(page)} content={{ collection: "pages", id: page.data.id, slug: page.data.slug }} wide>
 	{/* Cabecera: breadcrumbs on the left as on every page; the rest of the header stays centered */}
 	<Container class="pt-10 pb-12 text-center sm:pt-16 lg:pt-[88px] lg:pb-[88px]">
 		<Breadcrumbs class="mb-7 text-left lg:mb-8" items={crumbs} />

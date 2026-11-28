@@ -9,6 +9,16 @@
 	],
 	"workers_dev": true,
 	"preview_urls": false,
+	// Run the Worker next to the D1 primary (ENAM, US east): a page makes ~10 to 20 queries and from Buenos Aires
+	// each one cost ~150 ms. A fixed region instead of Smart Placement, which needs traffic to learn first.
+	"placement": {
+		"region": "aws:us-east-1",
+	},
+	// Workers Cache in front of the Worker: the cache is checked at the edge before the Worker runs (and before
+	// placement), with the Cache-Control and Cache-Tag headers set by the Astro route cache (astro.config.mjs).
+	"cache": {
+		"enabled": true,
+	},
 	"observability": {
 		"enabled": true
 	},

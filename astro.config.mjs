@@ -1,4 +1,5 @@
 import cloudflare from "@astrojs/cloudflare";
+import { cacheCloudflare } from "@astrojs/cloudflare/cache";
 import react from "@astrojs/react";
 import { d1, r2 } from "@emdash-cms/cloudflare";
 import tailwindcss from "@tailwindcss/vite";
@@ -24,6 +25,10 @@ export default defineConfig({
 		locales: ["es", "en", "de"],
 	},
 	adapter: cloudflare(),
+	// Route cache on Workers Cache (wrangler.jsonc `cache`): pages, media files and /_image variants are served
+	// from the Cloudflare data center nearest the visitor without running the Worker. EmDash purges by tag on
+	// every admin write and never caches responses for signed-in users. Page tags and lifetime: src/utils/cache.ts.
+	cache: { provider: cacheCloudflare() },
 	image: {
 		layout: "constrained",
 		responsiveStyles: true,
