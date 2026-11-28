@@ -1,0 +1,299 @@
+---
+// Ex alumnos: Pencil frame "Landing Ex alumnos" (IRAtj), the approved design, ported from the Sanity frontend.
+// Content: the `landing_exalumnos` entry "exalumnos" (slug of its page) in the page locale (src/utils/landings.ts),
+// and the `promociones` collection (one entry per year: class photo and graduates, published on purpose: they were
+// public on WordPress). Promotions are not translated: every locale reads the Spanish entries.
+// Sections: portada, I. Promociones (decade tabs; a promotion with data opens a native popover with photo and list,
+// no JavaScript), II. alumni network with form (no backend yet: PendingForm). The numerals are part of the design.
+import { getEmDashCollection } from "emdash";
+import { Image } from "emdash/ui";
+import Layout from "../../layouts/Layout.astro";
+import PendingForm from "../forms/PendingForm.astro";
+import Breadcrumbs from "../ui/Breadcrumbs.astro";
+import Button from "../ui/Button.astro";
+import Container from "../ui/Container.astro";
+import FormField from "../ui/FormField.astro";
+import Icon from "../ui/Icon.astro";
+import PhotoFrame from "../ui/PhotoFrame.astro";
+import Section from "../ui/Section.astro";
+import SectionTitle from "../ui/SectionTitle.astro";
+import Tabs from "../ui/Tabs.astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { t, toLocale } from "../../i18n/ui";
+import type { ImageValue } from "../../utils/media";
+import type { LoadedPage } from "../../utils/pages";
+import { hasImage } from "../../utils/landings";
+
+export interface ExAlumnosData {
+	hero_title?: string;
+	hero_lead?: string;
+	hero_photo?: ImageValue;
+	cta_primary_label?: string;
+	instagram_handle?: string;
+	instagram_url?: string;
+	promotions_title?: string;
+	filter_label?: string;
+	filter_legend?: string;
+	detail_prefix?: string;
+	view_label?: string;
+	decades?: { label?: string; hidden_label?: string; years?: string }[];
+	network_title?: string;
+	network_text?: string;
+	instagram_label?: string;
+	name_label?: string;
+	name_placeholder?: string;
+	year_label?: string;
+	year_placeholder?: string;
+	email_label?: string;
+	email_placeholder?: string;
+	occupation_label?: string;
+	occupation_placeholder?: string;
+	form_submit?: string;
+	form_required_note?: string;
+	form_pending_message?: string;
+}
+
+interface Promocion {
+	year?: number;
+	photo?: ImageValue;
+	students?: string;
+}
+
+interface Props {
+	page: LoadedPage;
+	data: ExAlumnosData;
+}
+
+const { page, data } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const fill = (text: string, values: Record<string, string | number>) =>
+	Object.entries(values).reduce((s, [k, v]) => s.replace(`{${k}}`, String(v)), text);
+const crumbs = [
+	{ label: t(locale, "crumbs.home"), href: getRelativeLocaleUrl(locale, "/").replace(/(.)\/$/, "$1") },
+	{ label: page.data.title },
+];
+
+// Promotions by year (Spanish entries, shared by every locale)
+const { entries } = await getEmDashCollection("promociones", { locale: "es", limit: 200 });
+const promociones = new Map(
+	entries.flatMap((e) => {
+		const p = e.data as Promocion;
+		const students = (p.students ?? "").split("\n").map((s) => s.trim()).filter(Boolean);
+		return p.year ? [[p.year, { photo: hasImage(p.photo) ? p.photo : null, students }] as const] : [];
+	}),
+);
+const decades = (data.decades ?? [])
+	.filter((d) => d.label)
+	.map((d) => ({
+		...d,
+		years: (d.years ?? "").split(",").map((y) => Number(y.trim())).filter((y) => Number.isInteger(y) && y > 0),
+	}));
+
+const heroPhoto = hasImage(data.hero_photo) ? data.hero_photo : null;
+const prefix = data.detail_prefix ?? "";
+const FIRST_YEAR = 1960; // TODO(confirm): first promotion of the secondary level
+const thisYear = new Date().getFullYear();
+const yearOptions = [
+	...Array.from({ length: thisYear - FIRST_YEAR + 1 }, (_, i) => String(thisYear - i)),
+	{ value: `antes-de-${FIRST_YEAR}`, label: fill(t(locale, "promo.before"), { year: FIRST_YEAR }) },
+];
+---
+
+<Layout title={page.data.title} description={page.data.excerpt} content={{ collection: "pages", id: page.data.id, slug: page.data.slug }} wide>
+	{/* Portada */}
+	<section class="relative isolate flex min-h-[600px] items-end overflow-hidden bg-gray-950">
+		{heroPhoto && (
+			<div class="absolute inset-0 -z-10">
+				<PhotoFrame image={heroPhoto} fill frame="square" priority parallax="hero" sizes="100vw" imgClass="grayscale">
+					{/* Veil of the design (gray-950 at 15% on top to 94% at the bottom), stronger on phones where the text
+					    covers most of the photo */}
+					<div aria-hidden="true" class="absolute inset-0 bg-linear-to-b from-gray-950/45 to-gray-950/95 sm:from-gray-950/15 sm:to-gray-950/95"></div>
+				</PhotoFrame>
+			</div>
+		)}
+		<Container class="w-full pt-24 pb-14 lg:pb-[72px]">
+			<div class="flex max-w-[700px] flex-col gap-6">
+				<Breadcrumbs items={crumbs} tone="light" />
+				<h1 class="font-display text-display-xl font-semibold text-balance text-white" data-hero-in style="--i: 1">{data.hero_title ?? page.data.title}</h1>
+				{data.hero_lead && <p class="max-w-[620px] font-body text-lead text-gray-100" data-hero-in style="--i: 2">{data.hero_lead}</p>}
+				<div class="flex flex-col gap-4 sm:flex-row" data-hero-in style="--i: 3">
+					{data.cta_primary_label && <Button href="#red">{data.cta_primary_label}</Button>}
+					{data.instagram_url && data.instagram_handle && (
+						<Button href={data.instagram_url} variant="light" newTab>{data.instagram_handle}</Button>
+					)}
+				</div>
+			</div>
+		</Container>
+	</section>
+
+	{/* I. Promociones */}
+	{decades.length > 0 && (
+		<Section aria-labelledby="promociones-t">
+			<div class="promo-filter grid grid-cols-1 gap-y-6 lg:grid-cols-[1fr_auto_auto] lg:items-end lg:gap-x-3 lg:gap-y-2 lg:[&_[data-tabs-panels]]:col-span-3">
+				<SectionTitle numeral="I." title={data.promotions_title ?? ""} id="promociones-t" reveal />
+				<span aria-hidden="true" class="hidden font-body text-sm font-semibold text-gray-600 lg:block lg:pb-2">{data.filter_label}</span>
+				<Tabs name="decada" legend={data.filter_legend ?? data.filter_label ?? ""} tabs={decades.map((d) => d.label!)} class="contents">
+					{decades.map((group) => (
+						// Panel wrapper: the Tabs CSS sets display:block on the panels, so the grid lives one level down
+						<div>
+							<ul class="grid grid-cols-2 gap-y-8 sm:grid-cols-3 lg:grid-cols-5 lg:gap-y-10" aria-label={group.hidden_label ?? group.label}>
+								{group.years.map((year) => {
+									const promocion = promociones.get(year);
+									return (
+										<li class="promo-item flex flex-col gap-1.5 border-t border-gray-950 pt-6 pr-5 pb-7">
+											{promocion && data.view_label ? (
+												// Native popover: opens the class photo and the graduates' list with no JavaScript
+												<button
+													type="button"
+													popovertarget={`promo-${year}`}
+													aria-label={fill(t(locale, "promo.view"), { prefix, year })}
+													class="group flex min-h-11 w-fit cursor-pointer flex-col items-start gap-1.5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-ink"
+												>
+													<span class="font-display text-[44px] leading-[1.2] font-semibold tracking-[-0.018em] text-gray-950 underline-offset-8 decoration-2 decoration-accent-ink group-hover:underline sm:text-[56px]">{year}</span>
+													<span class="font-body text-sm font-semibold text-accent-ink">{data.view_label}</span>
+												</button>
+											) : (
+												<>
+													<span class="font-display text-[44px] leading-[1.2] font-semibold tracking-[-0.018em] text-gray-950 sm:text-[56px]">{year}</span>
+													<span class="font-body text-sm text-gray-600">{prefix} {year}</span>
+												</>
+											)}
+											{promocion && data.view_label && (
+												<div
+													id={`promo-${year}`}
+													popover
+													class="m-auto max-h-[90dvh] w-[calc(100vw-1.5rem)] max-w-4xl overflow-y-auto rounded-brand border-0 bg-paper p-5 text-gray-950 backdrop:bg-gray-950/75 sm:p-8"
+												>
+													<div class="flex items-start justify-between gap-4">
+														<h3 class="font-display text-[32px] leading-[1.15] font-semibold sm:text-[44px]">{prefix} {year}</h3>
+														<button
+															type="button"
+															popovertarget={`promo-${year}`}
+															popovertargetaction="hide"
+															class="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-brand border border-gray-300 px-4 font-body text-sm font-semibold hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
+														>
+															{t(locale, "menu.close")}<span class="sr-only"> {fill(t(locale, "promo.closeSr"), { year })}</span>
+														</button>
+													</div>
+													{promocion.photo && (
+														<Image
+															image={promocion.photo}
+															alt={promocion.photo.alt || fill(t(locale, "promo.photoAlt"), { year })}
+															sizes="(min-width: 896px) 832px, calc(100vw - 4rem)"
+															width={Math.min(promocion.photo.width ?? 1200, 1200)}
+															height={promocion.photo.width && promocion.photo.height ? Math.round((Math.min(promocion.photo.width, 1200) * promocion.photo.height) / promocion.photo.width) : undefined}
+															class="mt-6 max-h-[55dvh] w-full rounded-brand bg-gray-100 object-contain"
+														/>
+													)}
+													<p class="mt-6 font-body text-sm font-semibold text-gray-600">{fill(t(locale, "promo.count"), { n: promocion.students.length })}</p>
+													<ul class="mt-3 columns-1 gap-8 font-body text-[15px] leading-[1.7] text-gray-800 sm:columns-2 lg:columns-3">
+														{promocion.students.map((name) => <li class="break-inside-avoid">{name}</li>)}
+													</ul>
+												</div>
+											)}
+										</li>
+									);
+								})}
+							</ul>
+						</div>
+					))}
+				</Tabs>
+			</div>
+		</Section>
+	)}
+
+	{/* II. Red de egresados */}
+	<Section tone="muted" id="red" aria-labelledby="red-t" class="scroll-mt-24">
+		<div class="grid gap-12 lg:grid-cols-[1fr_560px] lg:gap-24">
+			<div class="flex flex-col gap-6" data-reveal="fade-up">
+				<SectionTitle numeral="II." title={data.network_title ?? ""} id="red-t" />
+				{data.network_text && <p class="font-body text-[17px] leading-[1.6] text-gray-700">{data.network_text}</p>}
+				{data.instagram_url && data.instagram_label && (
+					<a
+						href={data.instagram_url}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex min-h-11 items-center gap-3 self-start font-body text-base font-semibold text-accent-ink hover:underline"
+					>
+						<Icon name="instagram-logo" size={22} class="text-gray-950" />
+						{data.instagram_label}
+					</a>
+				)}
+			</div>
+
+			<PendingForm
+				message={data.form_pending_message}
+				aria-labelledby="red-t"
+				class="flex flex-col gap-5 rounded-brand border border-gray-200 bg-paper p-6 sm:p-10"
+				data-reveal="fade-up"
+			>
+				<FormField label={data.name_label ?? ""} name="nombre" required autocomplete="name" placeholder={data.name_placeholder} id="red-nombre" />
+				<div class="grid gap-5 sm:grid-cols-2">
+					<FormField label={data.year_label ?? ""} name="anio_egreso" type="select" required placeholder={data.year_placeholder} options={yearOptions} id="red-anio" />
+					<FormField label={data.email_label ?? ""} name="email" type="email" required autocomplete="email" placeholder={data.email_placeholder} id="red-email" />
+				</div>
+				<FormField label={data.occupation_label ?? ""} name="ocupacion" placeholder={data.occupation_placeholder} id="red-ocupacion" />
+				<div class="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
+					{data.form_submit && <Button type="submit" class="self-start">{data.form_submit}</Button>}
+					{data.form_required_note && <p class="font-body text-[13px] text-gray-600">{data.form_required_note}</p>}
+				</div>
+			</PendingForm>
+		</div>
+	</Section>
+</Layout>
+
+<style>
+	/* Decade filter as separate pills (design): dark when selected, outlined otherwise */
+	.promo-filter :global([data-tabs-list] > div) {
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		padding: 0;
+		background: transparent;
+	}
+	.promo-filter :global([data-tabs-list] label) {
+		border-color: var(--color-gray-300);
+		border-radius: var(--radius-brand, 8px);
+		/* 44px touch target on phones, the design's 33px pills from lg */
+		padding: 0.75rem 1rem;
+		font-size: 0.875rem;
+		color: var(--color-gray-800);
+	}
+	.promo-filter :global([data-tabs-list] label:has(input:checked)) {
+		border-color: var(--color-gray-950);
+		background: var(--color-gray-950);
+		color: var(--color-white);
+	}
+	@media (min-width: 1024px) {
+		.promo-filter :global([data-tabs-list] > div) {
+			gap: 0.75rem;
+		}
+		.promo-filter :global([data-tabs-list] label) {
+			padding: 0.5rem 0.875rem;
+		}
+	}
+	/* Column rules between promotions, restarted on each row (2, 3 or 5 columns) */
+	.promo-item:not(:nth-child(2n + 1)) {
+		border-left: 1px solid var(--color-gray-300);
+		padding-left: 1.25rem;
+	}
+	@media (min-width: 640px) {
+		.promo-item:nth-child(n) {
+			border-left: 1px solid var(--color-gray-300);
+			padding-left: 1.25rem;
+		}
+		.promo-item:nth-child(3n + 1) {
+			border-left: 0;
+			padding-left: 0;
+		}
+	}
+	@media (min-width: 1024px) {
+		.promo-item:nth-child(3n + 1) {
+			border-left: 1px solid var(--color-gray-300);
+			padding-left: 1.25rem;
+		}
+		.promo-item:nth-child(5n + 1) {
+			border-left: 0;
+			padding-left: 0;
+		}
+	}
+</style>

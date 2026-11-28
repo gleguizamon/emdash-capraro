@@ -76,6 +76,45 @@ export interface LandingContacto {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface LandingExalumno {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  hero_title?: string;
+  hero_lead?: string;
+  hero_photo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  cta_primary_label?: string;
+  instagram_handle?: string;
+  instagram_url?: string;
+  promotions_title?: string;
+  filter_label?: string;
+  filter_legend?: string;
+  detail_prefix?: string;
+  view_label?: string;
+  decades?: { "label"?: string | null; "hidden_label"?: string | null; "years"?: string | null }[];
+  network_title?: string;
+  network_text?: string;
+  instagram_label?: string;
+  name_label?: string;
+  name_placeholder?: string;
+  year_label?: string;
+  year_placeholder?: string;
+  email_label?: string;
+  email_placeholder?: string;
+  occupation_label?: string;
+  occupation_placeholder?: string;
+  form_submit?: string;
+  form_required_note?: string;
+  form_pending_message?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface LandingExpoUni {
   id: string;
   slug: string | null;
@@ -427,6 +466,22 @@ export interface Page {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface Promocione {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  year: number;
+  photo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  students?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface Site {
   id: string;
   slug: string | null;
@@ -462,6 +517,7 @@ declare module "emdash" {
   interface EmDashCollections {
     landing_asociacion: LandingAsociacion;
     landing_contacto: LandingContacto;
+    landing_exalumnos: LandingExalumno;
     landing_expo_uni: LandingExpoUni;
     landing_home: LandingHome;
     landing_idiomas: LandingIdioma;
@@ -470,6 +526,7 @@ declare module "emdash" {
     landing_nivel: LandingNivel;
     landing_niveles: LandingNivele;
     pages: Page;
+    promociones: Promocione;
     site: Site;
   }
   interface EmDashCollectionReferences {

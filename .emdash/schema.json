@@ -456,6 +456,228 @@
       ]
     },
     {
+      "slug": "landing_exalumnos",
+      "label": "Landing: Ex alumnos",
+      "labelSingular": "Ex alumnos",
+      "description": "Textos, foto y enlaces de la landing Ex alumnos (/exalumnos). Una sola entrada, con el slug de su página (exalumnos), traducida a cada idioma. La foto y la lista de cada promoción están en la colección Promociones. El formulario todavía no envía nada. Un campo vacío no se muestra.",
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "hidden": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Nombre interno",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "slug": "hero_title",
+          "label": "Portada: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "hero_lead",
+          "label": "Portada: bajada",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "hero_photo",
+          "label": "Portada: foto (se muestra en blanco y negro)",
+          "type": "image",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "cta_primary_label",
+          "label": "Portada: botón principal, texto (lleva al formulario)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "instagram_handle",
+          "label": "Portada: botón de Instagram, texto (usuario)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "instagram_url",
+          "label": "Dirección de Instagram (botón de portada y enlace de la red)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "promotions_title",
+          "label": "I. Promociones: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "filter_label",
+          "label": "I. Promociones: título del filtro",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "filter_legend",
+          "label": "I. Promociones: título oculto del filtro (lectores de pantalla)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "detail_prefix",
+          "label": "I. Promociones: prefijo de cada promoción (\"Egresados\": se muestra \"Egresados 2019\")",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "view_label",
+          "label": "I. Promociones: texto del enlace de las promociones con foto (\"Ver foto y lista\")",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "decades",
+          "label": "I. Promociones: décadas (pestañas)",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "label",
+                "type": "string",
+                "label": "Pestaña"
+              },
+              {
+                "slug": "hidden_label",
+                "type": "string",
+                "label": "Título oculto de la lista (lectores de pantalla)"
+              },
+              {
+                "slug": "years",
+                "type": "string",
+                "label": "Años, separados por comas (2019, 2018...)"
+              }
+            ],
+            "maxItems": 10
+          }
+        },
+        {
+          "slug": "network_title",
+          "label": "II. Red: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "network_text",
+          "label": "II. Red: texto",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "instagram_label",
+          "label": "II. Red: texto del enlace a Instagram",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "name_label",
+          "label": "II. Formulario: nombre, título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "name_placeholder",
+          "label": "II. Formulario: nombre, ejemplo",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "year_label",
+          "label": "II. Formulario: año de egreso, título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "year_placeholder",
+          "label": "II. Formulario: año de egreso, texto antes de elegir",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "email_label",
+          "label": "II. Formulario: email, título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "email_placeholder",
+          "label": "II. Formulario: email, ejemplo",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "occupation_label",
+          "label": "II. Formulario: ocupación, título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "occupation_placeholder",
+          "label": "II. Formulario: ocupación, ejemplo",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "form_submit",
+          "label": "II. Formulario: texto del botón",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "form_required_note",
+          "label": "II. Formulario: nota de campos obligatorios",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "form_pending_message",
+          "label": "II. Formulario: mensaje al enviar (mientras no haya envío en línea)",
+          "type": "text",
+          "required": false,
+          "unique": false
+        }
+      ]
+    },
+    {
       "slug": "landing_expo_uni",
       "label": "Landing: Expo Uni",
       "labelSingular": "Expo Uni",
@@ -3129,6 +3351,47 @@
       ]
     },
     {
+      "slug": "promociones",
+      "label": "Promociones",
+      "labelSingular": "Promoción",
+      "description": "Una entrada por promoción del secundario, con el año como slug (2019): foto y egresados (uno por línea, APELLIDO, Nombre). Se muestran en la landing Ex alumnos cuando el año figura en sus décadas. No se traducen: todos los idiomas usan la versión en español.",
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "hidden": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Nombre interno (\"Egresados 2019\")",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "slug": "year",
+          "label": "Año",
+          "type": "integer",
+          "required": true,
+          "unique": false
+        },
+        {
+          "slug": "photo",
+          "label": "Foto de la promoción",
+          "type": "image",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "students",
+          "label": "Egresados, uno por línea",
+          "type": "text",
+          "required": false,
+          "unique": false
+        }
+      ]
+    },
+    {
       "slug": "site",
       "label": "Datos del sitio",
       "labelSingular": "Datos del sitio",
@@ -3258,5 +3521,5 @@
       ]
     }
   ],
-  "version": "4e5240ebfb2065e5"
+  "version": "efe828db5f238f2e"
 }

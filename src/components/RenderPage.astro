@@ -10,6 +10,7 @@ import AsociacionLanding, { type AsociacionData } from "./landings/AsociacionLan
 import ExpoUniLanding, { type ExpoUniData } from "./landings/ExpoUniLanding.astro";
 import InscripcionesLanding, { type InscripcionesData } from "./landings/InscripcionesLanding.astro";
 import ContactoLanding, { type ContactoData } from "./landings/ContactoLanding.astro";
+import ExAlumnosLanding, { type ExAlumnosData } from "./landings/ExAlumnosLanding.astro";
 import type { PageView as View } from "../utils/pages";
 
 interface Props {
@@ -39,4 +40,6 @@ const { view } = Astro.props;
 	<InscripcionesLanding page={view.page} data={view.data as InscripcionesData} />
 ) : view.key === "contacto" ? (
 	<ContactoLanding page={view.page} data={view.data as ContactoData} />
+) : view.key === "exalumnos" ? (
+	<ExAlumnosLanding page={view.page} data={view.data as ExAlumnosData} />
 ) : null}
