@@ -12,6 +12,12 @@
 	"observability": {
 		"enabled": true
 	},
+	// Secrets (wrangler secret put, never in this file):
+	//   EMDASH_ENCRYPTION_KEY  same key as the local .env, so encrypted settings survive the site import.
+	//   EMDASH_SITE_URL        public address of this Worker (https://emdash-capraro-web.instituto-primo-capraro.workers.dev
+	//                          for the preview). A secret and not a var so `astro dev` keeps localhost. It also sets
+	//                          the passkey rpId: passkeys made on workers.dev stop working once the site moves to
+	//                          capraro.edu.ar (see TODO(launch) in astro.config.mjs).
 	"d1_databases": [
 		{
 			"binding": "DB",
