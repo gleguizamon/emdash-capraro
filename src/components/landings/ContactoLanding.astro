@@ -1,0 +1,213 @@
+---
+// Contacto: Pencil frame "Landing Contacto" (jZP42), the approved design, ported from the Sanity frontend.
+// Content: the `landing_contacto` entry "contacto_cv" (slug of its page) in the page locale (src/utils/landings.ts).
+// The `pages` entry "contacto_cv" (template "contacto") gives the title, SEO and translations.
+// Contact data, message form with reason and CV attachment (no backend yet: PendingForm; the school emails are not
+// published) and a "how to get there" band. The map is a link (Google Maps / OpenStreetMap), not an embed: nothing
+// third party loads with the page. The CV field shows only for the reason with value "cv".
+import Layout from "../../layouts/Layout.astro";
+import PendingForm from "../forms/PendingForm.astro";
+import Breadcrumbs from "../ui/Breadcrumbs.astro";
+import Button from "../ui/Button.astro";
+import FormField from "../ui/FormField.astro";
+import Icon from "../ui/Icon.astro";
+import PhotoFrame from "../ui/PhotoFrame.astro";
+import Section from "../ui/Section.astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { t, toLocale } from "../../i18n/ui";
+import type { ImageValue } from "../../utils/media";
+import type { LoadedPage } from "../../utils/pages";
+import { hasImage } from "../../utils/landings";
+
+export interface ContactoData {
+	headline?: string;
+	lead?: string;
+	address_label?: string;
+	address_lines?: { line?: string }[];
+	phone_label?: string;
+	phones?: { display?: string; tel?: string }[];
+	hours_label?: string;
+	hours?: string;
+	form_title?: string;
+	reason_label?: string;
+	reason_placeholder?: string;
+	reasons?: { value?: string; label?: string }[];
+	name_label?: string;
+	name_placeholder?: string;
+	email_label?: string;
+	email_placeholder?: string;
+	message_label?: string;
+	message_placeholder?: string;
+	cv_label?: string;
+	cv_drop?: string;
+	cv_hint?: string;
+	form_submit?: string;
+	form_pending_message?: string;
+	map_photo?: ImageValue;
+	map_label?: string;
+	map_google_url?: string;
+	map_osm_label?: string;
+	map_osm_url?: string;
+}
+
+interface Props {
+	page: LoadedPage;
+	data: ContactoData;
+}
+
+const { page, data } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const crumbs = [
+	{ label: t(locale, "crumbs.home"), href: getRelativeLocaleUrl(locale, "/").replace(/(.)\/$/, "$1") },
+	{ label: page.data.title },
+];
+
+const lines = (data.address_lines ?? []).map((l) => l.line).filter((l): l is string => Boolean(l));
+const phones = (data.phones ?? []).filter((p) => p.display);
+const reasons = (data.reasons ?? []).flatMap((r) => (r.value && r.label ? [{ value: r.value, label: r.label }] : []));
+const hasCv = reasons.some((r) => r.value === "cv");
+const mapPhoto = hasImage(data.map_photo) ? data.map_photo : null;
+const value = "font-body text-[17px] leading-normal font-semibold text-gray-950";
+const dt = "font-body text-[13px] font-bold text-gray-600";
+const row = "relative flex min-w-0 flex-col gap-1 border-t border-gray-950 py-5 pl-[42px]";
+const icon = "absolute top-[21px] left-0 text-accent-ink";
+---
+
+<Layout title={page.data.title} description={page.data.excerpt} content={{ collection: "pages", id: page.data.id, slug: page.data.slug }} wide>
+	<Section space="none" class="pt-10 pb-16 sm:pt-16 sm:pb-20 lg:pt-[88px] lg:pb-28">
+		<div class="grid gap-12 lg:grid-cols-2 lg:gap-16 xl:grid-cols-[minmax(0,1fr)_640px] xl:gap-20">
+			<div class="flex flex-col gap-8 sm:gap-10">
+				<Breadcrumbs items={crumbs} />
+				<h1 class="font-display text-[clamp(3.5rem,2.4rem+4.9vw,6rem)] leading-none font-semibold tracking-[-0.023em] text-gray-950" data-hero-in>
+					{data.headline ?? page.data.title}
+				</h1>
+				{data.lead && <p class="max-w-[560px] font-body text-lead text-gray-700" data-hero-in style="--i: 1">{data.lead}</p>}
+
+				<dl class="border-b border-gray-950" data-reveal-stagger>
+					{lines.length > 0 && (
+						<div class={row}>
+							<dt class={dt}><Icon name="map-pin" size={22} class={icon} />{data.address_label}</dt>
+							<dd class={value}>
+								{lines.map((line, j) => (
+									<>
+										{j > 0 && <br />}
+										{line}
+									</>
+								))}
+							</dd>
+						</div>
+					)}
+					{phones.length > 0 && (
+						<div class={row}>
+							<dt class={dt}><Icon name="phone" size={22} class={icon} />{data.phone_label}</dt>
+							<dd class={value}>
+								{phones.map((n, j) => (
+									<>
+										{j > 0 && " / "}
+										{n.tel ? <a href={`tel:${n.tel}`} class="hover:text-accent-ink hover:underline">{n.display}</a> : n.display}
+									</>
+								))}
+							</dd>
+						</div>
+					)}
+					{data.hours && (
+						<div class={row}>
+							<dt class={dt}><Icon name="clock" size={22} class={icon} />{data.hours_label}</dt>
+							<dd class={value}>{data.hours}</dd>
+						</div>
+					)}
+				</dl>
+			</div>
+
+			<div class="self-start rounded-brand bg-gray-100 p-5 sm:p-10 lg:p-12" data-reveal>
+				{data.form_title && <h2 id="mensaje-t" class="mb-6 font-serif text-[30px] leading-tight text-gray-950">{data.form_title}</h2>}
+				<PendingForm
+					message={data.form_pending_message}
+					aria-labelledby={data.form_title ? "mensaje-t" : undefined}
+					enctype="multipart/form-data"
+					data-contact-form
+					class="flex flex-col gap-6"
+				>
+					{reasons.length > 0 && (
+						<FormField
+							type="select"
+							label={data.reason_label ?? ""}
+							name="motivo"
+							required
+							options={reasons}
+							value={reasons[0].value}
+							placeholder={data.reason_placeholder}
+						/>
+					)}
+					<div class="grid gap-6 sm:grid-cols-2 sm:gap-5">
+						<FormField label={data.name_label ?? ""} name="nombre" required placeholder={data.name_placeholder} autocomplete="name" />
+						<FormField label={data.email_label ?? ""} name="email" type="email" required placeholder={data.email_placeholder} autocomplete="email" />
+					</div>
+					<FormField label={data.message_label ?? ""} name="mensaje" type="textarea" rows={5} required placeholder={data.message_placeholder} />
+
+					{hasCv && (
+						<div class="flex flex-col gap-2" data-cv-field>
+							<label for="campo-cv" class="font-body text-sm font-semibold text-gray-950">{data.cv_label}</label>
+							<div
+								data-file-zone
+								class="relative flex min-h-[58px] items-center justify-center gap-3 rounded-brand border border-gray-400 bg-white px-4 py-4 text-center transition-colors hover:border-gray-950 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent-ink"
+							>
+								<Icon name="paperclip" size={18} class="text-gray-700" />
+								<span data-file-name aria-hidden="true" class="font-body text-sm break-words text-gray-700">{data.cv_drop}</span>
+								<input
+									id="campo-cv"
+									name="cv"
+									type="file"
+									accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+									data-max-mb="5"
+									aria-describedby={data.cv_hint ? "campo-cv-ayuda" : undefined}
+									class="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+								/>
+							</div>
+							{data.cv_hint && <p id="campo-cv-ayuda" class="font-body text-[13px] text-gray-700">{data.cv_hint}</p>}
+						</div>
+					)}
+
+					{data.form_submit && <Button type="submit" class="self-stretch sm:self-start">{data.form_submit}</Button>}
+				</PendingForm>
+			</div>
+		</div>
+	</Section>
+
+	{/* Cómo llegar: photo band with links to the map services (no embed on load) */}
+	{mapPhoto && data.map_google_url && (
+		<section aria-label={t(locale, "map.section")} class="h-[340px] sm:h-[420px]">
+			<PhotoFrame image={mapPhoto} fill frame="square" parallax sizes="100vw" imgClass="grayscale">
+				<div aria-hidden="true" class="absolute inset-0 bg-gray-950/60"></div>
+				<div class="absolute inset-0 flex flex-col items-center justify-center gap-3 px-5 text-center">
+					<a
+						href={data.map_google_url}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="group inline-flex max-w-full items-center gap-3 rounded-brand bg-paper px-5 py-3.5 text-left font-body text-[15px] font-semibold text-gray-950 transition-colors hover:bg-white focus-visible:outline-white"
+						data-reveal
+					>
+						<Icon name="map-pin" size={22} class="text-accent-ink" />
+						<span class="group-hover:underline">{data.map_label}</span>
+						<span class="sr-only"> {t(locale, "link.newTabMaps")}</span>
+						<Icon name="arrow-up-right" size={16} class="text-gray-700" />
+					</a>
+					{data.map_osm_url && data.map_osm_label && (
+						<a href={data.map_osm_url} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-6 items-center font-body text-[13px] text-gray-200 underline hover:text-white focus-visible:outline-white">
+							{data.map_osm_label}<span class="sr-only"> {t(locale, "link.newTab")}</span>
+						</a>
+					)}
+				</div>
+			</PhotoFrame>
+		</section>
+	)}
+</Layout>
+
+<style is:global>
+	/* The CV field is shown only when the reason is "cv" (design note). Without :has() support it stays visible. */
+	@supports selector(:has(*)) {
+		form[data-contact-form]:not(:has(select[name="motivo"] option[value="cv"]:checked)) [data-cv-field] {
+			display: none;
+		}
+	}
+</style>

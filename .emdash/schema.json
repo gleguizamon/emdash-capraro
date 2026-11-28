@@ -200,6 +200,262 @@
       ]
     },
     {
+      "slug": "landing_contacto",
+      "label": "Landing: Contacto",
+      "labelSingular": "Contacto",
+      "description": "Textos y datos de la landing Contacto (/contacto_cv). Una sola entrada, con el slug de su página (contacto_cv), traducida a cada idioma. Los mails del colegio no se publican: el formulario va a una dirección privada cuando tenga envío. El mapa es un enlace a Google Maps y OpenStreetMap, sin cargar nada de terceros. Un campo vacío no se muestra.",
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "hidden": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Nombre interno",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "slug": "headline",
+          "label": "Portada: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "lead",
+          "label": "Portada: bajada",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "address_label",
+          "label": "Dirección: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "address_lines",
+          "label": "Dirección: líneas",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "line",
+                "type": "string",
+                "label": "Línea"
+              }
+            ],
+            "maxItems": 4
+          }
+        },
+        {
+          "slug": "phone_label",
+          "label": "Teléfono: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "phones",
+          "label": "Teléfono: números",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "display",
+                "type": "string",
+                "label": "Como se muestra"
+              },
+              {
+                "slug": "tel",
+                "type": "string",
+                "label": "Número para llamar, con código de país (+542944432809)"
+              }
+            ],
+            "maxItems": 4
+          }
+        },
+        {
+          "slug": "hours_label",
+          "label": "Horario: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "hours",
+          "label": "Horario",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "form_title",
+          "label": "Formulario: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "reason_label",
+          "label": "Formulario: motivo, título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "reason_placeholder",
+          "label": "Formulario: motivo, texto antes de elegir (\"Elegí un motivo\")",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "reasons",
+          "label": "Formulario: motivos (el valor cv muestra el campo de currículum)",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "value",
+                "type": "string",
+                "label": "Valor, sin espacios (consulta, cv...)"
+              },
+              {
+                "slug": "label",
+                "type": "string",
+                "label": "Texto"
+              }
+            ],
+            "maxItems": 8
+          }
+        },
+        {
+          "slug": "name_label",
+          "label": "Formulario: nombre, título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "name_placeholder",
+          "label": "Formulario: nombre, ejemplo",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "email_label",
+          "label": "Formulario: email, título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "email_placeholder",
+          "label": "Formulario: email, ejemplo",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "message_label",
+          "label": "Formulario: mensaje, título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "message_placeholder",
+          "label": "Formulario: mensaje, ejemplo",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "cv_label",
+          "label": "Formulario: currículum, título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "cv_drop",
+          "label": "Formulario: currículum, texto del área para soltar",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "cv_hint",
+          "label": "Formulario: currículum, ayuda",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "form_submit",
+          "label": "Formulario: texto del botón",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "form_pending_message",
+          "label": "Formulario: mensaje al enviar (mientras no haya envío en línea)",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "map_photo",
+          "label": "Cómo llegar: foto de fondo (se muestra en blanco y negro)",
+          "type": "image",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "map_label",
+          "label": "Cómo llegar: texto del enlace a Google Maps",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "map_google_url",
+          "label": "Cómo llegar: dirección en Google Maps",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "map_osm_label",
+          "label": "Cómo llegar: texto del enlace a OpenStreetMap",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "map_osm_url",
+          "label": "Cómo llegar: dirección en OpenStreetMap",
+          "type": "string",
+          "required": false,
+          "unique": false
+        }
+      ]
+    },
+    {
       "slug": "landing_expo_uni",
       "label": "Landing: Expo Uni",
       "labelSingular": "Expo Uni",
@@ -3002,5 +3258,5 @@
       ]
     }
   ],
-  "version": "be4eb274e1f461b2"
+  "version": "4e5240ebfb2065e5"
 }

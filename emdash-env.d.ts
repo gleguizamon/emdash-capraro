@@ -35,6 +35,47 @@ export interface LandingAsociacion {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface LandingContacto {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  headline?: string;
+  lead?: string;
+  address_label?: string;
+  address_lines?: { "line"?: string | null }[];
+  phone_label?: string;
+  phones?: { "display"?: string | null; "tel"?: string | null }[];
+  hours_label?: string;
+  hours?: string;
+  form_title?: string;
+  reason_label?: string;
+  reason_placeholder?: string;
+  reasons?: { "value"?: string | null; "label"?: string | null }[];
+  name_label?: string;
+  name_placeholder?: string;
+  email_label?: string;
+  email_placeholder?: string;
+  message_label?: string;
+  message_placeholder?: string;
+  cv_label?: string;
+  cv_drop?: string;
+  cv_hint?: string;
+  form_submit?: string;
+  form_pending_message?: string;
+  map_photo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  map_label?: string;
+  map_google_url?: string;
+  map_osm_label?: string;
+  map_osm_url?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface LandingExpoUni {
   id: string;
   slug: string | null;
@@ -420,6 +461,7 @@ export interface SiteReferences {
 declare module "emdash" {
   interface EmDashCollections {
     landing_asociacion: LandingAsociacion;
+    landing_contacto: LandingContacto;
     landing_expo_uni: LandingExpoUni;
     landing_home: LandingHome;
     landing_idiomas: LandingIdioma;
