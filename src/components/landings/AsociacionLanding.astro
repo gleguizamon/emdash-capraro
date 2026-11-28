@@ -1,0 +1,165 @@
+---
+// La Asociación: Pencil frame "Landing La Asociación" (GRFUX), the approved design, ported from the Sanity frontend.
+// Content: the `landing_asociacion` entry "la-asociacion" (slug of its page) in the page locale (src/utils/landings.ts).
+// The `pages` entry "la-asociacion" (template "asociacion") gives the title, SEO and translations.
+// Sections: header, chronology, I. Qué promueve, II. Visión y III. Misión, contact. The design's "IV. Novedades"
+// is left out: the site has no news. The numerals are part of the design (section order), not content.
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../ui/Breadcrumbs.astro";
+import Button from "../ui/Button.astro";
+import Container from "../ui/Container.astro";
+import Eyebrow from "../ui/Eyebrow.astro";
+import Section from "../ui/Section.astro";
+import SectionTitle from "../ui/SectionTitle.astro";
+import TextLink from "../ui/TextLink.astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { t, toLocale } from "../../i18n/ui";
+import type { LoadedPage } from "../../utils/pages";
+import { hrefs } from "../../utils/landings";
+import { localizeHref } from "../../utils/links";
+
+export interface AsociacionData {
+	hero_title?: string;
+	hero_lead?: string;
+	chronology_label?: string;
+	milestones?: { year?: string; text?: string; current?: boolean }[];
+	purposes_title?: string;
+	purposes_note?: string;
+	purposes?: { number?: string; title?: string; text?: string }[];
+	purposes_links?: { purpose?: string; label?: string; href?: string }[];
+	vm_label?: string;
+	vision_eyebrow?: string;
+	vision_text?: string;
+	mission_eyebrow?: string;
+	mission_text?: string;
+	contact_title?: string;
+	contact_text?: string;
+	contact_cta_label?: string;
+	contact_cta_href?: string;
+}
+
+interface Props {
+	page: LoadedPage;
+	data: AsociacionData;
+}
+
+const { page, data } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const links = await hrefs({ contact: data.contact_cta_href }, locale);
+
+const homeHref = getRelativeLocaleUrl(locale, "/").replace(/(.)\/$/, "$1");
+const crumbs = [{ label: t(locale, "crumbs.home"), href: homeHref }, { label: page.data.title }];
+const milestones = (data.milestones ?? []).filter((m) => m.year || m.text);
+
+// Related pages hang from their purpose by its number (EmDash repeaters do not nest)
+const purposeLinks = await Promise.all(
+	(data.purposes_links ?? [])
+		.filter((l) => l.purpose && l.label && l.href)
+		.map(async (l) => ({ purpose: l.purpose!.trim(), label: l.label!, href: await localizeHref(l.href!, locale) })),
+);
+const purposes = (data.purposes ?? [])
+	.filter((p) => p.title)
+	.map((p, i) => ({ ...p, id: `promueve-${i + 1}`, links: purposeLinks.filter((l) => l.purpose === p.number?.trim()) }));
+
+const blocks = [
+	{ numeral: "II.", eyebrow: data.vision_eyebrow, text: data.vision_text },
+	{ numeral: "III.", eyebrow: data.mission_eyebrow, text: data.mission_text },
+].filter((b) => b.text);
+---
+
+<Layout title={page.data.title} description={page.data.excerpt} content={{ collection: "pages", id: page.data.id, slug: page.data.slug }} wide>
+	{/* Cabecera: breadcrumbs on the left as on every page; the rest of the header stays centered */}
+	<Container class="pt-10 pb-12 text-center sm:pt-16 lg:pt-[88px] lg:pb-[88px]">
+		<Breadcrumbs class="mb-7 text-left lg:mb-8" items={crumbs} />
+		<div class="flex flex-col items-center gap-7 lg:gap-8">
+			<h1 class="max-w-[1000px] font-display text-display-lg font-semibold text-balance text-gray-950" data-hero-in style="--i: 1">
+				{data.hero_title ?? page.data.title}
+			</h1>
+			{data.hero_lead && <p class="max-w-[760px] font-body text-lead text-gray-700" data-hero-in style="--i: 2">{data.hero_lead}</p>}
+		</div>
+	</Container>
+
+	{/* Cronología */}
+	{milestones.length > 0 && (
+		<Container class="pb-section-sm lg:pb-24">
+			{data.chronology_label && <h2 class="sr-only">{data.chronology_label}</h2>}
+			<ol class="grid border-y border-gray-950 lg:grid-cols-5" data-reveal-stagger>
+				{milestones.map((m) => (
+					<li class="flex gap-5 border-t border-gray-300 py-6 first:border-t-0 lg:flex-col lg:gap-3 lg:border-t-0 lg:border-l lg:px-6 lg:pt-7 lg:pb-8 lg:first:border-l-0 lg:first:pl-0">
+						<p class="flex w-[104px] shrink-0 items-center gap-2.5 lg:w-auto">
+							<span aria-hidden="true" class:list={["size-2 shrink-0 rounded-full", m.current ? "bg-accent" : "bg-gray-950"]} />
+							<span class="font-display text-[34px] leading-[1.2] font-semibold text-gray-950 lg:text-[44px]">{m.year}</span>
+						</p>
+						<p class="self-center font-body text-sm leading-normal text-gray-700 lg:self-auto">{m.text}</p>
+					</li>
+				))}
+			</ol>
+		</Container>
+	)}
+
+	{/* I. Qué promueve */}
+	{purposes.length > 0 && (
+		<Section tone="muted" aria-labelledby="promueve-t">
+			<div class="grid gap-10 lg:grid-cols-[440px_1fr] lg:gap-24">
+				<SectionTitle numeral="I." title={data.purposes_title ?? ""} id="promueve-t" reveal>
+					{data.purposes_note && <p class="max-w-[440px] text-sm">{data.purposes_note}</p>}
+				</SectionTitle>
+				<ol class="flex flex-col" data-reveal-stagger>
+					{purposes.map((item) => (
+						<li class="flex gap-5 border-t border-gray-300 py-7 first:border-t-0 first:pt-0 sm:gap-8 lg:first:pt-7">
+							<span aria-hidden="true" class="pt-0.5 font-serif text-xl text-accent-ink">{item.number}</span>
+							<div class="flex min-w-0 flex-col gap-2">
+								<h3 id={item.id} class="font-display text-[30px] leading-[1.2] font-semibold text-gray-950 sm:text-[34px]">{item.title}</h3>
+								{item.text && <p class="font-body text-base leading-[1.6] text-gray-700">{item.text}</p>}
+								{item.links.length > 0 && (
+									<ul class="mt-2 flex flex-wrap gap-x-5 gap-y-1" aria-labelledby={item.id}>
+										{item.links.map((link) => (
+											<li>
+												<TextLink href={link.href} arrow={false} class="min-h-11">{link.label}</TextLink>
+											</li>
+										))}
+									</ul>
+								)}
+							</div>
+						</li>
+					))}
+				</ol>
+			</div>
+		</Section>
+	)}
+
+	{/* II y III. Visión y misión */}
+	{blocks.length > 0 && (
+		<Section tone="dark" space="none" aria-label={data.vm_label}>
+			<div class="grid lg:grid-cols-2">
+				{blocks.map((block, i) => (
+					<div
+						class:list={[
+							"flex flex-col gap-6 py-section-sm lg:py-24",
+							i === 0 ? "lg:pr-20" : "border-t border-gray-800 lg:border-t-0 lg:border-l lg:pl-20",
+						]}
+						data-reveal="fade-up"
+					>
+						{block.eyebrow && <Eyebrow tone="accent" as="p">{`${block.numeral} ${block.eyebrow}`}</Eyebrow>}
+						<p class="max-w-[560px] font-display text-[24px] leading-[1.3] font-medium text-white sm:text-[30px]">{block.text}</p>
+					</div>
+				))}
+			</div>
+		</Section>
+	)}
+
+	{/* Contacto */}
+	{data.contact_title && (
+		<section class="border-t border-gray-200 bg-paper" aria-labelledby="asociarse-t">
+			<Container class="flex flex-col gap-8 py-section-sm lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+				<div class="flex max-w-[760px] flex-col gap-2.5" data-reveal="fade-up">
+					<h2 id="asociarse-t" class="font-display text-title font-semibold text-gray-950">{data.contact_title}</h2>
+					{data.contact_text && <p class="font-body text-[17px] leading-[1.6] text-gray-700">{data.contact_text}</p>}
+				</div>
+				{data.contact_cta_label && links.contact && (
+					<Button href={links.contact} class="self-start lg:self-auto">{data.contact_cta_label}</Button>
+				)}
+			</Container>
+		</section>
+	)}
+</Layout>

@@ -1614,6 +1614,172 @@
 			]
 		},
 		{
+			"slug": "landing_asociacion",
+			"label": "Landing: La Asociación",
+			"labelSingular": "La Asociación",
+			"description": "Textos y enlaces de la landing La Asociación (/la-asociacion). Una sola entrada, con el slug de su página (la-asociacion), traducida a cada idioma. Los enlaces internos se escriben con la dirección en español (/coro): en inglés y alemán apuntan solos a la traducción. Un campo vacío no se muestra.",
+			"group": "Landings",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"routable": false,
+			"urlPattern": "/{slug}",
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Nombre interno",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "hero_title",
+					"label": "Portada: título",
+					"type": "text"
+				},
+				{
+					"slug": "hero_lead",
+					"label": "Portada: bajada",
+					"type": "text"
+				},
+				{
+					"slug": "chronology_label",
+					"label": "Cronología: título oculto (lectores de pantalla)",
+					"type": "string"
+				},
+				{
+					"slug": "milestones",
+					"label": "Cronología: hitos",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "year",
+								"label": "Año (\"1907\" u \"Hoy\")",
+								"type": "string"
+							},
+							{
+								"slug": "text",
+								"label": "Texto",
+								"type": "text"
+							},
+							{
+								"slug": "current",
+								"label": "Hito actual (punto naranja)",
+								"type": "boolean"
+							}
+						],
+						"maxItems": 8
+					}
+				},
+				{
+					"slug": "purposes_title",
+					"label": "I. Qué promueve: título",
+					"type": "string"
+				},
+				{
+					"slug": "purposes_note",
+					"label": "I. Qué promueve: nota bajo el título",
+					"type": "text"
+				},
+				{
+					"slug": "purposes",
+					"label": "I. Qué promueve: fines",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "number",
+								"label": "Número (01, 02...)",
+								"type": "string"
+							},
+							{
+								"slug": "title",
+								"label": "Título",
+								"type": "string"
+							},
+							{
+								"slug": "text",
+								"label": "Texto",
+								"type": "text"
+							}
+						],
+						"maxItems": 8
+					}
+				},
+				{
+					"slug": "purposes_links",
+					"label": "I. Qué promueve: páginas relacionadas de cada fin",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "purpose",
+								"label": "Número del fin al que pertenece (01, 02...)",
+								"type": "string"
+							},
+							{
+								"slug": "label",
+								"label": "Texto",
+								"type": "string"
+							},
+							{
+								"slug": "href",
+								"label": "Dirección",
+								"type": "string"
+							}
+						],
+						"maxItems": 24
+					}
+				},
+				{
+					"slug": "vm_label",
+					"label": "II y III. Visión y misión: título oculto (lectores de pantalla)",
+					"type": "string"
+				},
+				{
+					"slug": "vision_eyebrow",
+					"label": "II. Visión: antetítulo (sin el número)",
+					"type": "string"
+				},
+				{
+					"slug": "vision_text",
+					"label": "II. Visión: texto",
+					"type": "text"
+				},
+				{
+					"slug": "mission_eyebrow",
+					"label": "III. Misión: antetítulo (sin el número)",
+					"type": "string"
+				},
+				{
+					"slug": "mission_text",
+					"label": "III. Misión: texto",
+					"type": "text"
+				},
+				{
+					"slug": "contact_title",
+					"label": "Cierre: título",
+					"type": "string"
+				},
+				{
+					"slug": "contact_text",
+					"label": "Cierre: texto",
+					"type": "text"
+				},
+				{
+					"slug": "contact_cta_label",
+					"label": "Cierre: botón, texto",
+					"type": "string"
+				},
+				{
+					"slug": "contact_cta_href",
+					"label": "Cierre: botón, dirección",
+					"type": "string"
+				}
+			]
+		},
+		{
 			"slug": "site",
 			"label": "Datos del sitio",
 			"labelSingular": "Datos del sitio",

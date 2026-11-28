@@ -3,6 +3,36 @@
 
 import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock } from "emdash";
 
+export interface LandingAsociacion {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  hero_title?: string;
+  hero_lead?: string;
+  chronology_label?: string;
+  milestones?: { "year"?: string | null; "text"?: string | null; "current"?: boolean | null }[];
+  purposes_title?: string;
+  purposes_note?: string;
+  purposes?: { "number"?: string | null; "title"?: string | null; "text"?: string | null }[];
+  purposes_links?: { "purpose"?: string | null; "label"?: string | null; "href"?: string | null }[];
+  vm_label?: string;
+  vision_eyebrow?: string;
+  vision_text?: string;
+  mission_eyebrow?: string;
+  mission_text?: string;
+  contact_title?: string;
+  contact_text?: string;
+  contact_cta_label?: string;
+  contact_cta_href?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface LandingHome {
   id: string;
   slug: string | null;

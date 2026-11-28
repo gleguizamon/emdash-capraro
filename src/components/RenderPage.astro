@@ -6,6 +6,7 @@ import InstitucionalLanding, { type InstitucionalData } from "./landings/Institu
 import NivelesLanding, { type NivelesData } from "./landings/NivelesLanding.astro";
 import NivelLanding, { type NivelData } from "./landings/NivelLanding.astro";
 import IdiomasLanding, { type IdiomasData } from "./landings/IdiomasLanding.astro";
+import AsociacionLanding, { type AsociacionData } from "./landings/AsociacionLanding.astro";
 import type { PageView as View } from "../utils/pages";
 
 interface Props {
@@ -27,4 +28,6 @@ const { view } = Astro.props;
 	<NivelLanding page={view.page} data={view.data as NivelData} />
 ) : view.key === "idiomas" ? (
 	<IdiomasLanding page={view.page} data={view.data as IdiomasData} />
+) : view.key === "asociacion" ? (
+	<AsociacionLanding page={view.page} data={view.data as AsociacionData} />
 ) : null}

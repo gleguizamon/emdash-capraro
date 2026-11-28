@@ -1,10 +1,209 @@
 {
   "collections": [
     {
+      "slug": "landing_asociacion",
+      "label": "Landing: La Asociación",
+      "labelSingular": "La Asociación",
+      "description": "Textos y enlaces de la landing La Asociación (/la-asociacion). Una sola entrada, con el slug de su página (la-asociacion), traducida a cada idioma. Los enlaces internos se escriben con la dirección en español (/coro): en inglés y alemán apuntan solos a la traducción. Un campo vacío no se muestra.",
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "hidden": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Nombre interno",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "slug": "hero_title",
+          "label": "Portada: título",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "hero_lead",
+          "label": "Portada: bajada",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "chronology_label",
+          "label": "Cronología: título oculto (lectores de pantalla)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "milestones",
+          "label": "Cronología: hitos",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "year",
+                "type": "string",
+                "label": "Año (\"1907\" u \"Hoy\")"
+              },
+              {
+                "slug": "text",
+                "type": "text",
+                "label": "Texto"
+              },
+              {
+                "slug": "current",
+                "type": "boolean",
+                "label": "Hito actual (punto naranja)"
+              }
+            ],
+            "maxItems": 8
+          }
+        },
+        {
+          "slug": "purposes_title",
+          "label": "I. Qué promueve: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "purposes_note",
+          "label": "I. Qué promueve: nota bajo el título",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "purposes",
+          "label": "I. Qué promueve: fines",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "number",
+                "type": "string",
+                "label": "Número (01, 02...)"
+              },
+              {
+                "slug": "title",
+                "type": "string",
+                "label": "Título"
+              },
+              {
+                "slug": "text",
+                "type": "text",
+                "label": "Texto"
+              }
+            ],
+            "maxItems": 8
+          }
+        },
+        {
+          "slug": "purposes_links",
+          "label": "I. Qué promueve: páginas relacionadas de cada fin",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "purpose",
+                "type": "string",
+                "label": "Número del fin al que pertenece (01, 02...)"
+              },
+              {
+                "slug": "label",
+                "type": "string",
+                "label": "Texto"
+              },
+              {
+                "slug": "href",
+                "type": "string",
+                "label": "Dirección"
+              }
+            ],
+            "maxItems": 24
+          }
+        },
+        {
+          "slug": "vm_label",
+          "label": "II y III. Visión y misión: título oculto (lectores de pantalla)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "vision_eyebrow",
+          "label": "II. Visión: antetítulo (sin el número)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "vision_text",
+          "label": "II. Visión: texto",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "mission_eyebrow",
+          "label": "III. Misión: antetítulo (sin el número)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "mission_text",
+          "label": "III. Misión: texto",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "contact_title",
+          "label": "Cierre: título",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "contact_text",
+          "label": "Cierre: texto",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "contact_cta_label",
+          "label": "Cierre: botón, texto",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "contact_cta_href",
+          "label": "Cierre: botón, dirección",
+          "type": "string",
+          "required": false,
+          "unique": false
+        }
+      ]
+    },
+    {
       "slug": "landing_home",
       "label": "Landing: Inicio",
       "labelSingular": "Inicio",
-      "description": "Textos, fotos y enlaces de la página de inicio. Una sola entrada (home), traducida a cada idioma. Los enlaces internos se escriben con la dirección en español (/inscripciones): en inglés y alemán apuntan solos a la traducción.",
+      "description": "Textos, fotos y enlaces de la página de inicio. Una sola entrada, con el slug de su página (inicio), traducida a cada idioma. Los enlaces internos se escriben con la dirección en español (/inscripciones): en inglés y alemán apuntan solos a la traducción.",
       "supports": [
         "drafts",
         "revisions"
@@ -277,7 +476,7 @@
       "slug": "landing_idiomas",
       "label": "Landing: Idiomas",
       "labelSingular": "Idiomas",
-      "description": "Textos, fotos y enlaces de la landing Idiomas (/propuesta-pedagogica-idiomas). Una sola entrada (idiomas), traducida a cada idioma. El texto completo de la propuesta es el contenido de la página. Los enlaces internos se escriben con la dirección en español. Un campo vacío no se muestra.",
+      "description": "Textos, fotos y enlaces de la landing Idiomas (/propuesta-pedagogica-idiomas). Una sola entrada, con el slug de su página (propuesta-pedagogica-idiomas), traducida a cada idioma. El texto completo de la propuesta es el contenido de la página. Los enlaces internos se escriben con la dirección en español. Un campo vacío no se muestra.",
       "supports": [
         "drafts",
         "revisions"
@@ -626,7 +825,7 @@
       "slug": "landing_institucional",
       "label": "Landing: Institucional",
       "labelSingular": "Institucional",
-      "description": "Textos, fotos y enlaces de la landing Institucional (/institucional). Una sola entrada (institucional), traducida a cada idioma. Los enlaces internos se escriben con la dirección en español (/el-edificio): en inglés y alemán apuntan solos a la traducción. Un campo vacío no se muestra.",
+      "description": "Textos, fotos y enlaces de la landing Institucional (/institucional). Una sola entrada, con el slug de su página (institucional), traducida a cada idioma. Los enlaces internos se escriben con la dirección en español (/el-edificio): en inglés y alemán apuntan solos a la traducción. Un campo vacío no se muestra.",
       "supports": [
         "drafts",
         "revisions"
@@ -1455,7 +1654,7 @@
       "slug": "landing_niveles",
       "label": "Landing: Niveles",
       "labelSingular": "Niveles",
-      "description": "Textos, fotos y enlaces de la landing Niveles (/niveles). Una sola entrada (niveles), traducida a cada idioma. Los enlaces internos se escriben con la dirección en español (/horarios-nivel-inicial): en inglés y alemán apuntan solos a la traducción. Un campo vacío no se muestra; un nivel sin nombre no aparece.",
+      "description": "Textos, fotos y enlaces de la landing Niveles (/niveles). Una sola entrada, con el slug de su página (niveles), traducida a cada idioma. Los enlaces internos se escriben con la dirección en español (/horarios-nivel-inicial): en inglés y alemán apuntan solos a la traducción. Un campo vacío no se muestra; un nivel sin nombre no aparece.",
       "supports": [
         "drafts",
         "revisions"
@@ -2087,5 +2286,5 @@
       ]
     }
   ],
-  "version": "214154572391912f"
+  "version": "b013832f45c23e96"
 }
