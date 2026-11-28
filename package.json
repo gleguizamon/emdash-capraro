@@ -11,7 +11,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "astro build && wrangler deploy",
+    "deploy": "EMDASH_SITE_URL=https://emdash-capraro-web.instituto-primo-capraro.workers.dev astro build && wrangler deploy",
     "typecheck": "astro check"
   },
   "dependencies": {

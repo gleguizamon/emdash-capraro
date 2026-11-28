@@ -18,17 +18,23 @@
 	//                          for the preview). A secret and not a var so `astro dev` keeps localhost. It also sets
 	//                          the passkey rpId: passkeys made on workers.dev stop working once the site moves to
 	//                          capraro.edu.ar (see TODO(launch) in astro.config.mjs).
+	//                          `pnpm deploy` also passes it to `astro build`: EmDash only lets Astro optimize media from
+	//                          origins known at build time, so without it every image ships as the original file.
 	"d1_databases": [
 		{
 			"binding": "DB",
 			"database_name": "emdash-capraro-data",
 			"database_id": "289cafc8-46b3-4640-9e90-788fefaa92c5",
+			// `astro dev` reads and writes the Cloudflare database too: one copy of the content, no local D1
+			"remote": true,
 		},
 	],
 	"r2_buckets": [
 		{
 			"binding": "MEDIA",
 			"bucket_name": "emdash-capraro-media",
+			// Same for media: `astro dev` uses the Cloudflare bucket, not a local R2
+			"remote": true,
 		},
 	],
 	// Sandboxed plugins require Worker Loader, available on Workers paid plans. Uncomment to enable:
