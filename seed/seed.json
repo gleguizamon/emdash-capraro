@@ -2388,7 +2388,7 @@
 			"slug": "landing_contacto",
 			"label": "Landing: Contacto",
 			"labelSingular": "Contacto",
-			"description": "Textos y datos de la landing Contacto (/contacto_cv). Una sola entrada, con el slug de su página (contacto_cv), traducida a cada idioma. Los mails del colegio no se publican: el formulario va a una dirección privada cuando tenga envío. El mapa es un enlace a Google Maps y OpenStreetMap, sin cargar nada de terceros. Un campo vacío no se muestra.",
+			"description": "Textos y datos de la landing Contacto (/contacto). Una sola entrada, con el slug de su página (contacto), traducida a cada idioma. Los mails del colegio no se publican: el formulario va a una dirección privada cuando tenga envío. El mapa es un enlace a Google Maps y OpenStreetMap, sin cargar nada de terceros. Un campo vacío no se muestra.",
 			"group": "Landings",
 			"supports": [
 				"drafts",
