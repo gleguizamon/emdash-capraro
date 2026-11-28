@@ -40,8 +40,12 @@ type HeadingNode = { _key?: string; style?: string; children?: { text?: string }
 
 const isHeading = (n: HeadingNode) => (n.style === "h2" || n.style === "h3") && blockText(n) !== "";
 
-/** Copy of the content where every heading carries its unique `anchorId` */
+/** Copy of the content where every heading carries its unique `anchorId`.
+ * Heading levels never skip one (Lighthouse heading-order): many WordPress pages start their text with h3 right
+ * under the page h1, so an h3 met before any h2 (or h1, rendered as h2) is rendered as h2. Text with only h3
+ * headings ends up all h2; the stored content is not changed. */
 export function withHeadingIds(content: PortableTextBlock[] | null | undefined): PortableTextBlock[] {
+  let seenH2 = false;
   const used = new Set(RESERVED);
   const unique = (text: string) => {
     const base = slugify(text);
@@ -52,7 +56,9 @@ export function withHeadingIds(content: PortableTextBlock[] | null | undefined):
   };
   return (content ?? []).map((node) => {
     const n = node as HeadingNode;
-    return isHeading(n) ? ({ ...node, anchorId: unique(blockText(n)) } as PortableTextBlock) : node;
+    if (n.style === "h1" || n.style === "h2") seenH2 = true;
+    const style = n.style === "h3" && !seenH2 ? "h2" : n.style;
+    return isHeading(n) ? ({ ...node, style, anchorId: unique(blockText(n)) } as PortableTextBlock) : node;
   });
 }
 
