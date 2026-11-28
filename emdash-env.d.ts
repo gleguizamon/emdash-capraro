@@ -153,6 +153,59 @@ export interface LandingIdioma {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface LandingInscripcione {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  status_label?: string;
+  headline?: string;
+  lead?: string;
+  steps_label?: string;
+  steps?: { "number"?: string | null; "title"?: string | null; "text"?: string | null }[];
+  form_title?: string;
+  form_text?: string;
+  form_guardian_legend?: string;
+  form_applicant_legend?: string;
+  form_required_note?: string;
+  form_submit?: string;
+  form_pending_message?: string;
+  docs_title?: string;
+  docs_tabs_label?: string;
+  docs_signup_title?: string;
+  docs_start_title?: string;
+  docs_downloads_title?: string;
+  initial_name?: string;
+  initial_options?: { "option"?: string | null }[];
+  initial_signup_docs?: { "item"?: string | null }[];
+  initial_signup_note?: string;
+  initial_start_docs?: { "item"?: string | null }[];
+  initial_start_note?: string;
+  initial_downloads?: { "label"?: string | null; "href"?: string | null; "kind"?: string | null }[];
+  primary_name?: string;
+  primary_options?: { "option"?: string | null }[];
+  primary_signup_docs?: { "item"?: string | null }[];
+  primary_signup_note?: string;
+  primary_start_docs?: { "item"?: string | null }[];
+  primary_start_note?: string;
+  primary_downloads?: { "label"?: string | null; "href"?: string | null; "kind"?: string | null }[];
+  secondary_name?: string;
+  secondary_options?: { "option"?: string | null }[];
+  secondary_signup_docs?: { "item"?: string | null }[];
+  secondary_signup_note?: string;
+  secondary_start_docs?: { "item"?: string | null }[];
+  secondary_start_note?: string;
+  secondary_downloads?: { "label"?: string | null; "href"?: string | null; "kind"?: string | null }[];
+  related_label?: string;
+  related?: { "label"?: string | null; "href"?: string | null }[];
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface LandingInstitucional {
   id: string;
   slug: string | null;
@@ -370,6 +423,7 @@ declare module "emdash" {
     landing_expo_uni: LandingExpoUni;
     landing_home: LandingHome;
     landing_idiomas: LandingIdioma;
+    landing_inscripciones: LandingInscripcione;
     landing_institucional: LandingInstitucional;
     landing_nivel: LandingNivel;
     landing_niveles: LandingNivele;

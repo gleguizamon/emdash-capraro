@@ -1,0 +1,253 @@
+---
+// Inscripciones: Pencil frame "Landing Inscripciones" (q0gwja), the approved design, ported from the Sanity frontend.
+// Content: the `landing_inscripciones` entry "inscripciones" (slug of its page) in the page locale
+// (src/utils/landings.ts). The `pages` entry "inscripciones" (template "inscripciones") gives the title, SEO and
+// translations. Sections: header with status, three steps, I. interview request form (no backend yet: PendingForm),
+// II. documentation by level in tabs with downloads, related pages. The three levels have a fixed group of fields
+// each (initial_*, primary_*, secondary_*): EmDash repeaters cannot nest their documents and downloads. The form
+// field labels are fixed texts of the code (i18n dictionary); the numerals are part of the design.
+import Layout from "../../layouts/Layout.astro";
+import PendingForm from "../forms/PendingForm.astro";
+import Breadcrumbs from "../ui/Breadcrumbs.astro";
+import Button from "../ui/Button.astro";
+import Container from "../ui/Container.astro";
+import FormField from "../ui/FormField.astro";
+import Icon from "../ui/Icon.astro";
+import Section from "../ui/Section.astro";
+import SectionTitle from "../ui/SectionTitle.astro";
+import StatusBadge from "../ui/StatusBadge.astro";
+import Tabs from "../ui/Tabs.astro";
+import TextLink from "../ui/TextLink.astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { t, toLocale } from "../../i18n/ui";
+import type { LoadedPage } from "../../utils/pages";
+import { localizeHref } from "../../utils/links";
+
+type Level = "initial" | "primary" | "secondary";
+type Items = { item?: string }[];
+type Download = { label?: string; href?: string; kind?: string };
+type LevelFields = { [K in Level as `${K}_name` | `${K}_signup_note` | `${K}_start_note`]?: string } & {
+	[K in Level as `${K}_signup_docs` | `${K}_start_docs`]?: Items;
+} & { [K in Level as `${K}_options`]?: { option?: string }[] } & { [K in Level as `${K}_downloads`]?: Download[] };
+
+export type InscripcionesData = LevelFields & {
+	status_label?: string;
+	headline?: string;
+	lead?: string;
+	steps_label?: string;
+	steps?: { number?: string; title?: string; text?: string }[];
+	form_title?: string;
+	form_text?: string;
+	form_guardian_legend?: string;
+	form_applicant_legend?: string;
+	form_required_note?: string;
+	form_submit?: string;
+	form_pending_message?: string;
+	docs_title?: string;
+	docs_tabs_label?: string;
+	docs_signup_title?: string;
+	docs_start_title?: string;
+	docs_downloads_title?: string;
+	related_label?: string;
+	related?: { label?: string; href?: string }[];
+};
+
+interface Props {
+	page: LoadedPage;
+	data: InscripcionesData;
+}
+
+const { page, data } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const tr = (key: Parameters<typeof t>[1]) => t(locale, key);
+const localize = async <T extends { href?: string }>(items: T[] | undefined) =>
+	Promise.all((items ?? []).filter((i) => i.href).map(async (i) => ({ ...i, href: await localizeHref(i.href!, locale) })));
+
+const crumbs = [
+	{ label: t(locale, "crumbs.home"), href: getRelativeLocaleUrl(locale, "/").replace(/(.)\/$/, "$1") },
+	{ label: page.data.title },
+];
+const steps = (data.steps ?? []).filter((s) => s.title);
+const items = (list: Items | undefined) => (list ?? []).map((i) => i.item).filter((i): i is string => Boolean(i));
+
+const levels = (
+	await Promise.all(
+		(["initial", "primary", "secondary"] as const).map(async (key) => ({
+			name: data[`${key}_name`] ?? "",
+			options: (data[`${key}_options`] ?? []).map((o) => o.option).filter((o): o is string => Boolean(o)),
+			groups: [
+				{ title: data.docs_signup_title, items: items(data[`${key}_signup_docs`]), note: data[`${key}_signup_note`] },
+				{ title: data.docs_start_title, items: items(data[`${key}_start_docs`]), note: data[`${key}_start_note`] },
+			].filter((g) => g.items.length > 0),
+			downloads: (await localize(data[`${key}_downloads`])).filter((d) => d.label),
+		})),
+	)
+).filter((l) => l.name);
+const levelOptions = levels.filter((l) => l.options.length > 0).map((l) => ({ label: l.name, options: l.options }));
+const related = (await localize(data.related)).filter((r) => r.label);
+
+const legend = "mb-6 p-0 font-serif text-[22px] leading-tight text-gray-950";
+const grid = "grid gap-x-5 gap-y-6 sm:grid-cols-2 sm:gap-y-7";
+---
+
+<Layout title={page.data.title} description={page.data.excerpt} content={{ collection: "pages", id: page.data.id, slug: page.data.slug }} wide>
+	{/* Cabecera */}
+	<Container class="pt-10 pb-12 sm:pt-16 lg:pt-[88px] lg:pb-[72px]">
+		<div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-20">
+			<div class="flex max-w-[800px] flex-col items-start gap-6 sm:gap-7">
+				<Breadcrumbs items={crumbs} />
+				{data.status_label && <div data-hero-in><StatusBadge>{data.status_label}</StatusBadge></div>}
+				<h1
+					class="font-display text-[clamp(2.5rem,1.95rem+2.45vw,4rem)] leading-[1.05] font-semibold tracking-[-0.02em] text-balance text-gray-950 lg:text-wrap"
+					data-hero-in
+					style="--i: 1"
+				>
+					{data.headline ?? page.data.title}
+				</h1>
+			</div>
+			{data.lead && (
+				<p class="font-body text-[17px] leading-normal text-gray-700 sm:text-lg lg:w-[400px] lg:shrink-0" data-hero-in style="--i: 2">
+					{data.lead}
+				</p>
+			)}
+		</div>
+	</Container>
+
+	{/* Pasos */}
+	{steps.length > 0 && (
+		<Container class="pb-16 sm:pb-20 lg:pb-24" as="div">
+			{data.steps_label && <h2 class="sr-only">{data.steps_label}</h2>}
+			<ol class="grid border-t border-gray-950 lg:grid-cols-3" data-reveal-stagger>
+				{steps.map((step, i) => (
+					<li
+						class:list={[
+							"flex gap-5 py-6 lg:pt-7 lg:pb-0",
+							i < steps.length - 1 && "border-b border-gray-300 lg:border-r lg:border-b-0",
+							i > 0 && "lg:pl-8",
+							"lg:pr-8",
+						]}
+					>
+						<span aria-hidden="true" class="w-8 shrink-0 font-display text-[56px] leading-[0.9] font-semibold text-accent-ink lg:text-[72px]">
+							{step.number}
+						</span>
+						<div class="flex flex-col gap-2">
+							<h3 class="font-serif text-2xl leading-snug text-gray-950">
+								<span class="sr-only">{tr("steps.step")} {step.number}: </span>{step.title}
+							</h3>
+							{step.text && <p class="font-body text-[15px] leading-normal text-gray-700">{step.text}</p>}
+						</div>
+					</li>
+				))}
+			</ol>
+		</Container>
+	)}
+
+	{/* I. Solicitar entrevista */}
+	<Section tone="muted" space="none" class="py-16 sm:py-20 lg:py-24" id="solicitar-entrevista" aria-labelledby="entrevista-t">
+		<div class="grid gap-10 lg:grid-cols-[400px_minmax(0,1fr)] lg:gap-20">
+			<div class="flex flex-col gap-7 lg:sticky lg:top-28 lg:self-start" data-reveal>
+				<SectionTitle numeral="I." title={data.form_title ?? ""} id="entrevista-t">
+					{data.form_text && <p class="text-gray-700">{data.form_text}</p>}
+				</SectionTitle>
+			</div>
+
+			<PendingForm
+				message={data.form_pending_message}
+				aria-labelledby="entrevista-t"
+				class="flex flex-col gap-7 rounded-brand border border-gray-200 bg-paper p-5 sm:p-10 lg:p-12"
+			>
+				<fieldset class="m-0 min-w-0 border-0 p-0">
+					{data.form_guardian_legend && <legend class={legend}>{data.form_guardian_legend}</legend>}
+					<div class={grid}>
+						<FormField label={tr("form.firstName")} name="nombre" id="tutor-nombre" required placeholder={tr("form.firstName")} autocomplete="given-name" />
+						<FormField label={tr("form.lastName")} name="apellido" id="tutor-apellido" required placeholder={tr("form.lastName")} autocomplete="family-name" />
+						<FormField label={tr("form.email")} name="email" type="email" required placeholder={tr("form.emailPlaceholder")} autocomplete="email" />
+						<FormField label={tr("form.mobile")} name="celular" type="tel" required placeholder={tr("form.mobilePlaceholder")} autocomplete="tel" />
+					</div>
+				</fieldset>
+
+				<fieldset class="m-0 min-w-0 border-0 p-0">
+					{data.form_applicant_legend && <legend class={legend}>{data.form_applicant_legend}</legend>}
+					<div class={grid}>
+						<FormField label={tr("form.firstName")} name="nombre_postulante" id="postulante-nombre" required placeholder={tr("form.firstName")} autocomplete="off" />
+						<FormField label={tr("form.lastName")} name="apellido_postulante" id="postulante-apellido" required placeholder={tr("form.lastName")} autocomplete="off" />
+						<FormField label={tr("form.birthDate")} name="fecha_nacimiento" type="date" required autocomplete="off" />
+						<FormField type="select" label={tr("form.levelGrade")} name="nivel_grado" required groups={levelOptions} />
+						<FormField label={tr("form.school")} name="institucion_origen" required placeholder={tr("form.schoolPlaceholder")} class="sm:col-span-2" />
+						<FormField label={tr("form.comment")} name="comentario" type="textarea" placeholder={tr("form.commentPlaceholder")} class="sm:col-span-2" />
+					</div>
+				</fieldset>
+
+				<div class="flex flex-col-reverse items-stretch gap-4 sm:flex-row sm:items-center sm:justify-between">
+					{data.form_required_note && <p class="font-body text-[13px] text-gray-600">{data.form_required_note}</p>}
+					{data.form_submit && <Button type="submit">{data.form_submit}</Button>}
+				</div>
+			</PendingForm>
+		</div>
+	</Section>
+
+	{/* II. Documentación por nivel */}
+	{levels.length > 0 && (
+		<Section id="documentacion" aria-labelledby="documentacion-t">
+			<div class="lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-x-10 lg:[&_[data-tabs-panels]]:col-span-2 lg:[&_[data-tabs-panels]]:mt-10">
+				<SectionTitle numeral="II." title={data.docs_title ?? ""} id="documentacion-t" reveal />
+				<Tabs
+					name="documentacion"
+					legend={data.docs_tabs_label ?? data.docs_title ?? ""}
+					tabs={levels.map((l) => ({ label: l.name, short: l.name.replace(/^Nivel /, "") }))}
+					class="mt-8 lg:contents"
+				>
+					{levels.map((lvl) => (
+						<div role="group" aria-label={lvl.name} class="border-t border-gray-950 pt-8">
+							<div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_340px] lg:gap-16">
+								{lvl.groups.map((g) => (
+									<div class="flex flex-col gap-4">
+										{g.title && <h3 class="font-serif text-2xl leading-snug text-gray-950">{g.title}</h3>}
+										<ul class="flex flex-col gap-4" data-reveal-stagger>
+											{g.items.map((item) => (
+												<li class="flex items-start gap-3 font-body text-[15px] leading-[22px] text-gray-800">
+													<Icon name="check" size={18} class="mt-0.5 text-accent-ink" />
+													<span>{item}</span>
+												</li>
+											))}
+										</ul>
+										{g.note && <p class="font-body text-[13px] leading-normal text-gray-600">{g.note}</p>}
+									</div>
+								))}
+								{lvl.downloads.length > 0 && (
+									<div class="flex flex-col gap-3 self-start rounded-brand bg-gray-100 p-6 sm:col-span-2 sm:p-7 lg:col-span-1" data-reveal>
+										{data.docs_downloads_title && <h3 class="font-serif text-[22px] leading-tight text-gray-950">{data.docs_downloads_title}</h3>}
+										<ul>
+											{lvl.downloads.map((d) => (
+												<li class="border-t border-gray-300">
+													<a href={d.href} class="group flex min-h-11 items-center gap-3 py-3 font-body text-[15px] font-semibold text-gray-950">
+														<Icon name="file-pdf" size={20} />
+														<span class="flex-1 group-hover:underline">
+															{d.label}
+															{d.kind === "file" && <span class="sr-only"> {tr("file.pdf")}</span>}
+														</span>
+														<Icon
+															name={d.kind === "file" ? "download-simple" : "arrow-right"}
+															size={18}
+															class="text-accent-ink transition-transform duration-300 motion-safe:group-hover:translate-x-0.5"
+														/>
+													</a>
+												</li>
+											))}
+										</ul>
+									</div>
+								)}
+							</div>
+						</div>
+					))}
+				</Tabs>
+			</div>
+			{related.length > 0 && (
+				<div class="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 lg:mt-14">
+					{data.related_label && <p class="font-body text-[15px] text-gray-600">{data.related_label}</p>}
+					{related.map((r) => <TextLink href={r.href}>{r.label}</TextLink>)}
+				</div>
+			)}
+		</Section>
+	)}
+</Layout>

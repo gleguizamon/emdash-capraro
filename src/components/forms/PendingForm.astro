@@ -1,0 +1,69 @@
+---
+// Form shell for the forms that have no backend yet (interview request on /inscripciones, contact and CV on
+// /contacto_cv), ported from the Sanity frontend. Native validation runs first (required, type=email...); when the
+// form is valid, the small script below cancels the submit and shows an inline status instead.
+// Nothing is sent anywhere and nothing is stored in EmDash. No school email is shown on the site: once the endpoint
+// exists, submissions go to a private address kept in a secret, never in the CMS.
+//
+// TODO(forms): send to a Cloudflare Worker endpoint (e.g. /api/formularios) that mails the school (Resend or
+// similar, free tier), with Turnstile against spam. Then set `action` to that endpoint and drop the preventDefault.
+//
+// File inputs with `data-max-mb` get a size and extension check (from their `accept`), and the element
+// `[data-file-name]` inside the same `[data-file-zone]` shows the chosen file name. The error texts come from the
+// i18n dictionary in the page locale.
+import type { HTMLAttributes } from "astro/types";
+import { t } from "../../i18n/ui";
+
+interface Props extends Omit<HTMLAttributes<"form">, "action" | "method"> {
+	/** Status text shown after a valid submit */
+	message?: string;
+}
+
+const { message, class: className, ...rest } = Astro.props;
+const locale = Astro.currentLocale;
+---
+
+<form
+	method="post"
+	data-pending-form
+	data-error-type={t(locale, "form.fileType")}
+	data-error-size={t(locale, "form.fileSize")}
+	class={className}
+	{...rest}
+>
+	<slot />
+	<p data-form-status role="status" tabindex="-1" hidden class="rounded-brand bg-accent-soft px-4 py-3.5 font-body text-[15px] leading-normal text-gray-950 outline-none">
+		{message}
+	</p>
+</form>
+
+<script>
+	for (const form of document.querySelectorAll<HTMLFormElement>("form[data-pending-form]")) {
+		const status = form.querySelector<HTMLElement>("[data-form-status]");
+		form.addEventListener("submit", (event) => {
+			event.preventDefault();
+			if (!status?.textContent?.trim()) return;
+			status.hidden = false;
+			status.focus();
+		});
+
+		for (const input of form.querySelectorAll<HTMLInputElement>("input[type=file][data-max-mb]")) {
+			const nameEl = input.closest("[data-file-zone]")?.querySelector<HTMLElement>("[data-file-name]");
+			const emptyText = nameEl?.textContent ?? "";
+			const allowed = (input.accept || "").split(",").map((a) => a.trim().toLowerCase()).filter((a) => a.startsWith("."));
+			input.addEventListener("change", () => {
+				const file = input.files?.[0];
+				let error = "";
+				if (file) {
+					const ext = file.name.slice(file.name.lastIndexOf(".")).toLowerCase();
+					if (allowed.length && !allowed.includes(ext)) error = form.dataset.errorType ?? "";
+					else if (file.size > Number(input.dataset.maxMb) * 1024 * 1024)
+						error = (form.dataset.errorSize ?? "").replace("{mb}", input.dataset.maxMb ?? "");
+				}
+				input.setCustomValidity(error);
+				if (error) input.reportValidity();
+				if (nameEl) nameEl.textContent = file && !error ? file.name : emptyText;
+			});
+		}
+	}
+</script>

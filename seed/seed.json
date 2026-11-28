@@ -1961,6 +1961,430 @@
 			]
 		},
 		{
+			"slug": "landing_inscripciones",
+			"label": "Landing: Inscripciones",
+			"labelSingular": "Inscripciones",
+			"description": "Textos y enlaces de la landing Inscripciones (/inscripciones). Una sola entrada, con el slug de su página (inscripciones), traducida a cada idioma. Los tres niveles tienen su grupo de campos (initial_*, primary_*, secondary_*): las listas de EmDash no se anidan. Tipo de descarga: file (archivo para descargar) o page (página). Las etiquetas de los campos del formulario son textos fijos del código. Los enlaces internos se escriben con la dirección en español (/admisiones): en inglés y alemán apuntan solos a la traducción. Un campo vacío no se muestra.",
+			"group": "Landings",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"routable": false,
+			"urlPattern": "/{slug}",
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Nombre interno",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "status_label",
+					"label": "Portada: etiqueta de estado (\"Inscripciones abiertas, ciclo lectivo 2027\")",
+					"type": "string"
+				},
+				{
+					"slug": "headline",
+					"label": "Portada: título",
+					"type": "text"
+				},
+				{
+					"slug": "lead",
+					"label": "Portada: bajada",
+					"type": "text"
+				},
+				{
+					"slug": "steps_label",
+					"label": "Pasos: título oculto (lectores de pantalla)",
+					"type": "string"
+				},
+				{
+					"slug": "steps",
+					"label": "Pasos",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "number",
+								"label": "Número",
+								"type": "string"
+							},
+							{
+								"slug": "title",
+								"label": "Título",
+								"type": "string"
+							},
+							{
+								"slug": "text",
+								"label": "Texto",
+								"type": "text"
+							}
+						],
+						"maxItems": 6
+					}
+				},
+				{
+					"slug": "form_title",
+					"label": "I. Formulario: título",
+					"type": "string"
+				},
+				{
+					"slug": "form_text",
+					"label": "I. Formulario: texto",
+					"type": "text"
+				},
+				{
+					"slug": "form_guardian_legend",
+					"label": "I. Formulario: título de los datos del adulto",
+					"type": "string"
+				},
+				{
+					"slug": "form_applicant_legend",
+					"label": "I. Formulario: título de los datos del postulante",
+					"type": "string"
+				},
+				{
+					"slug": "form_required_note",
+					"label": "I. Formulario: nota de campos obligatorios",
+					"type": "string"
+				},
+				{
+					"slug": "form_submit",
+					"label": "I. Formulario: texto del botón",
+					"type": "string"
+				},
+				{
+					"slug": "form_pending_message",
+					"label": "I. Formulario: mensaje al enviar (mientras no haya envío en línea)",
+					"type": "text"
+				},
+				{
+					"slug": "docs_title",
+					"label": "II. Documentación: título",
+					"type": "string"
+				},
+				{
+					"slug": "docs_tabs_label",
+					"label": "II. Documentación: título oculto de las pestañas (lectores de pantalla)",
+					"type": "string"
+				},
+				{
+					"slug": "docs_signup_title",
+					"label": "II. Documentación: título del primer grupo (\"Al momento de la inscripción\")",
+					"type": "string"
+				},
+				{
+					"slug": "docs_start_title",
+					"label": "II. Documentación: título del segundo grupo (\"Al inicio de clases\")",
+					"type": "string"
+				},
+				{
+					"slug": "docs_downloads_title",
+					"label": "II. Documentación: título de las descargas",
+					"type": "string"
+				},
+				{
+					"slug": "initial_name",
+					"label": "Nivel Inicial: nombre (pestaña y grupo del selector del formulario)",
+					"type": "string"
+				},
+				{
+					"slug": "initial_options",
+					"label": "Nivel Inicial: salas, grados o años (opciones del formulario)",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "option",
+								"label": "Opción",
+								"type": "string"
+							}
+						],
+						"maxItems": 12
+					}
+				},
+				{
+					"slug": "initial_signup_docs",
+					"label": "Nivel Inicial: documentos del primer grupo",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "item",
+								"label": "Documento",
+								"type": "string"
+							}
+						],
+						"maxItems": 15
+					}
+				},
+				{
+					"slug": "initial_signup_note",
+					"label": "Nivel Inicial: nota del primer grupo",
+					"type": "text"
+				},
+				{
+					"slug": "initial_start_docs",
+					"label": "Nivel Inicial: documentos del segundo grupo",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "item",
+								"label": "Documento",
+								"type": "string"
+							}
+						],
+						"maxItems": 15
+					}
+				},
+				{
+					"slug": "initial_start_note",
+					"label": "Nivel Inicial: nota del segundo grupo",
+					"type": "text"
+				},
+				{
+					"slug": "initial_downloads",
+					"label": "Nivel Inicial: descargas",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "label",
+								"label": "Texto",
+								"type": "string"
+							},
+							{
+								"slug": "href",
+								"label": "Dirección",
+								"type": "string"
+							},
+							{
+								"slug": "kind",
+								"label": "Tipo",
+								"type": "select",
+								"validation": {
+									"options": [
+										"file",
+										"page"
+									]
+								}
+							}
+						],
+						"maxItems": 8
+					}
+				},
+				{
+					"slug": "primary_name",
+					"label": "Nivel Primario: nombre (pestaña y grupo del selector del formulario)",
+					"type": "string"
+				},
+				{
+					"slug": "primary_options",
+					"label": "Nivel Primario: salas, grados o años (opciones del formulario)",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "option",
+								"label": "Opción",
+								"type": "string"
+							}
+						],
+						"maxItems": 12
+					}
+				},
+				{
+					"slug": "primary_signup_docs",
+					"label": "Nivel Primario: documentos del primer grupo",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "item",
+								"label": "Documento",
+								"type": "string"
+							}
+						],
+						"maxItems": 15
+					}
+				},
+				{
+					"slug": "primary_signup_note",
+					"label": "Nivel Primario: nota del primer grupo",
+					"type": "text"
+				},
+				{
+					"slug": "primary_start_docs",
+					"label": "Nivel Primario: documentos del segundo grupo",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "item",
+								"label": "Documento",
+								"type": "string"
+							}
+						],
+						"maxItems": 15
+					}
+				},
+				{
+					"slug": "primary_start_note",
+					"label": "Nivel Primario: nota del segundo grupo",
+					"type": "text"
+				},
+				{
+					"slug": "primary_downloads",
+					"label": "Nivel Primario: descargas",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "label",
+								"label": "Texto",
+								"type": "string"
+							},
+							{
+								"slug": "href",
+								"label": "Dirección",
+								"type": "string"
+							},
+							{
+								"slug": "kind",
+								"label": "Tipo",
+								"type": "select",
+								"validation": {
+									"options": [
+										"file",
+										"page"
+									]
+								}
+							}
+						],
+						"maxItems": 8
+					}
+				},
+				{
+					"slug": "secondary_name",
+					"label": "Nivel Secundario: nombre (pestaña y grupo del selector del formulario)",
+					"type": "string"
+				},
+				{
+					"slug": "secondary_options",
+					"label": "Nivel Secundario: salas, grados o años (opciones del formulario)",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "option",
+								"label": "Opción",
+								"type": "string"
+							}
+						],
+						"maxItems": 12
+					}
+				},
+				{
+					"slug": "secondary_signup_docs",
+					"label": "Nivel Secundario: documentos del primer grupo",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "item",
+								"label": "Documento",
+								"type": "string"
+							}
+						],
+						"maxItems": 15
+					}
+				},
+				{
+					"slug": "secondary_signup_note",
+					"label": "Nivel Secundario: nota del primer grupo",
+					"type": "text"
+				},
+				{
+					"slug": "secondary_start_docs",
+					"label": "Nivel Secundario: documentos del segundo grupo",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "item",
+								"label": "Documento",
+								"type": "string"
+							}
+						],
+						"maxItems": 15
+					}
+				},
+				{
+					"slug": "secondary_start_note",
+					"label": "Nivel Secundario: nota del segundo grupo",
+					"type": "text"
+				},
+				{
+					"slug": "secondary_downloads",
+					"label": "Nivel Secundario: descargas",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "label",
+								"label": "Texto",
+								"type": "string"
+							},
+							{
+								"slug": "href",
+								"label": "Dirección",
+								"type": "string"
+							},
+							{
+								"slug": "kind",
+								"label": "Tipo",
+								"type": "select",
+								"validation": {
+									"options": [
+										"file",
+										"page"
+									]
+								}
+							}
+						],
+						"maxItems": 8
+					}
+				},
+				{
+					"slug": "related_label",
+					"label": "Cierre: texto antes de las páginas relacionadas (\"Más información:\")",
+					"type": "string"
+				},
+				{
+					"slug": "related",
+					"label": "Cierre: páginas relacionadas",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "label",
+								"label": "Texto",
+								"type": "string"
+							},
+							{
+								"slug": "href",
+								"label": "Dirección",
+								"type": "string"
+							}
+						],
+						"maxItems": 6
+					}
+				}
+			]
+		},
+		{
 			"slug": "site",
 			"label": "Datos del sitio",
 			"labelSingular": "Datos del sitio",
