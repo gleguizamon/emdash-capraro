@@ -94,17 +94,6 @@ export interface LandingExalumno {
   network_title?: string;
   network_text?: string;
   instagram_label?: string;
-  name_label?: string;
-  name_placeholder?: string;
-  year_label?: string;
-  year_placeholder?: string;
-  email_label?: string;
-  email_placeholder?: string;
-  occupation_label?: string;
-  occupation_placeholder?: string;
-  form_submit?: string;
-  form_required_note?: string;
-  form_pending_message?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;

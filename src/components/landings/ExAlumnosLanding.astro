@@ -4,15 +4,14 @@
 // and the `promociones` collection (one entry per year: class photo and graduates, published on purpose: they were
 // public on WordPress). Promotions are not translated: every locale reads the Spanish entries.
 // Sections: portada, I. Promociones (decade tabs; a promotion with data opens a native popover with photo and list,
-// no JavaScript), II. alumni network with form (no backend yet: PendingForm). The numerals are part of the design.
+// no JavaScript), II. alumni network (text and Instagram). The numerals are part of the design. The staging design had
+// a sign-up form here; it was dropped because capraro.edu.ar never had one (28/11/2026).
 import { getEmDashCollection } from "emdash";
 import { Image } from "emdash/ui";
 import Layout from "../../layouts/Layout.astro";
-import PendingForm from "../forms/PendingForm.astro";
 import Breadcrumbs from "../ui/Breadcrumbs.astro";
 import Button from "../ui/Button.astro";
 import Container from "../ui/Container.astro";
-import FormField from "../ui/FormField.astro";
 import Icon from "../ui/Icon.astro";
 import PhotoFrame from "../ui/PhotoFrame.astro";
 import Section from "../ui/Section.astro";
@@ -40,17 +39,6 @@ export interface ExAlumnosData {
 	network_title?: string;
 	network_text?: string;
 	instagram_label?: string;
-	name_label?: string;
-	name_placeholder?: string;
-	year_label?: string;
-	year_placeholder?: string;
-	email_label?: string;
-	email_placeholder?: string;
-	occupation_label?: string;
-	occupation_placeholder?: string;
-	form_submit?: string;
-	form_required_note?: string;
-	form_pending_message?: string;
 }
 
 interface Promocion {
@@ -91,11 +79,6 @@ const decades = (data.decades ?? [])
 
 const heroPhoto = hasImage(data.hero_photo) ? data.hero_photo : null;
 const prefix = data.detail_prefix ?? "";
-// First graduating class: the secondary level opened in 1980 (capraro.edu.ar/origenes) and the first promotion
-// published on capraro.edu.ar/exalumnos is 1984, so nobody graduated before it.
-const FIRST_YEAR = 1984;
-const thisYear = new Date().getFullYear();
-const yearOptions = Array.from({ length: thisYear - FIRST_YEAR + 1 }, (_, i) => String(thisYear - i));
 ---
 
 <Layout title={page.data.title} description={page.data.excerpt} content={{ collection: "pages", id: page.data.id, slug: page.data.slug }} wide>
@@ -203,7 +186,7 @@ const yearOptions = Array.from({ length: thisYear - FIRST_YEAR + 1 }, (_, i) => 
 
 	{/* II. Red de egresados */}
 	<Section tone="muted" id="red" aria-labelledby="red-t" class="scroll-mt-24">
-		<div class="grid gap-12 lg:grid-cols-[1fr_560px] lg:gap-24">
+		<div class="max-w-[700px]">
 			<div class="flex flex-col gap-6" data-reveal="fade-up">
 				<SectionTitle numeral="II." title={data.network_title ?? ""} id="red-t" />
 				{data.network_text && <p class="font-body text-[17px] leading-[1.6] text-gray-700">{data.network_text}</p>}
@@ -219,24 +202,6 @@ const yearOptions = Array.from({ length: thisYear - FIRST_YEAR + 1 }, (_, i) => 
 					</a>
 				)}
 			</div>
-
-			<PendingForm
-				message={data.form_pending_message}
-				aria-labelledby="red-t"
-				class="flex flex-col gap-5 rounded-brand border border-gray-200 bg-paper p-6 sm:p-10"
-				data-reveal="fade-up"
-			>
-				<FormField label={data.name_label ?? ""} name="nombre" required autocomplete="name" placeholder={data.name_placeholder} id="red-nombre" />
-				<div class="grid gap-5 sm:grid-cols-2">
-					<FormField label={data.year_label ?? ""} name="anio_egreso" type="select" required placeholder={data.year_placeholder} options={yearOptions} id="red-anio" />
-					<FormField label={data.email_label ?? ""} name="email" type="email" required autocomplete="email" placeholder={data.email_placeholder} id="red-email" />
-				</div>
-				<FormField label={data.occupation_label ?? ""} name="ocupacion" placeholder={data.occupation_placeholder} id="red-ocupacion" />
-				<div class="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
-					{data.form_submit && <Button type="submit" class="self-start">{data.form_submit}</Button>}
-					{data.form_required_note && <p class="font-body text-[13px] text-gray-600">{data.form_required_note}</p>}
-				</div>
-			</PendingForm>
 		</div>
 	</Section>
 </Layout>

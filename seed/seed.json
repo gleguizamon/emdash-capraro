@@ -2589,7 +2589,7 @@
 			"slug": "landing_exalumnos",
 			"label": "Landing: Ex alumnos",
 			"labelSingular": "Ex alumnos",
-			"description": "Textos, foto y enlaces de la landing Ex alumnos (/exalumnos). Una sola entrada, con el slug de su página (exalumnos), traducida a cada idioma. La foto y la lista de cada promoción están en la colección Promociones. El formulario todavía no envía nada. Un campo vacío no se muestra.",
+			"description": "Textos, foto y enlaces de la landing Ex alumnos (/exalumnos). Una sola entrada, con el slug de su página (exalumnos), traducida a cada idioma. La foto y la lista de cada promoción están en la colección Promociones. Un campo vacío no se muestra.",
 			"group": "Landings",
 			"supports": [
 				"drafts",
@@ -2698,61 +2698,6 @@
 					"slug": "instagram_label",
 					"label": "II. Red: texto del enlace a Instagram",
 					"type": "string"
-				},
-				{
-					"slug": "name_label",
-					"label": "II. Formulario: nombre, título",
-					"type": "string"
-				},
-				{
-					"slug": "name_placeholder",
-					"label": "II. Formulario: nombre, ejemplo",
-					"type": "string"
-				},
-				{
-					"slug": "year_label",
-					"label": "II. Formulario: año de egreso, título",
-					"type": "string"
-				},
-				{
-					"slug": "year_placeholder",
-					"label": "II. Formulario: año de egreso, texto antes de elegir",
-					"type": "string"
-				},
-				{
-					"slug": "email_label",
-					"label": "II. Formulario: email, título",
-					"type": "string"
-				},
-				{
-					"slug": "email_placeholder",
-					"label": "II. Formulario: email, ejemplo",
-					"type": "string"
-				},
-				{
-					"slug": "occupation_label",
-					"label": "II. Formulario: ocupación, título",
-					"type": "string"
-				},
-				{
-					"slug": "occupation_placeholder",
-					"label": "II. Formulario: ocupación, ejemplo",
-					"type": "string"
-				},
-				{
-					"slug": "form_submit",
-					"label": "II. Formulario: texto del botón",
-					"type": "string"
-				},
-				{
-					"slug": "form_required_note",
-					"label": "II. Formulario: nota de campos obligatorios",
-					"type": "string"
-				},
-				{
-					"slug": "form_pending_message",
-					"label": "II. Formulario: mensaje al enviar (mientras no haya envío en línea)",
-					"type": "text"
 				}
 			]
 		},
