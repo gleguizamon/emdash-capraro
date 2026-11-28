@@ -88,7 +88,7 @@
 			"slug": "landing_home",
 			"label": "Landing: Inicio",
 			"labelSingular": "Inicio",
-			"description": "Textos, fotos y enlaces de la página de inicio. Una sola entrada (home), traducida a cada idioma. Los enlaces internos se escriben con la dirección en español (/inscripciones): en inglés y alemán apuntan solos a la traducción.",
+			"description": "Textos, fotos y enlaces de la página de inicio. Una sola entrada, con el slug de su página (inicio), traducida a cada idioma. Los enlaces internos se escriben con la dirección en español (/inscripciones): en inglés y alemán apuntan solos a la traducción.",
 			"group": "Landings",
 			"supports": [
 				"drafts",
@@ -313,7 +313,7 @@
 			"slug": "landing_institucional",
 			"label": "Landing: Institucional",
 			"labelSingular": "Institucional",
-			"description": "Textos, fotos y enlaces de la landing Institucional (/institucional). Una sola entrada (institucional), traducida a cada idioma. Los enlaces internos se escriben con la dirección en español (/el-edificio): en inglés y alemán apuntan solos a la traducción. Un campo vacío no se muestra.",
+			"description": "Textos, fotos y enlaces de la landing Institucional (/institucional). Una sola entrada, con el slug de su página (institucional), traducida a cada idioma. Los enlaces internos se escriben con la dirección en español (/el-edificio): en inglés y alemán apuntan solos a la traducción. Un campo vacío no se muestra.",
 			"group": "Landings",
 			"supports": [
 				"drafts",
@@ -628,13 +628,13 @@
 					"type": "string"
 				}
 			],
-			"urlPattern": "/institucional"
+			"urlPattern": "/{slug}"
 		},
 		{
 			"slug": "landing_niveles",
 			"label": "Landing: Niveles",
 			"labelSingular": "Niveles",
-			"description": "Textos, fotos y enlaces de la landing Niveles (/niveles). Una sola entrada (niveles), traducida a cada idioma. Los enlaces internos se escriben con la dirección en español (/horarios-nivel-inicial): en inglés y alemán apuntan solos a la traducción. Un campo vacío no se muestra; un nivel sin nombre no aparece.",
+			"description": "Textos, fotos y enlaces de la landing Niveles (/niveles). Una sola entrada, con el slug de su página (niveles), traducida a cada idioma. Los enlaces internos se escriben con la dirección en español (/horarios-nivel-inicial): en inglés y alemán apuntan solos a la traducción. Un campo vacío no se muestra; un nivel sin nombre no aparece.",
 			"group": "Landings",
 			"supports": [
 				"drafts",
@@ -977,7 +977,7 @@
 					"type": "string"
 				}
 			],
-			"urlPattern": "/niveles"
+			"urlPattern": "/{slug}"
 		},
 		{
 			"slug": "landing_nivel",
@@ -1327,14 +1327,14 @@
 			"slug": "landing_idiomas",
 			"label": "Landing: Idiomas",
 			"labelSingular": "Idiomas",
-			"description": "Textos, fotos y enlaces de la landing Idiomas (/propuesta-pedagogica-idiomas). Una sola entrada (idiomas), traducida a cada idioma. El texto completo de la propuesta es el contenido de la página. Los enlaces internos se escriben con la dirección en español. Un campo vacío no se muestra.",
+			"description": "Textos, fotos y enlaces de la landing Idiomas (/propuesta-pedagogica-idiomas). Una sola entrada, con el slug de su página (propuesta-pedagogica-idiomas), traducida a cada idioma. El texto completo de la propuesta es el contenido de la página. Los enlaces internos se escriben con la dirección en español. Un campo vacío no se muestra.",
 			"group": "Landings",
 			"supports": [
 				"drafts",
 				"revisions"
 			],
 			"routable": false,
-			"urlPattern": "/propuesta-pedagogica-idiomas",
+			"urlPattern": "/{slug}",
 			"fields": [
 				{
 					"slug": "title",

@@ -7,14 +7,15 @@ import type { Locale } from "../i18n/ui";
 import type { ImageValue } from "./media";
 import { localizeHref } from "./links";
 
-/** template value of a page -> collection and slug of its landing data. `slug: null`: one entry per page,
- * with the slug of the Spanish page (the level landings share a design, each level has its own entry). */
-export const LANDINGS: Record<string, { collection: string; slug: string | null }> = {
-	home: { collection: "landing_home", slug: "home" },
-	institucional: { collection: "landing_institucional", slug: "institucional" },
-	niveles: { collection: "landing_niveles", slug: "niveles" },
-	nivel: { collection: "landing_nivel", slug: null },
-	idiomas: { collection: "landing_idiomas", slug: "idiomas" },
+/** template value of a page -> collection of its landing data. Every landing entry has the slug of the
+ * Spanish page it belongs to (inicio, institucional, propuesta-pedagogica-nivel-inicial...), in every locale:
+ * the code never hardcodes an entry slug, and renaming a page means renaming its landing entry too. */
+export const LANDINGS: Record<string, { collection: string }> = {
+	home: { collection: "landing_home" },
+	institucional: { collection: "landing_institucional" },
+	niveles: { collection: "landing_niveles" },
+	nivel: { collection: "landing_nivel" },
+	idiomas: { collection: "landing_idiomas" },
 };
 
 export type LandingKey = "home" | "institucional" | "niveles" | "nivel" | "idiomas";
@@ -23,12 +24,10 @@ export function landingKey(template: unknown): LandingKey | null {
 	return typeof template === "string" && template in LANDINGS ? (template as LandingKey) : null;
 }
 
-/** `pageSlug`: Spanish slug of the page, for the landings with one entry per page */
-export async function loadLanding<T>(key: LandingKey, locale: Locale, pageSlug?: string): Promise<T | null> {
-	const { collection, slug: fixed } = LANDINGS[key];
-	const slug = fixed ?? pageSlug;
-	if (!slug) return null;
-	const { entry, fallbackLocale } = await getEmDashEntry(collection, slug, { locale });
+/** `pageSlug`: slug of the Spanish version of the page, which is also the slug of its landing entry */
+export async function loadLanding<T>(key: LandingKey, locale: Locale, pageSlug: string | undefined): Promise<T | null> {
+	if (!pageSlug) return null;
+	const { entry, fallbackLocale } = await getEmDashEntry(LANDINGS[key].collection, pageSlug, { locale });
 	if (!entry || fallbackLocale) return null;
 	return entry.data as T;
 }
