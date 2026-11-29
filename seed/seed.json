@@ -86,7 +86,7 @@
 		},
 		{
 			"slug": "landing_home",
-			"label": "Landing: Inicio",
+			"label": "Inicio",
 			"labelSingular": "Inicio",
 			"description": "Textos, fotos y enlaces de la página de inicio. Una sola entrada, con el slug de su página (inicio), traducida a cada idioma. Los enlaces internos se escriben con la dirección en español (/inscripciones): en inglés y alemán apuntan solos a la traducción.",
 			"group": "Landings",
@@ -311,7 +311,7 @@
 		},
 		{
 			"slug": "landing_institucional",
-			"label": "Landing: Institucional",
+			"label": "Institucional",
 			"labelSingular": "Institucional",
 			"description": "Textos, fotos y enlaces de la landing Institucional (/institucional). Una sola entrada, con el slug de su página (institucional), traducida a cada idioma. Los enlaces internos se escriben con la dirección en español (/el-edificio): en inglés y alemán apuntan solos a la traducción. Un campo vacío no se muestra.",
 			"group": "Landings",
@@ -632,7 +632,7 @@
 		},
 		{
 			"slug": "landing_niveles",
-			"label": "Landing: Niveles",
+			"label": "Niveles",
 			"labelSingular": "Niveles",
 			"description": "Textos, fotos y enlaces de la landing Niveles (/niveles). Una sola entrada, con el slug de su página (niveles), traducida a cada idioma. Los enlaces internos se escriben con la dirección en español (/horarios-nivel-inicial): en inglés y alemán apuntan solos a la traducción. Un campo vacío no se muestra; un nivel sin nombre no aparece.",
 			"group": "Landings",
@@ -981,7 +981,7 @@
 		},
 		{
 			"slug": "landing_nivel",
-			"label": "Landing: Nivel",
+			"label": "Nivel",
 			"labelSingular": "Nivel",
 			"description": "Textos, fotos y enlaces de las landings de cada nivel. Una entrada por nivel, con el mismo slug que su página (propuesta-pedagogica-nivel-inicial, -primario, -secundario), traducida a cada idioma. El texto completo de la propuesta es el contenido de la página. Los enlaces internos se escriben con la dirección en español. Un campo vacío no se muestra.",
 			"group": "Landings",
@@ -1325,7 +1325,7 @@
 		},
 		{
 			"slug": "landing_idiomas",
-			"label": "Landing: Idiomas",
+			"label": "Idiomas",
 			"labelSingular": "Idiomas",
 			"description": "Textos, fotos y enlaces de la landing Idiomas (/propuesta-pedagogica-idiomas). Una sola entrada, con el slug de su página (propuesta-pedagogica-idiomas), traducida a cada idioma. El texto completo de la propuesta es el contenido de la página. Los enlaces internos se escriben con la dirección en español. Un campo vacío no se muestra.",
 			"group": "Landings",
@@ -1615,7 +1615,7 @@
 		},
 		{
 			"slug": "landing_asociacion",
-			"label": "Landing: La Asociación",
+			"label": "La Asociación",
 			"labelSingular": "La Asociación",
 			"description": "Textos y enlaces de la landing La Asociación (/la-asociacion). Una sola entrada, con el slug de su página (la-asociacion), traducida a cada idioma. Los enlaces internos se escriben con la dirección en español (/coro): en inglés y alemán apuntan solos a la traducción. Un campo vacío no se muestra.",
 			"group": "Landings",
@@ -1781,7 +1781,7 @@
 		},
 		{
 			"slug": "landing_expo_uni",
-			"label": "Landing: Expo Uni",
+			"label": "Expo Uni",
 			"labelSingular": "Expo Uni",
 			"description": "Textos, foto y enlaces de la landing Expo Uni (/expo-uni). Una sola entrada, con el slug de su página (expo-uni), traducida a cada idioma. El texto completo (fundamentación y programa) es el contenido de la página. Los enlaces internos se escriben con la dirección en español (/expo-uni-2015): en inglés y alemán apuntan solos a la traducción. Un campo vacío no se muestra.",
 			"group": "Landings",
@@ -1962,7 +1962,7 @@
 		},
 		{
 			"slug": "landing_inscripciones",
-			"label": "Landing: Inscripciones",
+			"label": "Inscripciones",
 			"labelSingular": "Inscripciones",
 			"description": "Textos y enlaces de la landing Inscripciones (/inscripciones). Una sola entrada, con el slug de su página (inscripciones), traducida a cada idioma. Los tres niveles tienen su grupo de campos (initial_*, primary_*, secondary_*): las listas de EmDash no se anidan. Tipo de descarga: file (archivo para descargar) o page (página). Las etiquetas de los campos del formulario son textos fijos del código. Los enlaces internos se escriben con la dirección en español (/admisiones): en inglés y alemán apuntan solos a la traducción. Un campo vacío no se muestra.",
 			"group": "Landings",
@@ -2386,7 +2386,7 @@
 		},
 		{
 			"slug": "landing_contacto",
-			"label": "Landing: Contacto",
+			"label": "Contacto",
 			"labelSingular": "Contacto",
 			"description": "Textos y datos de la landing Contacto (/contacto). Una sola entrada, con el slug de su página (contacto), traducida a cada idioma. Los mails del colegio no se publican: el formulario va a una dirección privada cuando tenga envío. El mapa es un enlace a Google Maps y OpenStreetMap, sin cargar nada de terceros. Un campo vacío no se muestra.",
 			"group": "Landings",
@@ -2587,7 +2587,7 @@
 		},
 		{
 			"slug": "landing_exalumnos",
-			"label": "Landing: Ex alumnos",
+			"label": "Ex alumnos",
 			"labelSingular": "Ex alumnos",
 			"description": "Textos, foto y enlaces de la landing Ex alumnos (/exalumnos). Una sola entrada, con el slug de su página (exalumnos), traducida a cada idioma. La foto y la lista de cada promoción están en la colección Promociones. Un campo vacío no se muestra.",
 			"group": "Landings",
@@ -2696,7 +2696,6 @@
 			"label": "Promociones",
 			"labelSingular": "Promoción",
 			"description": "Una entrada por promoción del secundario, con el año como slug (2019): foto y egresados (uno por línea, APELLIDO, Nombre). Se muestran en la landing Ex alumnos cuando el año figura en sus décadas. No se traducen: todos los idiomas usan la versión en español.",
-			"group": "Landings",
 			"supports": [
 				"drafts",
 				"revisions"
