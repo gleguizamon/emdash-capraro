@@ -54,9 +54,10 @@ export interface ContactoData {
 interface Props {
 	page: LoadedPage;
 	data: ContactoData;
+	edit: LoadedPage["edit"];
 }
 
-const { page, data } = Astro.props;
+const { page, data, edit } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const crumbs = [
 	{ label: t(locale, "crumbs.home"), href: getRelativeLocaleUrl(locale, "/").replace(/(.)\/$/, "$1") },
@@ -79,16 +80,16 @@ const icon = "absolute top-[21px] left-0 text-accent-ink";
 		<div class="grid gap-12 lg:grid-cols-2 lg:gap-16 xl:grid-cols-[minmax(0,1fr)_640px] xl:gap-20">
 			<div class="flex flex-col gap-8 sm:gap-10">
 				<Breadcrumbs items={crumbs} />
-				<h1 class="font-display text-[clamp(3.5rem,2.4rem+4.9vw,6rem)] leading-none font-semibold tracking-[-0.023em] text-gray-950" data-hero-in>
+				<h1 class="font-display text-[clamp(3.5rem,2.4rem+4.9vw,6rem)] leading-none font-semibold tracking-[-0.023em] text-gray-950" data-hero-in {...(data.headline ? edit.headline : page.edit.title)}>
 					{data.headline ?? page.data.title}
 				</h1>
-				{data.lead && <p class="max-w-[560px] font-body text-lead text-gray-700" data-hero-in style="--i: 1">{data.lead}</p>}
+				{data.lead && <p class="max-w-[560px] font-body text-lead text-gray-700" data-hero-in style="--i: 1" {...edit.lead}>{data.lead}</p>}
 
 				<dl class="border-b border-gray-950" data-reveal-stagger>
 					{lines.length > 0 && (
 						<div class={row}>
-							<dt class={dt}><Icon name="map-pin" size={22} class={icon} />{data.address_label}</dt>
-							<dd class={value}>
+							<dt class={dt}><Icon name="map-pin" size={22} class={icon} /><span {...edit.address_label}>{data.address_label}</span></dt>
+							<dd class={value} {...edit.address_lines}>
 								{lines.map((line, j) => (
 									<>
 										{j > 0 && <br />}
@@ -100,8 +101,8 @@ const icon = "absolute top-[21px] left-0 text-accent-ink";
 					)}
 					{phones.length > 0 && (
 						<div class={row}>
-							<dt class={dt}><Icon name="phone" size={22} class={icon} />{data.phone_label}</dt>
-							<dd class={value}>
+							<dt class={dt}><Icon name="phone" size={22} class={icon} /><span {...edit.phone_label}>{data.phone_label}</span></dt>
+							<dd class={value} {...edit.phones}>
 								{phones.map((n, j) => (
 									<>
 										{j > 0 && " / "}
@@ -113,15 +114,15 @@ const icon = "absolute top-[21px] left-0 text-accent-ink";
 					)}
 					{data.hours && (
 						<div class={row}>
-							<dt class={dt}><Icon name="clock" size={22} class={icon} />{data.hours_label}</dt>
-							<dd class={value}>{data.hours}</dd>
+							<dt class={dt}><Icon name="clock" size={22} class={icon} /><span {...edit.hours_label}>{data.hours_label}</span></dt>
+							<dd class={value} {...edit.hours}>{data.hours}</dd>
 						</div>
 					)}
 				</dl>
 			</div>
 
 			<div class="self-start rounded-brand bg-gray-100 p-5 sm:p-10 lg:p-12" data-reveal>
-				{data.form_title && <h2 id="mensaje-t" class="mb-6 font-serif text-[30px] leading-tight text-gray-950">{data.form_title}</h2>}
+				{data.form_title && <h2 id="mensaje-t" class="mb-6 font-serif text-[30px] leading-tight text-gray-950" {...edit.form_title}>{data.form_title}</h2>}
 				<PendingForm
 					message={data.form_pending_message}
 					aria-labelledby={data.form_title ? "mensaje-t" : undefined}
@@ -148,7 +149,7 @@ const icon = "absolute top-[21px] left-0 text-accent-ink";
 
 					{hasCv && (
 						<div class="flex flex-col gap-2" data-cv-field>
-							<label for="campo-cv" class="font-body text-sm font-semibold text-gray-950">{data.cv_label}</label>
+							<label for="campo-cv" class="font-body text-sm font-semibold text-gray-950" {...edit.cv_label}>{data.cv_label}</label>
 							<div
 								data-file-zone
 								class="relative flex min-h-[58px] items-center justify-center gap-3 rounded-brand border border-gray-400 bg-white px-4 py-4 text-center transition-colors hover:border-gray-950 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent-ink"
@@ -165,11 +166,11 @@ const icon = "absolute top-[21px] left-0 text-accent-ink";
 									class="absolute inset-0 h-full w-full cursor-pointer opacity-0"
 								/>
 							</div>
-							{data.cv_hint && <p id="campo-cv-ayuda" class="font-body text-[13px] text-gray-700">{data.cv_hint}</p>}
+							{data.cv_hint && <p id="campo-cv-ayuda" class="font-body text-[13px] text-gray-700" {...edit.cv_hint}>{data.cv_hint}</p>}
 						</div>
 					)}
 
-					{data.form_submit && <Button type="submit" class="self-stretch sm:self-start">{data.form_submit}</Button>}
+					{data.form_submit && <Button type="submit" class="self-stretch sm:self-start"><span {...edit.form_submit}>{data.form_submit}</span></Button>}
 				</PendingForm>
 			</div>
 		</div>
@@ -177,7 +178,7 @@ const icon = "absolute top-[21px] left-0 text-accent-ink";
 
 	{/* Cómo llegar: photo band with links to the map services (no embed on load) */}
 	{mapPhoto && data.map_google_url && (
-		<section aria-label={t(locale, "map.section")} class="h-[340px] sm:h-[420px]">
+		<section aria-label={t(locale, "map.section")} class="h-[340px] sm:h-[420px]" {...edit.map_photo}>
 			<PhotoFrame image={mapPhoto} fill frame="square" parallax sizes="100vw" imgClass="grayscale">
 				<div aria-hidden="true" class="absolute inset-0 bg-gray-950/60"></div>
 				<div class="absolute inset-0 flex flex-col items-center justify-center gap-3 px-5 text-center">
@@ -189,13 +190,13 @@ const icon = "absolute top-[21px] left-0 text-accent-ink";
 						data-reveal
 					>
 						<Icon name="map-pin" size={22} class="text-accent-ink" />
-						<span class="group-hover:underline">{data.map_label}</span>
+						<span class="group-hover:underline" {...edit.map_label}>{data.map_label}</span>
 						<span class="sr-only"> {t(locale, "link.newTabMaps")}</span>
 						<Icon name="arrow-up-right" size={16} class="text-gray-700" />
 					</a>
 					{data.map_osm_url && data.map_osm_label && (
 						<a href={data.map_osm_url} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-6 items-center font-body text-[13px] text-gray-200 underline hover:text-white focus-visible:outline-white">
-							{data.map_osm_label}<span class="sr-only"> {t(locale, "link.newTab")}</span>
+							<span {...edit.map_osm_label}>{data.map_osm_label}</span><span class="sr-only"> {t(locale, "link.newTab")}</span>
 						</a>
 					)}
 				</div>
