@@ -1,5 +1,5 @@
 // Data of the site chrome (header and footer), read from EmDash in the locale of the page:
-// - the `site` entry "global" (logo, address, phones, header button), translated like a page; a locale
+// - the `site` entry "global" (address, phones, header button), translated like a page; a locale
 //   without its own translation shows the Spanish one (chrome data is not indexable content, so a fallback
 //   is fine here, unlike pages);
 // - the menus "principal-izquierda", "principal-derecha", "barra-superior" and "pie" (footer columns:
@@ -8,7 +8,6 @@
 import { getEmDashEntry, getEmDashReferences, getMenu, getSiteSettings } from "emdash";
 import type { MenuItem } from "emdash";
 import { DEFAULT_LOCALE, type Locale } from "../i18n/ui";
-import type { ImageValue } from "./media";
 
 const SITE_SLUG = "global";
 
@@ -24,8 +23,6 @@ const SOCIAL_PROFILES = [
 export const MENU_NAMES = ["principal-izquierda", "principal-derecha", "barra-superior", "pie"] as const;
 
 export interface SiteData {
-	logo_mark?: ImageValue;
-	logo_on_dark?: ImageValue;
 	cta_label?: string;
 	announcement?: string;
 	announcement_href?: string;
@@ -37,16 +34,6 @@ export interface SiteData {
 	email?: string;
 	hours?: string;
 	footer_note?: string;
-	not_found_title?: string;
-	not_found_eyebrow?: string;
-	not_found_heading?: string;
-	not_found_text?: string;
-	not_found_translations?: { lang?: string; text?: string }[];
-	not_found_primary_label?: string;
-	not_found_primary_href?: string;
-	not_found_secondary_label?: string;
-	not_found_secondary_href?: string;
-	not_found_links_label?: string;
 }
 
 export interface SiteChrome {

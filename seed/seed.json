@@ -2694,18 +2694,6 @@
 					"required": true
 				},
 				{
-					"slug": "logo_mark",
-					"label": "Escudo (header)",
-					"type": "image",
-					"translatable": false
-				},
-				{
-					"slug": "logo_on_dark",
-					"label": "Logo sobre fondo oscuro (pie)",
-					"type": "image",
-					"translatable": false
-				},
-				{
 					"slug": "cta_label",
 					"label": "Botón del header: texto (Inscripciones)",
 					"type": "string"
@@ -2782,71 +2770,6 @@
 					"slug": "footer_note",
 					"label": "Texto del pie",
 					"type": "text"
-				},
-				{
-					"slug": "not_found_title",
-					"label": "Página no encontrada (404): título de la pestaña",
-					"type": "string"
-				},
-				{
-					"slug": "not_found_eyebrow",
-					"label": "404: antetítulo",
-					"type": "string"
-				},
-				{
-					"slug": "not_found_heading",
-					"label": "404: título",
-					"type": "string"
-				},
-				{
-					"slug": "not_found_text",
-					"label": "404: texto",
-					"type": "text"
-				},
-				{
-					"slug": "not_found_translations",
-					"label": "404: el aviso en otros idiomas",
-					"type": "repeater",
-					"validation": {
-						"subFields": [
-							{
-								"slug": "lang",
-								"label": "Idioma (de, en, es)",
-								"type": "string"
-							},
-							{
-								"slug": "text",
-								"label": "Texto",
-								"type": "string"
-							}
-						],
-						"maxItems": 3
-					}
-				},
-				{
-					"slug": "not_found_primary_label",
-					"label": "404: botón principal, texto",
-					"type": "string"
-				},
-				{
-					"slug": "not_found_primary_href",
-					"label": "404: botón principal, dirección (ruta en español, ej. /)",
-					"type": "string"
-				},
-				{
-					"slug": "not_found_secondary_label",
-					"label": "404: botón secundario, texto",
-					"type": "string"
-				},
-				{
-					"slug": "not_found_secondary_href",
-					"label": "404: botón secundario, dirección (ruta en español, ej. /contacto)",
-					"type": "string"
-				},
-				{
-					"slug": "not_found_links_label",
-					"label": "404: nombre de la lista de secciones (lectores de pantalla); los enlaces salen del menú izquierdo y del botón del header",
-					"type": "string"
 				}
 			]
 		}
