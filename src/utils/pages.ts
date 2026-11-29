@@ -40,12 +40,12 @@ async function spanishSlug(page: LoadedPage, locale: Locale): Promise<string | u
 /** What a loaded page renders: its landing design (with the landing data) or the generic page */
 export type PageView =
 	| { kind: "generic"; page: LoadedPage }
-	| { kind: "landing"; key: LandingKey; page: LoadedPage; data: Record<string, unknown> };
+	| { kind: "landing"; key: LandingKey; page: LoadedPage; data: Record<string, unknown>; edit: LoadedPage["edit"] };
 
 /** null when the page is a landing whose data is missing in `locale` (the route answers 404) */
 export async function resolveView(page: LoadedPage, locale: Locale): Promise<PageView | null> {
 	const key = landingKey((page.data as { template?: unknown }).template);
 	if (!key) return { kind: "generic", page };
-	const data = await loadLanding<Record<string, unknown>>(key, locale, await spanishSlug(page, locale));
-	return data ? { kind: "landing", key, page, data } : null;
+	const landing = await loadLanding<Record<string, unknown>>(key, locale, await spanishSlug(page, locale));
+	return landing ? { kind: "landing", key, page, ...landing } : null;
 }

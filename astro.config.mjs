@@ -54,6 +54,9 @@ export default defineConfig({
 		emdash({
 			database: d1({ binding: "DB", session: "auto", coalesce: true }),
 			storage: r2({ binding: "MEDIA" }),
+			// Public pages are shared through Workers Cache, editors included: the toolbar comes from a client script
+			// and the edit view loads from an ?_edit URL that is never cached.
+			toolbar: "client",
 		}),
 	],
 	vite: {
