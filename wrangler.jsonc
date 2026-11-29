@@ -28,8 +28,11 @@
 	//                          for the preview). A secret and not a var so `astro dev` keeps localhost. It also sets
 	//                          the passkey rpId: passkeys made on workers.dev stop working once the site moves to
 	//                          capraro.edu.ar (see TODO(launch) in astro.config.mjs).
-	//                          `pnpm deploy` also passes it to `astro build`: EmDash only lets Astro optimize media from
-	//                          origins known at build time, so without it every image ships as the original file.
+	//                          The build needs it too: EmDash only lets Astro optimize media from origins known at build
+	//                          time, so without it every image ships as the original file. Workers Builds (deploys on
+	//                          every push to `develop`) reads it from Settings > Builds > Build variables, and
+	//                          `pnpm run deploy` (manual deploy) passes it itself. Keep the secret and the build
+	//                          variable equal, without a trailing slash.
 	"d1_databases": [
 		{
 			"binding": "DB",
