@@ -2419,53 +2419,13 @@
 					"type": "string"
 				},
 				{
-					"slug": "address_lines",
-					"label": "Dirección: líneas",
-					"type": "repeater",
-					"validation": {
-						"subFields": [
-							{
-								"slug": "line",
-								"label": "Línea",
-								"type": "string"
-							}
-						],
-						"maxItems": 4
-					}
-				},
-				{
 					"slug": "phone_label",
 					"label": "Teléfono: título",
 					"type": "string"
 				},
 				{
-					"slug": "phones",
-					"label": "Teléfono: números",
-					"type": "repeater",
-					"validation": {
-						"subFields": [
-							{
-								"slug": "display",
-								"label": "Como se muestra",
-								"type": "string"
-							},
-							{
-								"slug": "tel",
-								"label": "Número para llamar, con código de país (+542944432809)",
-								"type": "string"
-							}
-						],
-						"maxItems": 4
-					}
-				},
-				{
 					"slug": "hours_label",
 					"label": "Horario: título",
-					"type": "string"
-				},
-				{
-					"slug": "hours",
-					"label": "Horario",
 					"type": "string"
 				},
 				{
@@ -2569,18 +2529,8 @@
 					"type": "string"
 				},
 				{
-					"slug": "map_google_url",
-					"label": "Cómo llegar: dirección en Google Maps",
-					"type": "string"
-				},
-				{
 					"slug": "map_osm_label",
 					"label": "Cómo llegar: texto del enlace a OpenStreetMap",
-					"type": "string"
-				},
-				{
-					"slug": "map_osm_url",
-					"label": "Cómo llegar: dirección en OpenStreetMap",
 					"type": "string"
 				}
 			]
@@ -2744,155 +2694,46 @@
 					"required": true
 				},
 				{
-					"slug": "logo_mark",
-					"label": "Escudo (header)",
-					"type": "image",
-					"translatable": false
-				},
-				{
-					"slug": "logo_on_dark",
-					"label": "Logo sobre fondo oscuro (pie)",
-					"type": "image",
-					"translatable": false
-				},
-				{
-					"slug": "cta_label",
-					"label": "Botón del header: texto (Inscripciones)",
-					"type": "string"
-				},
-				{
-					"slug": "cta_page",
-					"label": "Botón del header: página",
-					"type": "reference",
-					"translatable": false,
-					"validation": {
-						"targetCollection": "pages"
-					}
-				},
-				{
-					"slug": "announcement",
-					"label": "Aviso superior (ej. 120 años)",
-					"type": "string"
-				},
-				{
-					"slug": "announcement_href",
-					"label": "Aviso: dirección",
-					"type": "string"
-				},
-				{
 					"slug": "address",
 					"label": "Dirección (una línea por renglón)",
 					"type": "text"
 				},
 				{
-					"slug": "phone",
-					"label": "Teléfono",
+					"slug": "phones",
+					"label": "Teléfonos",
+					"type": "repeater",
+					"translatable": false,
+					"validation": {
+						"subFields": [
+							{
+								"slug": "display",
+								"label": "Como se muestra",
+								"type": "string"
+							},
+							{
+								"slug": "tel",
+								"label": "Número para llamar, con código de país (+542944432809)",
+								"type": "string"
+							}
+						],
+						"maxItems": 4
+					}
+				},
+				{
+					"slug": "map_google_url",
+					"label": "Mapa: enlace de Google Maps",
 					"type": "string",
 					"translatable": false
 				},
 				{
-					"slug": "phone_tel",
-					"label": "Teléfono para llamar (+54...)",
-					"type": "string",
-					"translatable": false
-				},
-				{
-					"slug": "email",
-					"label": "Mail público",
+					"slug": "map_osm_url",
+					"label": "Mapa: enlace de OpenStreetMap",
 					"type": "string",
 					"translatable": false
 				},
 				{
 					"slug": "hours",
 					"label": "Horario de atención",
-					"type": "string"
-				},
-				{
-					"slug": "instagram_url",
-					"label": "Instagram",
-					"type": "url",
-					"translatable": false
-				},
-				{
-					"slug": "facebook_url",
-					"label": "Facebook",
-					"type": "url",
-					"translatable": false
-				},
-				{
-					"slug": "youtube_url",
-					"label": "YouTube",
-					"type": "url",
-					"translatable": false
-				},
-				{
-					"slug": "footer_note",
-					"label": "Texto del pie",
-					"type": "text"
-				},
-				{
-					"slug": "not_found_title",
-					"label": "Página no encontrada (404): título de la pestaña",
-					"type": "string"
-				},
-				{
-					"slug": "not_found_eyebrow",
-					"label": "404: antetítulo",
-					"type": "string"
-				},
-				{
-					"slug": "not_found_heading",
-					"label": "404: título",
-					"type": "string"
-				},
-				{
-					"slug": "not_found_text",
-					"label": "404: texto",
-					"type": "text"
-				},
-				{
-					"slug": "not_found_translations",
-					"label": "404: el aviso en otros idiomas",
-					"type": "repeater",
-					"validation": {
-						"subFields": [
-							{
-								"slug": "lang",
-								"label": "Idioma (de, en, es)",
-								"type": "string"
-							},
-							{
-								"slug": "text",
-								"label": "Texto",
-								"type": "string"
-							}
-						],
-						"maxItems": 3
-					}
-				},
-				{
-					"slug": "not_found_primary_label",
-					"label": "404: botón principal, texto",
-					"type": "string"
-				},
-				{
-					"slug": "not_found_primary_href",
-					"label": "404: botón principal, dirección (ruta en español, ej. /)",
-					"type": "string"
-				},
-				{
-					"slug": "not_found_secondary_label",
-					"label": "404: botón secundario, texto",
-					"type": "string"
-				},
-				{
-					"slug": "not_found_secondary_href",
-					"label": "404: botón secundario, dirección (ruta en español, ej. /contacto)",
-					"type": "string"
-				},
-				{
-					"slug": "not_found_links_label",
-					"label": "404: nombre de la lista de secciones (lectores de pantalla); los enlaces salen del menú izquierdo y del botón del header",
 					"type": "string"
 				}
 			]

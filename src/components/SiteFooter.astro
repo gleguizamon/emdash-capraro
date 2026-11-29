@@ -3,7 +3,7 @@
 // logo + address on the left, up to three link columns, and a bottom bar.
 // Logo, address, phones and the footer note come from the site data; the columns from the "pie" menu
 // (top-level items are the column titles, their children the links). See src/utils/site.ts.
-import { Image } from "emdash/ui";
+import shield from "../assets/escudo.webp";
 import { t, type Locale } from "../i18n/ui";
 import type { SiteChrome } from "../utils/site";
 
@@ -14,14 +14,10 @@ interface Props {
 }
 
 const { locale, chrome, homeHref } = Astro.props;
-const { siteName, tagline, data, menus } = chrome;
+const { siteName, tagline, data, menus, social } = chrome;
 const addressLines = (data.address ?? "").split("\n").map((l) => l.trim()).filter(Boolean);
 
-// The phone field may hold several numbers separated by "/": one link each.
-// The second number shares the area code of the first: "(0054-294) 4432809 / 4424076".
-const phones = (data.phone ?? "").split("/").map((p) => p.trim()).filter(Boolean);
-const areaCode = phones[0]?.match(/^\([^)]*\)/)?.[0] ?? "";
-const telHref = (phone: string) => `tel:${(phone.startsWith("(") ? phone : `${areaCode}${phone}`).replace(/[^\d+]/g, "")}`;
+const phones = (data.phones ?? []).filter((p) => p.display);
 
 const columns = menus.footer.slice(0, 3).filter((column) => column.children.length > 0);
 const isExternal = (href: string) => /^https?:/.test(href);
@@ -33,11 +29,9 @@ const linkClass =
 	<div class="mx-auto flex max-w-footer flex-col gap-12 sm:gap-16">
 		<div class="flex flex-col gap-10 xl:flex-row xl:gap-16">
 			<div class="flex flex-col gap-6 xl:flex-1">
-				{/* Same lockup as the header: the shield (logo_mark) and the name and tagline set in Figtree, light on dark */}
+				{/* Same lockup as the header: the shield (src/assets) and the name and tagline set in Figtree, light on dark */}
 				<a href={homeHref} class="flex w-fit items-center gap-3 no-underline sm:gap-3.5">
-					{data.logo_mark && (
-						<Image image={data.logo_mark} alt="" height={56} width={56} placeholder={false} class="h-12 w-auto shrink-0 sm:h-14" />
-					)}
+					<img src={shield.src} alt="" width={shield.width} height={shield.height} loading="lazy" class="h-12 w-auto shrink-0 sm:h-14" />
 					<span class="flex flex-col">
 						<span class="font-display text-[16px] font-bold uppercase leading-[1.15] tracking-[0.02em] text-paper sm:text-[22px]">{siteName}</span>{" "}
 						{tagline && <span class="font-body text-[8px] font-semibold uppercase tracking-[0.24em] text-gray-400 sm:text-[10px]">{tagline}</span>}
@@ -52,15 +46,23 @@ const linkClass =
 							{phones.map((phone, i) => (
 								<>
 									{i > 0 && " / "}
-									<a class="underline-offset-4 hover:text-paper hover:underline focus-visible:outline-accent" href={telHref(phone)}>{phone}</a>
+									{phone.tel ? <a class="underline-offset-4 hover:text-paper hover:underline focus-visible:outline-accent" href={`tel:${phone.tel}`}>{phone.display}</a> : phone.display}
 								</>
 							))}
 						</div>
 					)}
-					{data.email && (
-						<div><a class="underline-offset-4 hover:text-paper hover:underline focus-visible:outline-accent" href={`mailto:${data.email}`}>{data.email}</a></div>
-					)}
 				</address>
+				{social.length > 0 && (
+					<ul class="flex flex-wrap gap-x-5 gap-y-2">
+						{social.map((profile) => (
+							<li>
+								<a class={`inline-flex min-h-6 items-center ${linkClass}`} href={profile.href} target="_blank" rel="noopener noreferrer">
+									{profile.label}<span class="sr-only"> {t(locale, "link.newTab")}</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				)}
 			</div>
 			<div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 xl:flex xl:gap-16">
 				{columns.map((column) => (
@@ -81,7 +83,6 @@ const linkClass =
 		</div>
 		<div class="flex flex-col gap-2 border-t border-gray-700 pt-6 text-[13px] text-gray-400 sm:flex-row sm:justify-between">
 			<p>© {new Date().getFullYear()} {siteName}. {t(locale, "footer.rights")}</p>
-			{data.footer_note && <p>{data.footer_note}</p>}
 		</div>
 	</div>
 </footer>

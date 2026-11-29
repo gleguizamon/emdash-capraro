@@ -39,7 +39,7 @@ const { view } = Astro.props;
 ) : view.key === "inscripciones" ? (
 	<InscripcionesLanding page={view.page} data={view.data as InscripcionesData} />
 ) : view.key === "contacto" ? (
-	<ContactoLanding page={view.page} data={view.data as ContactoData} edit={view.edit} />
+	<ContactoLanding page={view.page} data={view.data as ContactoData} />
 ) : view.key === "exalumnos" ? (
 	<ExAlumnosLanding page={view.page} data={view.data as ExAlumnosData} />
 ) : null}

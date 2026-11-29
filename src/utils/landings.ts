@@ -30,12 +30,11 @@ export function landingKey(template: unknown): LandingKey | null {
 }
 
 /** `pageSlug`: slug of the Spanish version of the page, which is also the slug of its landing entry */
-export async function loadLanding<T>(key: LandingKey, locale: Locale, pageSlug: string | undefined) {
+export async function loadLanding<T>(key: LandingKey, locale: Locale, pageSlug: string | undefined): Promise<T | null> {
 	if (!pageSlug) return null;
 	const { entry, fallbackLocale } = await getEmDashEntry(LANDINGS[key].collection, pageSlug, { locale });
 	if (!entry || fallbackLocale) return null;
-	// `edit`: visual editing annotations of the landing entry ({...edit.lead}); they render nothing outside edit mode
-	return { data: entry.data as T, edit: entry.edit };
+	return entry.data as T;
 }
 
 /** File field value (video, PDF) -> public URL */

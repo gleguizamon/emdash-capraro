@@ -8,7 +8,7 @@
 //   (no JS: Esc and the close button dismiss it, focus handling and aria-expanded come from the browser).
 // Every text and link comes from EmDash (site data and menus, see src/utils/site.ts); only the screen reader
 // and button labels are in src/i18n/ui.ts.
-import { Image } from "emdash/ui";
+import shield from "../assets/escudo.webp";
 import type { MenuItem } from "emdash";
 import { t, type Locale } from "../i18n/ui";
 import { isCurrent, type SiteChrome } from "../utils/site";
@@ -82,9 +82,7 @@ const linkClass =
 		</ul>
 
 		<a href={homeHref} class="flex min-w-0 items-center gap-2.5 no-underline sm:gap-3 lg:justify-center">
-			{data.logo_mark && (
-				<Image image={data.logo_mark} alt="" height={56} width={56} priority placeholder={false} class="h-10 w-auto shrink-0 sm:h-14 lg:h-11 xl:h-14" />
-			)}
+			<img src={shield.src} alt="" width={shield.width} height={shield.height} fetchpriority="high" class="h-10 w-auto shrink-0 sm:h-14 lg:h-11 xl:h-14" />
 			<span class="flex flex-col">
 				<span class="font-display text-[13px] font-bold uppercase leading-[1.15] tracking-[0.02em] text-gray-950 min-[420px]:text-[16px] sm:text-[22px] lg:text-[15px] xl:text-[22px]">{siteName}</span>{" "}
 				{tagline && <span class="font-body text-[7px] font-semibold uppercase tracking-[0.2em] text-gray-600 min-[420px]:text-[8px] min-[420px]:tracking-[0.24em] sm:text-[10px] lg:whitespace-nowrap lg:text-[7px] lg:tracking-[0.2em] xl:text-[10px] xl:tracking-[0.24em]">{tagline}</span>}

@@ -1,6 +1,6 @@
 ---
-// Not found page, ported from the Sanity frontend (staging /example). Texts: Datos del sitio > global, the 404
-// fields (a locale without its own entry shows the Spanish one). Quick exits: the top-level items of the left
+// Not found page, ported from the Sanity frontend (staging /example). Its texts are fixed here, not editable in the
+// admin: Spanish in every locale, with the title also in German and English. Quick exits: the top-level items of the left
 // header menu (principal-izquierda) and the header button, in the page locale.
 import Layout from "../layouts/Layout.astro";
 import { toLocale } from "../i18n/ui";
@@ -11,19 +11,18 @@ const locale = toLocale(Astro.currentLocale);
 Astro.response.status = 404;
 
 const chrome = await getSiteChrome(locale);
-const copy = chrome.data;
-const [primaryHref, secondaryHref] = await Promise.all([
-	copy.not_found_primary_href ? localizeHref(copy.not_found_primary_href, locale) : undefined,
-	copy.not_found_secondary_href ? localizeHref(copy.not_found_secondary_href, locale) : undefined,
-]);
-const translations = (copy.not_found_translations ?? []).filter((t) => t.text);
+const [primaryHref, secondaryHref] = await Promise.all([localizeHref("/", locale), localizeHref("/contacto", locale)]);
+const translations = [
+	{ lang: "de", text: "Seite nicht gefunden" },
+	{ lang: "en", text: "Page not found" },
+];
 const links = [
 	...chrome.menus.left.filter((i) => i.url).map((i) => ({ label: i.label, href: i.url })),
 	...(chrome.cta ? [chrome.cta] : []),
 ];
 ---
 
-<Layout title={copy.not_found_title ?? ""} chrome={chrome} fullscreen>
+<Layout title="Página no encontrada" chrome={chrome} fullscreen>
 	<section class="relative isolate flex flex-1 items-center overflow-hidden bg-gray-950 text-paper">
 		{/* Giant outlined number in the background, purely decorative */}
 		<span
@@ -32,13 +31,15 @@ const links = [
 		>404</span>
 
 		<div class="mx-auto w-full max-w-[1440px] px-5 py-16 sm:px-10 lg:px-20">
-			{copy.not_found_eyebrow && <p class="font-body text-[13px] font-semibold tracking-[0.24em] text-accent uppercase">{copy.not_found_eyebrow}</p>}
+			<p class="font-body text-[13px] font-semibold tracking-[0.24em] text-accent uppercase">Error 404</p>
 
 			<h1 class="mt-5 max-w-[16ch] font-heading text-[40px] leading-[1.05] font-bold tracking-[-0.02em] sm:text-6xl lg:max-w-none lg:text-7xl">
-				{copy.not_found_heading}
+				No encontramos esta página
 			</h1>
 
-			{copy.not_found_text && <p class="mt-6 max-w-xl font-body text-lg leading-relaxed text-gray-300">{copy.not_found_text}</p>}
+			<p class="mt-6 max-w-xl font-body text-lg leading-relaxed text-gray-300">
+				Puede que la dirección haya cambiado con el sitio nuevo o que tenga un error de tipeo. Te dejamos algunos caminos para seguir.
+			</p>
 
 			{translations.length > 0 && (
 				<p class="mt-3 font-body text-sm text-gray-500">
@@ -52,26 +53,22 @@ const links = [
 			)}
 
 			<div class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-				{copy.not_found_primary_label && primaryHref && (
-					<a
-						href={primaryHref}
-						class="inline-flex items-center justify-center rounded-brand bg-accent px-6 py-3.5 font-body text-[15px] font-semibold text-gray-950 transition-colors hover:bg-paper"
-					>
-						{copy.not_found_primary_label}
-					</a>
-				)}
-				{copy.not_found_secondary_label && secondaryHref && (
-					<a
-						href={secondaryHref}
-						class="inline-flex items-center justify-center rounded-brand border border-gray-700 px-6 py-3.5 font-body text-[15px] font-semibold text-paper transition-colors hover:border-paper"
-					>
-						{copy.not_found_secondary_label}
-					</a>
-				)}
+				<a
+					href={primaryHref}
+					class="inline-flex items-center justify-center rounded-brand bg-accent px-6 py-3.5 font-body text-[15px] font-semibold text-gray-950 transition-colors hover:bg-paper"
+				>
+					Volver al inicio
+				</a>
+				<a
+					href={secondaryHref}
+					class="inline-flex items-center justify-center rounded-brand border border-gray-700 px-6 py-3.5 font-body text-[15px] font-semibold text-paper transition-colors hover:border-paper"
+				>
+					Escribinos
+				</a>
 			</div>
 
 			{links.length > 0 && (
-				<nav aria-label={copy.not_found_links_label} class="mt-14 border-t border-gray-800 pt-6">
+				<nav aria-label="Secciones principales" class="mt-14 border-t border-gray-800 pt-6">
 					<ul class="flex flex-wrap gap-x-8 gap-y-3 font-body text-[15px] font-semibold text-gray-300">
 						{links.map((l) => (
 							<li>
