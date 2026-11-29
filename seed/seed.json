@@ -2694,30 +2694,6 @@
 					"required": true
 				},
 				{
-					"slug": "cta_label",
-					"label": "Botón del header: texto (Inscripciones)",
-					"type": "string"
-				},
-				{
-					"slug": "cta_page",
-					"label": "Botón del header: página",
-					"type": "reference",
-					"translatable": false,
-					"validation": {
-						"targetCollection": "pages"
-					}
-				},
-				{
-					"slug": "announcement",
-					"label": "Aviso superior (ej. 120 años)",
-					"type": "string"
-				},
-				{
-					"slug": "announcement_href",
-					"label": "Aviso: dirección",
-					"type": "string"
-				},
-				{
 					"slug": "address",
 					"label": "Dirección (una línea por renglón)",
 					"type": "text"
@@ -2756,20 +2732,9 @@
 					"translatable": false
 				},
 				{
-					"slug": "email",
-					"label": "Mail público",
-					"type": "string",
-					"translatable": false
-				},
-				{
 					"slug": "hours",
 					"label": "Horario de atención",
 					"type": "string"
-				},
-				{
-					"slug": "footer_note",
-					"label": "Texto del pie",
-					"type": "text"
 				}
 			]
 		}

@@ -51,9 +51,6 @@ const linkClass =
 							))}
 						</div>
 					)}
-					{data.email && (
-						<div><a class="underline-offset-4 hover:text-paper hover:underline focus-visible:outline-accent" href={`mailto:${data.email}`}>{data.email}</a></div>
-					)}
 				</address>
 				{social.length > 0 && (
 					<ul class="flex flex-wrap gap-x-5 gap-y-2">
@@ -86,7 +83,6 @@ const linkClass =
 		</div>
 		<div class="flex flex-col gap-2 border-t border-gray-700 pt-6 text-[13px] text-gray-400 sm:flex-row sm:justify-between">
 			<p>© {new Date().getFullYear()} {siteName}. {t(locale, "footer.rights")}</p>
-			{data.footer_note && <p>{data.footer_note}</p>}
 		</div>
 	</div>
 </footer>
