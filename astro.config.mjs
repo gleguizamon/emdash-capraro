@@ -31,7 +31,10 @@ export default defineConfig({
 	cache: { provider: cacheCloudflare() },
 	image: {
 		layout: "constrained",
-		responsiveStyles: true,
+		// Off: Tailwind owns image sizing (https://docs.astro.build/en/guides/images/). Astro's styles go in
+		// @layer astro.images, which the build declares after Tailwind's layers, so their `height: auto` beat h-full.
+		// `layout` still generates srcset and sizes.
+		responsiveStyles: false,
 	},
 	// Self-hosted font (no request to Google), latin only. Figtree is the only family of the site; the
 	// layout preloads it. Tailwind tokens in src/styles/global.css.

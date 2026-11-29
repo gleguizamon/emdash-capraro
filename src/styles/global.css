@@ -413,3 +413,10 @@ a {
     animation: none !important;
   }
 }
+
+/* EmDash's <Image> also sets `height: auto` on images served untransformed, in unlayered CSS
+   (`.emdash-image-media[data-astro-cid-*]`), which beats every Tailwind utility whatever the specificity.
+   `revert-layer` hands height back to the layers: the utilities when the image has one, else Tailwind's preflight. */
+img.emdash-image-media[class] {
+  height: revert-layer;
+}
