@@ -14,7 +14,7 @@ interface Props {
 }
 
 const { locale, chrome, homeHref } = Astro.props;
-const { siteName, tagline, data, menus } = chrome;
+const { siteName, tagline, data, menus, social } = chrome;
 const addressLines = (data.address ?? "").split("\n").map((l) => l.trim()).filter(Boolean);
 
 const phones = (data.phones ?? []).filter((p) => p.display);
@@ -57,6 +57,17 @@ const linkClass =
 						<div><a class="underline-offset-4 hover:text-paper hover:underline focus-visible:outline-accent" href={`mailto:${data.email}`}>{data.email}</a></div>
 					)}
 				</address>
+				{social.length > 0 && (
+					<ul class="flex flex-wrap gap-x-5 gap-y-2">
+						{social.map((profile) => (
+							<li>
+								<a class={`inline-flex min-h-6 items-center ${linkClass}`} href={profile.href} target="_blank" rel="noopener noreferrer">
+									{profile.label}<span class="sr-only"> {t(locale, "link.newTab")}</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				)}
 			</div>
 			<div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 xl:flex xl:gap-16">
 				{columns.map((column) => (

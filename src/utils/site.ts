@@ -12,6 +12,14 @@ import type { ImageValue } from "./media";
 
 const SITE_SLUG = "global";
 
+/** Profiles the footer links to (Settings > Social). The school enters full addresses, used as they are */
+const SOCIAL_PROFILES = [
+	["instagram", "Instagram"],
+	["facebook", "Facebook"],
+	["youtube", "YouTube"],
+	["linkedin", "LinkedIn"],
+] as const;
+
 /** Menus of the header and footer, also the cache tags of every page (src/utils/cache.ts) */
 export const MENU_NAMES = ["principal-izquierda", "principal-derecha", "barra-superior", "pie"] as const;
 
@@ -28,9 +36,6 @@ export interface SiteData {
 	map_osm_url?: string;
 	email?: string;
 	hours?: string;
-	instagram_url?: string;
-	facebook_url?: string;
-	youtube_url?: string;
 	footer_note?: string;
 	not_found_title?: string;
 	not_found_eyebrow?: string;
@@ -48,6 +53,8 @@ export interface SiteChrome {
 	siteName: string;
 	tagline?: string;
 	data: SiteData;
+	/** School profiles of Settings > Social that hold a full address, in footer order */
+	social: { label: string; href: string }[];
 	cta: { label: string; href: string } | null;
 	menus: { left: MenuItem[]; right: MenuItem[]; top: MenuItem[]; footer: MenuItem[] };
 }
@@ -82,6 +89,10 @@ export async function getSiteChrome(locale: Locale): Promise<SiteChrome> {
 		siteName: settings?.title ?? "",
 		tagline: settings?.tagline ?? undefined,
 		data,
+		social: SOCIAL_PROFILES.flatMap(([key, label]) => {
+			const href = settings?.social?.[key]?.trim();
+			return href && /^https?:\/\//.test(href) ? [{ label, href }] : [];
+		}),
 		cta: data.cta_label && href ? { label: data.cta_label, href } : null,
 		menus: {
 			left: left?.items ?? [],

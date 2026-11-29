@@ -2779,24 +2779,6 @@
 					"type": "string"
 				},
 				{
-					"slug": "instagram_url",
-					"label": "Instagram",
-					"type": "url",
-					"translatable": false
-				},
-				{
-					"slug": "facebook_url",
-					"label": "Facebook",
-					"type": "url",
-					"translatable": false
-				},
-				{
-					"slug": "youtube_url",
-					"label": "YouTube",
-					"type": "url",
-					"translatable": false
-				},
-				{
 					"slug": "footer_note",
 					"label": "Texto del pie",
 					"type": "text"
