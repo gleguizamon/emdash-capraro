@@ -12,6 +12,9 @@ import type { ImageValue } from "./media";
 
 const SITE_SLUG = "global";
 
+/** Menus of the header and footer, also the cache tags of every page (src/utils/cache.ts) */
+export const MENU_NAMES = ["principal-izquierda", "principal-derecha", "barra-superior", "pie"] as const;
+
 export interface SiteData {
 	logo_mark?: ImageValue;
 	logo_on_dark?: ImageValue;

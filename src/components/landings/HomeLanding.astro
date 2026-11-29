@@ -3,6 +3,7 @@
 // Content: the `landing_home` entry "inicio" (slug of its page) in the page locale (src/utils/landings.ts), one field per section.
 // The `pages` entry "inicio" (template "home") gives the title, SEO and translations.
 // Top bar, menu and footer of the frame are the shared chrome (Layout). No news section: the school dropped it.
+import { pageDescription } from "../../utils/pages";
 import { Image } from "emdash/ui";
 import Layout from "../../layouts/Layout.astro";
 import Container from "../ui/Container.astro";
@@ -95,17 +96,25 @@ const levelCss = levelFrames
 	.join("\n");
 ---
 
-<Layout description={page.data.excerpt} content={{ collection: "pages", id: page.data.id, slug: page.data.slug }} wide>
+<Layout description={pageDescription(page)} content={{ collection: "pages", id: page.data.id, slug: page.data.slug }} wide>
 	{/* I. Portada (LCP: hero image, eager + fetchpriority high) */}
 	{/* Height on the section: PhotoFrame `fill` makes the figure h-full of it */}
 	<section aria-labelledby="home-titulo" class="h-[520px] sm:h-[500px] lg:h-[540px]">
 		<PhotoFrame image={heroImage} sizes="100vw" fill veil priority parallax="hero" frame="square">
 			{heroVideo && (
 				<>
-					{/* Muted loop over the photo (the photo stays below as the LCP). Hidden with reduced motion. */}
-					<video class="hero-video absolute inset-0 h-full w-full object-cover" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
-						<source src={heroVideo} type={data.hero_video?.mimeType ?? "video/mp4"} />
-					</video>
+					{/* Muted loop over the photo. The photo is the LCP (eager, fetchpriority high): the video has no src in the
+					    HTML and starts downloading only after the page load event (script below), then fades in once it
+					    plays. Not loaded at all with reduced motion. */}
+					<video
+						class="hero-video absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700"
+						muted
+						loop
+						playsinline
+						preload="none"
+						aria-hidden="true"
+						data-hero-video={heroVideo}
+					></video>
 					<div aria-hidden="true" class="hero-video absolute inset-0 bg-linear-to-b from-transparent from-20% to-veil"></div>
 				</>
 			)}
@@ -287,6 +296,20 @@ const levelCss = levelFrames
 		</section>
 	)}
 </Layout>
+
+<script>
+	// Portada video: loaded after the page so it never competes with the LCP photo and the fonts
+	function startHeroVideo() {
+		if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+		for (const video of document.querySelectorAll<HTMLVideoElement>("video[data-hero-video]")) {
+			video.addEventListener("playing", () => video.classList.remove("opacity-0"), { once: true });
+			video.src = video.dataset.heroVideo!;
+			video.play().catch(() => {});
+		}
+	}
+	if (document.readyState === "complete") startHeroVideo();
+	else addEventListener("load", startHeroVideo, { once: true });
+</script>
 
 <style is:global>
 	@media (prefers-reduced-motion: reduce) {

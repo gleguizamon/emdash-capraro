@@ -1,4 +1,4 @@
-import { getEmDashEntry, getTranslations } from "emdash";
+import { getContentSeo, getEmDashEntry, getTranslations } from "emdash";
 import type { Locale } from "../i18n/ui";
 import { landingKey, loadLanding, type LandingKey } from "./landings";
 
@@ -10,6 +10,12 @@ export async function loadPage(slug: string, locale: Locale) {
 }
 
 export type LoadedPage = NonNullable<Awaited<ReturnType<typeof loadPage>>>["page"];
+
+/** Meta description of a landing: the SEO panel's one, else the excerpt. Generic pages also fall back to the
+ * start of their text (PageView), and the layout to "<title>. <site name>, <tagline>." as a last resort. */
+export function pageDescription(page: LoadedPage): string | undefined {
+	return getContentSeo(page)?.description || (page.data as { excerpt?: string | null }).excerpt || undefined;
+}
 
 /** Slug of the Spanish home page. Its translations (any slug) render at /en/ and /de/. */
 export const HOME_SLUG = "inicio";

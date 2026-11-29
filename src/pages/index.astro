@@ -1,5 +1,6 @@
 ---
 import RenderPage from "../components/RenderPage.astro";
+import { cachePage } from "../utils/cache";
 import { DEFAULT_LOCALE } from "../i18n/ui";
 import { loadHome, resolveView } from "../utils/pages";
 
@@ -10,7 +11,7 @@ if (!result || !view) {
 	return Astro.rewrite("/404");
 }
 
-if (Astro.cache?.enabled) Astro.cache.set(result.cacheHint);
+cachePage(Astro, result.cacheHint);
 ---
 
 <RenderPage view={view} />

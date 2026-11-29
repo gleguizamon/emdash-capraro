@@ -81,13 +81,14 @@ const linkClass =
 			))}
 		</ul>
 
-		<a href={homeHref} class="flex min-w-0 items-center gap-2.5 no-underline sm:gap-3 lg:justify-center" aria-label={[siteName, tagline, t(locale, "home")].filter(Boolean).join(", ")}>
+		<a href={homeHref} class="flex min-w-0 items-center gap-2.5 no-underline sm:gap-3 lg:justify-center">
 			{data.logo_mark && (
 				<Image image={data.logo_mark} alt="" height={56} width={56} priority placeholder={false} class="h-10 w-auto shrink-0 sm:h-14 lg:h-11 xl:h-14" />
 			)}
 			<span class="flex flex-col">
-				<span class="font-display text-[13px] font-bold uppercase leading-[1.15] tracking-[0.02em] text-gray-950 min-[420px]:text-[16px] sm:text-[22px] lg:text-[15px] xl:text-[22px]">{siteName}</span>
+				<span class="font-display text-[13px] font-bold uppercase leading-[1.15] tracking-[0.02em] text-gray-950 min-[420px]:text-[16px] sm:text-[22px] lg:text-[15px] xl:text-[22px]">{siteName}</span>{" "}
 				{tagline && <span class="font-body text-[7px] font-semibold uppercase tracking-[0.2em] text-gray-600 min-[420px]:text-[8px] min-[420px]:tracking-[0.24em] sm:text-[10px] lg:whitespace-nowrap lg:text-[7px] lg:tracking-[0.2em] xl:text-[10px] xl:tracking-[0.24em]">{tagline}</span>}
+				<span class="sr-only">, {t(locale, "home")}</span>
 			</span>
 		</a>
 

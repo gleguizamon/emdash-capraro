@@ -5,6 +5,7 @@
 // Contact data, message form with reason and CV attachment (no backend yet: PendingForm; the school emails are not
 // published) and a "how to get there" band. The map is a link (Google Maps / OpenStreetMap), not an embed: nothing
 // third party loads with the page. The CV field shows only for the reason with value "cv".
+import { pageDescription } from "../../utils/pages";
 import Layout from "../../layouts/Layout.astro";
 import PendingForm from "../forms/PendingForm.astro";
 import Breadcrumbs from "../ui/Breadcrumbs.astro";
@@ -73,7 +74,7 @@ const row = "relative flex min-w-0 flex-col gap-1 border-t border-gray-950 py-5 
 const icon = "absolute top-[21px] left-0 text-accent-ink";
 ---
 
-<Layout title={page.data.title} description={page.data.excerpt} content={{ collection: "pages", id: page.data.id, slug: page.data.slug }} wide>
+<Layout title={page.data.title} description={pageDescription(page)} content={{ collection: "pages", id: page.data.id, slug: page.data.slug }} wide>
 	<Section space="none" class="pt-10 pb-16 sm:pt-16 sm:pb-20 lg:pt-[88px] lg:pb-28">
 		<div class="grid gap-12 lg:grid-cols-2 lg:gap-16 xl:grid-cols-[minmax(0,1fr)_640px] xl:gap-20">
 			<div class="flex flex-col gap-8 sm:gap-10">

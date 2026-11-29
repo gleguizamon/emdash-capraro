@@ -6,6 +6,7 @@
 // The `pages` entry "niveles" (template "niveles") gives the title, SEO and translations.
 // Sections: portada with the path bar, the three levels, IV. what runs through every level, admisiones.
 // Numerals and anchors are part of the design (section order), not content.
+import { pageDescription } from "../../utils/pages";
 import Layout from "../../layouts/Layout.astro";
 import Breadcrumbs from "../ui/Breadcrumbs.astro";
 import Button from "../ui/Button.astro";
@@ -96,7 +97,7 @@ const segment = [
 ];
 ---
 
-<Layout title={page.data.title} description={page.data.excerpt} content={{ collection: "pages", id: page.data.id, slug: page.data.slug }} wide>
+<Layout title={page.data.title} description={pageDescription(page)} content={{ collection: "pages", id: page.data.id, slug: page.data.slug }} wide>
 	{/* Portada */}
 	<header>
 		<Container class="flex flex-col gap-10 pt-10 pb-14 sm:pt-16 lg:gap-14 lg:pt-[88px] lg:pb-20">

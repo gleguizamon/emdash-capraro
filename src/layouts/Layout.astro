@@ -12,7 +12,7 @@ import "../styles/global.css";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { LOCALES, t, toLocale } from "../i18n/ui";
-import { getSiteChrome } from "../utils/site";
+import { getSiteChrome, type SiteChrome } from "../utils/site";
 import { languageLinks } from "../utils/languages";
 
 interface Props {
@@ -28,13 +28,19 @@ interface Props {
 	wide?: boolean;
 	/** Page fills the viewport below the header, without footer (404) */
 	fullscreen?: boolean;
+	/** Chrome already loaded by the page (404), so it is not read twice */
+	chrome?: SiteChrome;
 }
 
 const { title, pageTitle, description, image, canonical, content, wide = false, fullscreen = false } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
-const chrome = await getSiteChrome(locale);
+const chrome = Astro.props.chrome ?? (await getSiteChrome(locale));
 const siteName = chrome.siteName;
 const fullTitle = title && title !== siteName ? `${title} | ${siteName}` : siteName;
+// Every page needs a meta description (Lighthouse SEO). Pages without one of their own (photo galleries with no
+// text, no excerpt and no SEO description) get "<title>. <site name>, <tagline>." instead of nothing.
+const siteLine = [siteName, chrome.tagline].filter(Boolean).join(", ");
+const metaDescription = description?.trim() || (title && title !== siteName ? `${title}. ${siteLine}.` : `${siteLine}.`);
 
 const homeHref = getRelativeLocaleUrl(locale, "/").replace(/(.)\/$/, "$1");
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
@@ -56,7 +62,7 @@ const pageCtx = createPublicPageContext({
 	pageType: "website",
 	title: fullTitle,
 	pageTitle: pageTitle ?? title ?? siteName,
-	description: description ?? undefined,
+	description: metaDescription,
 	canonical: isHome ? `${origin}${homeHref}` : canonical,
 	image,
 	content: isHome ? undefined : content,
