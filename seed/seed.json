@@ -2419,53 +2419,13 @@
 					"type": "string"
 				},
 				{
-					"slug": "address_lines",
-					"label": "Dirección: líneas",
-					"type": "repeater",
-					"validation": {
-						"subFields": [
-							{
-								"slug": "line",
-								"label": "Línea",
-								"type": "string"
-							}
-						],
-						"maxItems": 4
-					}
-				},
-				{
 					"slug": "phone_label",
 					"label": "Teléfono: título",
 					"type": "string"
 				},
 				{
-					"slug": "phones",
-					"label": "Teléfono: números",
-					"type": "repeater",
-					"validation": {
-						"subFields": [
-							{
-								"slug": "display",
-								"label": "Como se muestra",
-								"type": "string"
-							},
-							{
-								"slug": "tel",
-								"label": "Número para llamar, con código de país (+542944432809)",
-								"type": "string"
-							}
-						],
-						"maxItems": 4
-					}
-				},
-				{
 					"slug": "hours_label",
 					"label": "Horario: título",
-					"type": "string"
-				},
-				{
-					"slug": "hours",
-					"label": "Horario",
 					"type": "string"
 				},
 				{
@@ -2569,18 +2529,8 @@
 					"type": "string"
 				},
 				{
-					"slug": "map_google_url",
-					"label": "Cómo llegar: dirección en Google Maps",
-					"type": "string"
-				},
-				{
 					"slug": "map_osm_label",
 					"label": "Cómo llegar: texto del enlace a OpenStreetMap",
-					"type": "string"
-				},
-				{
-					"slug": "map_osm_url",
-					"label": "Cómo llegar: dirección en OpenStreetMap",
 					"type": "string"
 				}
 			]
@@ -2785,14 +2735,35 @@
 					"type": "text"
 				},
 				{
-					"slug": "phone",
-					"label": "Teléfono",
+					"slug": "phones",
+					"label": "Teléfonos",
+					"type": "repeater",
+					"translatable": false,
+					"validation": {
+						"subFields": [
+							{
+								"slug": "display",
+								"label": "Como se muestra",
+								"type": "string"
+							},
+							{
+								"slug": "tel",
+								"label": "Número para llamar, con código de país (+542944432809)",
+								"type": "string"
+							}
+						],
+						"maxItems": 4
+					}
+				},
+				{
+					"slug": "map_google_url",
+					"label": "Mapa: enlace de Google Maps",
 					"type": "string",
 					"translatable": false
 				},
 				{
-					"slug": "phone_tel",
-					"label": "Teléfono para llamar (+54...)",
+					"slug": "map_osm_url",
+					"label": "Mapa: enlace de OpenStreetMap",
 					"type": "string",
 					"translatable": false
 				},

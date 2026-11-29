@@ -1,6 +1,7 @@
 ---
 // Contacto: Pencil frame "Landing Contacto" (jZP42), the approved design, ported from the Sanity frontend.
 // Content: the `landing_contacto` entry "contacto" (slug of its page) in the page locale (src/utils/landings.ts).
+// Address, phones, opening hours and map links come from the `site` entry (src/utils/site.ts); only their labels are here.
 // The `pages` entry "contacto" (template "contacto") gives the title, SEO and translations.
 // Contact data, message form with reason and CV attachment (no backend yet: PendingForm; the school emails are not
 // published) and a "how to get there" band. The map is a link (Google Maps / OpenStreetMap), not an embed: nothing
@@ -19,16 +20,14 @@ import { t, toLocale } from "../../i18n/ui";
 import type { ImageValue } from "../../utils/media";
 import type { LoadedPage } from "../../utils/pages";
 import { hasImage } from "../../utils/landings";
+import { getSiteData } from "../../utils/site";
 
 export interface ContactoData {
 	headline?: string;
 	lead?: string;
 	address_label?: string;
-	address_lines?: { line?: string }[];
 	phone_label?: string;
-	phones?: { display?: string; tel?: string }[];
 	hours_label?: string;
-	hours?: string;
 	form_title?: string;
 	reason_label?: string;
 	reason_placeholder?: string;
@@ -46,9 +45,7 @@ export interface ContactoData {
 	form_pending_message?: string;
 	map_photo?: ImageValue;
 	map_label?: string;
-	map_google_url?: string;
 	map_osm_label?: string;
-	map_osm_url?: string;
 }
 
 interface Props {
@@ -63,8 +60,9 @@ const crumbs = [
 	{ label: page.data.title },
 ];
 
-const lines = (data.address_lines ?? []).map((l) => l.line).filter((l): l is string => Boolean(l));
-const phones = (data.phones ?? []).filter((p) => p.display);
+const site = await getSiteData(locale);
+const lines = (site.address ?? "").split("\n").map((l) => l.trim()).filter(Boolean);
+const phones = (site.phones ?? []).filter((p) => p.display);
 const reasons = (data.reasons ?? []).flatMap((r) => (r.value && r.label ? [{ value: r.value, label: r.label }] : []));
 const hasCv = reasons.some((r) => r.value === "cv");
 const mapPhoto = hasImage(data.map_photo) ? data.map_photo : null;
@@ -111,10 +109,10 @@ const icon = "absolute top-[21px] left-0 text-accent-ink";
 							</dd>
 						</div>
 					)}
-					{data.hours && (
+					{site.hours && (
 						<div class={row}>
 							<dt class={dt}><Icon name="clock" size={22} class={icon} />{data.hours_label}</dt>
-							<dd class={value}>{data.hours}</dd>
+							<dd class={value}>{site.hours}</dd>
 						</div>
 					)}
 				</dl>
@@ -176,13 +174,13 @@ const icon = "absolute top-[21px] left-0 text-accent-ink";
 	</Section>
 
 	{/* Cómo llegar: photo band with links to the map services (no embed on load) */}
-	{mapPhoto && data.map_google_url && (
+	{mapPhoto && site.map_google_url && (
 		<section aria-label={t(locale, "map.section")} class="h-[340px] sm:h-[420px]">
 			<PhotoFrame image={mapPhoto} fill frame="square" parallax sizes="100vw" imgClass="grayscale">
 				<div aria-hidden="true" class="absolute inset-0 bg-gray-950/60"></div>
 				<div class="absolute inset-0 flex flex-col items-center justify-center gap-3 px-5 text-center">
 					<a
-						href={data.map_google_url}
+						href={site.map_google_url}
 						target="_blank"
 						rel="noopener noreferrer"
 						class="group inline-flex max-w-full items-center gap-3 rounded-brand bg-paper px-5 py-3.5 text-left font-body text-[15px] font-semibold text-gray-950 transition-colors hover:bg-white focus-visible:outline-white"
@@ -193,8 +191,8 @@ const icon = "absolute top-[21px] left-0 text-accent-ink";
 						<span class="sr-only"> {t(locale, "link.newTabMaps")}</span>
 						<Icon name="arrow-up-right" size={16} class="text-gray-700" />
 					</a>
-					{data.map_osm_url && data.map_osm_label && (
-						<a href={data.map_osm_url} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-6 items-center font-body text-[13px] text-gray-200 underline hover:text-white focus-visible:outline-white">
+					{site.map_osm_url && data.map_osm_label && (
+						<a href={site.map_osm_url} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-6 items-center font-body text-[13px] text-gray-200 underline hover:text-white focus-visible:outline-white">
 							{data.map_osm_label}<span class="sr-only"> {t(locale, "link.newTab")}</span>
 						</a>
 					)}

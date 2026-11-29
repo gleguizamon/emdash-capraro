@@ -498,6 +498,9 @@ export interface Site {
   not_found_secondary_label?: string;
   not_found_secondary_href?: string;
   not_found_links_label?: string;
+  phones?: { "display"?: string | null; "tel"?: string | null }[];
+  map_google_url?: string;
+  map_osm_url?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;

@@ -17,11 +17,7 @@ const { locale, chrome, homeHref } = Astro.props;
 const { siteName, tagline, data, menus } = chrome;
 const addressLines = (data.address ?? "").split("\n").map((l) => l.trim()).filter(Boolean);
 
-// The phone field may hold several numbers separated by "/": one link each.
-// The second number shares the area code of the first: "(0054-294) 4432809 / 4424076".
-const phones = (data.phone ?? "").split("/").map((p) => p.trim()).filter(Boolean);
-const areaCode = phones[0]?.match(/^\([^)]*\)/)?.[0] ?? "";
-const telHref = (phone: string) => `tel:${(phone.startsWith("(") ? phone : `${areaCode}${phone}`).replace(/[^\d+]/g, "")}`;
+const phones = (data.phones ?? []).filter((p) => p.display);
 
 const columns = menus.footer.slice(0, 3).filter((column) => column.children.length > 0);
 const isExternal = (href: string) => /^https?:/.test(href);
@@ -52,7 +48,7 @@ const linkClass =
 							{phones.map((phone, i) => (
 								<>
 									{i > 0 && " / "}
-									<a class="underline-offset-4 hover:text-paper hover:underline focus-visible:outline-accent" href={telHref(phone)}>{phone}</a>
+									{phone.tel ? <a class="underline-offset-4 hover:text-paper hover:underline focus-visible:outline-accent" href={`tel:${phone.tel}`}>{phone.display}</a> : phone.display}
 								</>
 							))}
 						</div>

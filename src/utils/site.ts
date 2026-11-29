@@ -21,9 +21,11 @@ export interface SiteData {
 	cta_label?: string;
 	announcement?: string;
 	announcement_href?: string;
+	/** One line per row. The contact data below is the only copy: header, footer and Contacto read it from here */
 	address?: string;
-	phone?: string;
-	phone_tel?: string;
+	phones?: { display?: string; tel?: string }[];
+	map_google_url?: string;
+	map_osm_url?: string;
 	email?: string;
 	hours?: string;
 	instagram_url?: string;
@@ -50,6 +52,12 @@ export interface SiteChrome {
 	menus: { left: MenuItem[]; right: MenuItem[]; top: MenuItem[]; footer: MenuItem[] };
 }
 
+/** The `site` entry in `locale`; the Spanish one while that locale has no translation */
+export async function getSiteData(locale: Locale): Promise<SiteData> {
+	const { entry } = await getEmDashEntry("site", SITE_SLUG, { locale });
+	return (entry?.data ?? {}) as SiteData;
+}
+
 /** href of the page the header button points to, in `locale` (Spanish when it has no translation yet) */
 async function ctaHref(locale: Locale): Promise<string | null> {
 	for (const l of locale === DEFAULT_LOCALE ? [locale] : [locale, DEFAULT_LOCALE]) {
@@ -61,16 +69,15 @@ async function ctaHref(locale: Locale): Promise<string | null> {
 }
 
 export async function getSiteChrome(locale: Locale): Promise<SiteChrome> {
-	const [settings, site, left, right, top, footer, href] = await Promise.all([
+	const [settings, data, left, right, top, footer, href] = await Promise.all([
 		getSiteSettings(),
-		getEmDashEntry("site", SITE_SLUG, { locale }),
+		getSiteData(locale),
 		getMenu("principal-izquierda", { locale }),
 		getMenu("principal-derecha", { locale }),
 		getMenu("barra-superior", { locale }),
 		getMenu("pie", { locale }),
 		ctaHref(locale),
 	]);
-	const data = (site.entry?.data ?? {}) as SiteData;
 	return {
 		siteName: settings?.title ?? "",
 		tagline: settings?.tagline ?? undefined,
